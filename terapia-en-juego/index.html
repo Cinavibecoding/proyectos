@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Terapia en Juego</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: cuaderno de estudio a color. Barra superior con cronómetro; cada mundo trae su color (portada, resaltador, botones). Lexend para leer, Bricolage para titular. */
+:root{
+  --bg:#F2F0FA; --paper:#FFFFFF; --ink:#14122B; --muted:#5C5878; --line:#E1DDF0;
+  --accent:#F26A0F; --accent-ink:#FFFFFF; --soft:#FFEEDD; --teal:#0B8C7C; --violet:#5B3FD9;
+  --ok:#11824B; --okbg:#DDF5E7; --bad:#C8352B; --badbg:#FDE5E2; --gold:#E8A300;
+  --shadow:0 2px 0 rgba(20,18,43,.06),0 10px 30px rgba(52,36,140,.08);
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Lexend","Segoe UI",system-ui,sans-serif;
+  --r:18px; --wl:45%; --wtl:95%; --wts:85%; --wdl:22%;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#100E1F; --paper:#1A1830; --ink:#F0EEFA; --muted:#A9A4C6; --line:#2E2A4C;
+  --accent:#FF8A33; --accent-ink:#1E0E02; --soft:#33220F; --teal:#3CC0AE; --violet:#9E8BFF;
+  --ok:#47CB8B; --okbg:#0F3322; --bad:#F46D62; --badbg:#3D1819; --gold:#F6C744;
+  --shadow:0 2px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.4); --wl:64%; --wtl:16%; --wts:30%; --wdl:80%; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#100E1F; --paper:#1A1830; --ink:#F0EEFA; --muted:#A9A4C6; --line:#2E2A4C;
+  --accent:#FF8A33; --accent-ink:#1E0E02; --soft:#33220F; --teal:#3CC0AE; --violet:#9E8BFF;
+  --ok:#47CB8B; --okbg:#0F3322; --bad:#F46D62; --badbg:#3D1819; --gold:#F6C744;
+  --shadow:0 2px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.4); --wl:64%; --wtl:16%; --wts:30%; --wdl:80%; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.62 var(--f-body);font-weight:400;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+b,strong{font-weight:600}
+q{quotes:"“" "”"}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:10px}
+.w{--wc:hsl(var(--h) 75% var(--wl));--wt:hsl(var(--h) 85% var(--wtl));--ws:hsl(var(--h) 75% var(--wts));--wd:hsl(var(--h) 60% var(--wdl))}
+.hl{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--hlc,var(--accent)) 35%,transparent) 0);padding:0 .12em;border-radius:3px}
+
+/* Barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:19px;background:none;border:0;padding:0;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand em{font-style:normal;color:var(--accent)}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip svg{width:16px;height:16px}
+.chip.xp{background:var(--violet);border-color:transparent;color:#fff}
+.timer{gap:8px}
+.timer .tbar{width:80px;height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.timer .tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));width:0}
+.ibtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--paper);flex:none}
+.ibtn svg{width:16px;height:16px}
+
+main{padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;display:grid;gap:22px}
+.wrap>*,.wrap>*>*,.lesson,.lbody,.body,.qcard,.qbody,.card{min-width:0}
+.qbody>*,.lbody>*,.qban>*,.match .col,.mi,.opt>span{min-width:0}
+.fb,.hint,.mi,.opt,.slot,.lesson .body,.letter,.err,.qtext,.stop-body h3{overflow-wrap:anywhere}
+.mi{hyphens:auto}
+.stats .fact b{font-size:clamp(22px,6.5vw,34px)}
+.eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-weight:600;min-height:48px;transition:transform .12s,box-shadow .12s}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.w .btn.primary{background:var(--wc);color:#fff;box-shadow:0 4px 0 var(--wd)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--paper);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn svg{width:18px;height:18px}
+
+/* Portada */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:clamp(24px,5vw,48px);background:var(--ink);color:var(--paper);display:grid;gap:22px;grid-template-columns:1.35fr 1fr;align-items:center}
+.hero .eyebrow{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.hero h1{font-size:clamp(48px,8.5vw,92px);line-height:.92}
+.hero h1 span{display:block;color:var(--accent)}
+.hero .lead{color:color-mix(in srgb,var(--paper) 78%,transparent)}
+.hero .btn.primary{box-shadow:0 4px 0 #8a3a05}
+.hero .btn:not(.primary){background:transparent;color:var(--paper);border-color:color-mix(in srgb,var(--paper) 30%,transparent)}
+.hero-art{max-width:100%;aspect-ratio:1}
+.hero-art svg{width:100%;height:100%}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topic{font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--wt);color:var(--wd);border:1px solid var(--ws)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:2px}
+.fact b{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;color:var(--wc,var(--accent))}
+.fact span{font-size:13.5px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how>div{display:grid;gap:8px;align-content:start;padding:18px;border-radius:16px;background:var(--wt)}
+.how b{font-family:var(--f-display);font-weight:800;font-size:20px}
+.how p{color:var(--muted);font-size:15px}
+.step-n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--wc);color:#fff;font-family:var(--f-display);font-weight:800;font-size:18px}
+.disclaimer{border:2px dashed var(--accent);background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15.5px}
+
+/* Personajes */
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ch{display:grid;gap:10px;justify-items:center;text-align:center;padding:20px 12px;border-radius:var(--r);border:3px solid transparent;background:var(--wt);transition:transform .12s}
+.ch:hover{transform:translateY(-3px)}
+.ch[aria-pressed="true"]{border-color:var(--wc);box-shadow:0 6px 0 var(--ws)}
+.ch b{font-family:var(--f-display);font-weight:800;font-size:21px;color:var(--wd)}
+.av{--s:52px;width:var(--s);height:var(--s);border-radius:999px;display:grid;place-items:center;flex:none;font-family:var(--f-display);font-weight:800;font-size:calc(var(--s)*.42);color:#fff;
+  background:conic-gradient(from 200deg,hsl(var(--h) 80% 52%),hsl(calc(var(--h) + 40) 75% 45%),hsl(var(--h) 80% 52%));box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.av.sm{--s:36px} .av.lg{--s:72px} .av.xl{--s:88px}
+
+.ch.prof{background:var(--ink)} .ch.prof b{color:var(--paper)} .ch.prof .crown svg{top:-14px;width:28px;height:28px}
+.letter{display:grid;gap:16px;font-size:17px;line-height:1.7}
+.letter h3{font-size:22px;color:var(--accent)}
+.letter ul{margin:0;padding-left:22px;display:grid;gap:10px}
+.letter li::marker{color:var(--accent)}
+.letter q{font-family:var(--f-display);font-weight:600}
+.letter .sign{font-size:18px}
+/* Ruta */
+.route{display:grid;gap:0}
+.stop{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:stretch}
+.rail{position:relative;display:grid;justify-items:center;align-content:start;padding-top:10px}
+.rail::after{content:"";position:absolute;top:72px;bottom:-4px;width:4px;border-radius:4px;background:var(--line)}
+.stop:last-child .rail::after{display:none}
+.stop.done .rail::after{background:var(--wc,var(--accent))}
+.node{position:relative;z-index:1;width:60px;height:60px;border-radius:20px;display:grid;place-items:center;background:var(--paper);border:3px solid var(--line);color:var(--muted);transform:rotate(-4deg)}
+.node svg{width:26px;height:26px;transform:rotate(4deg)}
+.stop.done .node,.stop.now .node{background:var(--wc);border-color:var(--wc);color:#fff;box-shadow:0 5px 0 var(--wd)}
+.stop.now .node{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(4deg) translateY(-4px)}}
+.stop-body{margin-bottom:18px;text-align:left;display:grid;gap:8px;padding:18px 20px;border-radius:var(--r);border:2px solid var(--line);background:var(--paper);width:100%}
+.stop.now .stop-body,.stop.done .stop-body{background:var(--wt);border-color:var(--ws)}
+.stop.now .stop-body{border-color:var(--wc);box-shadow:0 5px 0 var(--ws)}
+button.stop-body:hover{border-color:var(--wc,var(--muted))}
+.stop.locked .stop-body{opacity:.5;cursor:not-allowed}
+.stop.pause .stop-body{background:transparent;border-style:dashed}
+.stop-body h3{font-size:23px}
+.stop.now h3,.stop.done h3{color:var(--wd)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted);align-items:center}
+.now-tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--wc);color:#fff}
+.prio{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.stars{display:inline-flex;gap:2px;color:var(--gold)}
+.stars svg{width:17px;height:17px}
+.stars .off{color:var(--line)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tool{display:grid;gap:4px;text-align:left;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--paper)}
+.tool b{font-family:var(--f-display);font-weight:800;font-size:17px}
+.tool span{font-size:13px;color:var(--muted)}
+.tool:hover{border-color:var(--violet)}
+
+/* Ficha de lectura */
+.lesson{padding:0;overflow:hidden;display:grid}
+.lban{background:var(--wc);color:#fff;padding:22px 24px 20px;display:grid;gap:8px;position:relative;overflow:hidden}
+.lban::after{content:attr(data-n);position:absolute;right:16px;top:-18px;font-family:var(--f-display);font-weight:800;font-size:130px;line-height:1;opacity:.18}
+.lban .eyebrow{color:rgba(255,255,255,.85)}
+.lban h2{font-size:clamp(28px,4.4vw,40px);max-width:16ch;position:relative}
+.lbody{padding:24px;display:grid;gap:18px}
+.lesson .body{display:grid;gap:14px;font-size:17px;max-width:68ch}
+.lesson .body b{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--wc) 32%,transparent) 0);padding:0 .1em;border-radius:3px}
+.lesson ul,.lesson ol{margin:0;padding-left:24px;display:grid;gap:8px}
+.lesson li::marker{color:var(--wc);font-weight:700}
+.lesson .quote{font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.3;padding:14px 18px;border-radius:14px;background:var(--wt);color:var(--wd)}
+.lesson cite{display:block;font-family:var(--f-body);font-size:13.5px;font-style:normal;font-weight:600;margin-top:6px;color:var(--wc)}
+.note{font-size:13.5px;color:var(--muted)}
+.key{display:flex;gap:14px;align-items:flex-start;background:var(--ink);color:var(--paper);border-radius:16px;padding:16px 18px}
+.key svg{width:26px;height:26px;color:var(--gold);flex:none;margin-top:2px}
+.key b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.key div{font-size:16.5px;font-weight:500}
+.src{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.src svg{width:15px;height:15px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:28px;height:8px;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--wc)}
+.whead{display:flex;gap:14px;align-items:center}
+.wbadge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--wc);color:#fff;flex:none;box-shadow:0 4px 0 var(--wd);transform:rotate(-4deg)}
+.wbadge svg{width:26px;height:26px}
+.tblw{overflow-x:auto}
+table.mini{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;min-width:480px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+table.mini tr:last-child td{border-bottom:0}
+table.mini th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--wt,var(--bg));color:var(--wd,var(--muted))}
+table.mini tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo>div{border:2px solid var(--ws,var(--line));border-radius:14px;padding:14px;display:grid;gap:4px}
+.duo>div:first-child{background:var(--wt,transparent)}
+.duo p{font-size:15px;color:var(--muted)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad>div{border-radius:14px;padding:14px;display:grid;gap:4px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.quad>div:first-child{background:var(--okbg);border-color:transparent}
+.quad>div:last-child{background:var(--badbg);border-color:transparent}
+.quad span{color:var(--muted)}
+
+/* Pregunta */
+.qhead{display:grid;gap:10px}
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qtop .sp{flex:1}
+.hearts{display:inline-flex;gap:3px;color:var(--bad)}
+.hearts svg{width:24px;height:24px}
+.hearts .off{color:var(--line)}
+.pbar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--wc,var(--accent));border-radius:9px;transition:width .4s}
+.qcard{padding:0;overflow:hidden;display:grid}
+.qcard.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qban{background:var(--wt,var(--soft));padding:22px 24px;display:grid;gap:10px;border-bottom:2px solid var(--ws,var(--line))}
+.qtext{font-size:clamp(22px,3.2vw,28px);color:var(--wd,var(--ink))}
+.qkind{justify-self:start;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--wc,var(--accent));color:#fff}
+.qbody{padding:22px 24px;display:grid;gap:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:16.5px;box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.opt:hover:not([disabled]){border-color:var(--wc,var(--muted));transform:translateY(-1px)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--wt,var(--bg));color:var(--wd,var(--ink));font-family:var(--f-display);font-weight:800;font-size:16px}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 3px 0 var(--ok)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:0 3px 0 var(--bad)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.gone{opacity:.3;text-decoration:line-through}
+.opt[disabled]{cursor:default}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:grid;gap:8px;align-content:start}
+.mi{padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);text-align:left;font-size:15.5px;min-height:52px;box-shadow:0 3px 0 var(--line)}
+.mi.sel{border-color:var(--wc,var(--accent));background:var(--wt,var(--soft))}
+.mi.ok{border-color:var(--ok);background:var(--okbg);cursor:default;box-shadow:0 3px 0 var(--ok)}
+.mi.no{border-color:var(--bad);background:var(--badbg)}
+.seq{display:grid;gap:8px;counter-reset:s}
+.slot{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px 14px;border-radius:14px;border:2px dashed var(--line);text-align:left;font-size:15.5px;background:transparent}
+.slot::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--wc,var(--accent));color:#fff;font-weight:700;font-size:13px}
+.slot.fill{border-style:solid;background:var(--paper)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.pool .mi{min-height:0}
+.help{font-size:14px;color:var(--muted)}
+.qtools{display:flex;gap:8px;flex-wrap:wrap}
+.qtools .btn{min-height:40px;padding:8px 14px;font-size:14px;border:2px solid var(--line)}
+.hint{display:grid;gap:6px;border-radius:14px;padding:14px 16px;font-size:15px;background:color-mix(in srgb,var(--teal) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--teal) 35%,transparent)}
+.hint b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.fb{display:grid;gap:10px;border-radius:16px;padding:18px;animation:rise .25s ease-out;border:2px solid transparent}
+@keyframes rise{from{transform:translateY(6px);opacity:.4}}
+.fb.ok{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.fb.bad{background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.fb h3{font-size:23px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fb.ok h3{color:var(--ok)} .fb.bad h3{color:var(--bad)}
+.fb h3 svg{width:24px;height:24px}
+.fb .why{font-size:15.5px}
+.fb .why b{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;opacity:.8}
+.fb ol,.fb ul{margin:0;padding-left:20px}
+.xp-pop{font-family:var(--f-body);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--paper);font-variant-numeric:tabular-nums}
+
+/* Jefa */
+.boss{display:grid;gap:14px;background:var(--ink);color:var(--paper);border-color:transparent}
+.boss .eyebrow,.boss .lead{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+.boss .chip{background:color-mix(in srgb,var(--paper) 12%,transparent);border-color:transparent;color:var(--paper)}
+.boss-top{display:flex;gap:14px;align-items:center}
+.boss .av{--h:24}
+.hp{flex:1;display:grid;gap:6px}
+.hp .pbar{height:16px;background:color-mix(in srgb,var(--paper) 15%,transparent)}
+.hp .pbar i{background:linear-gradient(90deg,var(--bad),var(--accent),var(--gold))}
+.bubble{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 16px;font-size:15.5px;font-weight:500}
+.tleft{height:8px;border-radius:9px;background:color-mix(in srgb,var(--paper) 15%,transparent);overflow:hidden}
+.tleft i{display:block;height:100%;background:var(--teal);transition:width 1s linear}
+.crown{position:relative}
+.crown svg{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:32px;height:32px;color:var(--gold)}
+.boss .btn:not(.primary){background:transparent;color:var(--paper);border-color:color-mix(in srgb,var(--paper) 30%,transparent)}
+.boss .disclaimer{color:var(--ink)}
+
+/* Resultado / pausa / certificado */
+.center{display:grid;gap:16px;justify-items:center;text-align:center}
+.big-stars{display:flex;gap:8px;color:var(--gold)}
+.big-stars svg{width:56px;height:56px}
+.big-stars .off{color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.ring{width:190px;height:190px}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:var(--line)} .ring .fg{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring text{font-family:var(--f-display);font-size:36px;font-weight:800;fill:var(--ink)}
+.cert{position:relative;border:2px solid var(--ink);border-radius:8px;padding:clamp(22px,5vw,48px);background:var(--paper);display:grid;gap:14px;text-align:center;outline:6px double var(--accent);outline-offset:-14px}
+.cert h2{font-size:clamp(30px,5vw,44px)}
+.cert .who{font-family:var(--f-display);font-size:clamp(34px,7vw,56px);font-weight:800;color:var(--accent)}
+.cert .sig{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
+.cert .sig div{border-top:1px solid var(--ink);padding-top:6px;min-width:160px}
+.cert img{width:60px;height:60px;border-radius:12px;justify-self:center}
+.errlist{display:grid;gap:12px}
+.err{display:grid;gap:6px}
+.err .ans{color:var(--ok);font-weight:600}
+.reflist{display:grid;gap:8px;font-size:15px}
+.reflist h3{font-size:19px;margin-top:12px;color:var(--violet)}
+.reflist p{padding-left:24px;text-indent:-24px}
+.sheet td:first-child{font-weight:600;white-space:nowrap}
+.title-xl{font-size:clamp(32px,5vw,44px)}
+.foot{text-align:center;font-size:13px;color:var(--muted);padding-top:8px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr} .hero-art{max-width:170px;justify-self:start;order:-1}
+  .facts{grid-template-columns:repeat(2,1fr)} .how{grid-template-columns:1fr} .tools{grid-template-columns:1fr 1fr}
+  .duo,.quad{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr 1fr}
+  .stop{grid-template-columns:52px 1fr;gap:10px} .node{width:48px;height:48px;border-radius:16px} .rail::after{top:62px}
+  .brand span{display:none} .timer .tbar{display:none}
+  .match{gap:8px} .mi{font-size:14px;padding:10px;min-height:48px}
+  .top-in{gap:6px} .tot{display:none} .prio{font-size:10.5px} .chip{padding:5px 8px;font-size:13px} .ibtn{width:32px;height:32px}
+  .lban,.lbody,.qban,.qbody{padding:18px} .lban::after{font-size:96px}
+  .card{padding:18px}
+}
+@media (max-width:400px){
+  .top-in>span[title]{display:none} .timer svg{display:none}
+  .stats .fact{padding:12px 8px} .stats .fact b{font-size:24px} .stats .fact span{font-size:12px}
+  .facts .fact b{font-size:28px} .hero h1{font-size:44px}
+  .btn{padding:12px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="top-in" id="top"></div></header>
+<main><div class="wrap" id="app" tabindex="-1"></div></main>
+<canvas id="fx"></canvas>
+
+<script>
+/* ============ CONTENIDO DEL TALLER ============ */
+/* Fuentes: clases de Michelle Behrens (Terapia Familiar Sistémica; Terapia Narrativa) + exposiciones del curso. */
+
+const CHARS = [
+  {id:"victor", n:"Víctor", h:22},
+  {id:"augusto", n:"Augusto", h:205},
+  {id:"erika", n:"Erika", h:330},
+  {id:"ani", n:"Annie", h:160},
+  {id:"karla", n:"Karla", h:250},
+  {id:"carla", n:"Carla", h:12},
+  {id:"mariagabriela", n:"María Gabriela", h:190},
+  {id:"lucia", n:"Lucía", h:45},
+  {id:"michelle", n:"Michelle", h:24, prof:true}
+];
+
+const POWERS = {
+  vida:  {n:"Vida extra", d:"Empiezas cada mundo con 4 vidas en vez de 3."},
+  "5050":{n:"50/50", d:"Una vez por mundo, elimina dos respuestas incorrectas."},
+  pista: {n:"Pista", d:"Dos veces por mundo, tacha una respuesta incorrecta."},
+  escudo:{n:"Escudo", d:"Tu primer error de cada mundo no te quita vida."},
+  doble: {n:"Doble XP", d:"Ganas 50% más de experiencia en cada acierto."}
+};
+
+const WORLDS = [
+/* ---------------------------------------------------------------- 1 */
+{
+ id:"sis1", n:"¿Qué es la terapia sistémica?", short:"Sistémica I", prio:true,
+ who:"Ackerman · Bateson · Satir · Bertalanffy", src:"Clase de Michelle Behrens: Terapia Familiar Sistémica", hue:22, icon:"home",
+ cards:[
+ {t:"¿Qué es la terapia familiar sistémica?",
+  b:"<p>Es un modelo <b>relacional</b>: entiende el malestar dentro del sistema de vínculos de la persona. Su premisa: <q>la familia o pareja organiza, limita, apoya, nutre u obstaculiza al individuo</q>. El sistema es <b>un todo</b>.</p><p><b>Familia</b> (Zinker): <q>sistema de individuos comprometidos a permanecer juntos a lo largo de un período de tiempo extenso, manteniendo de este modo su continuidad</q>.</p><p><b>Sistema familiar</b>: conjunto de personas relacionadas entre sí que forman una unidad frente al medio externo.</p>",
+  k:"Sistémica = foco en relaciones, vínculos e interacción, no en el individuo aislado."},
+ {t:"¿Cuándo hacemos terapia familiar?",
+  b:"<p>Michelle propone tres preguntas: ¿quién <b>presenta el síntoma</b>? ¿quién <b>demuestra el sufrimiento</b>? ¿quién <b>realiza la demanda</b>?</p><ul><li>Si las tres respuestas coinciden en la <b>misma persona</b> → terapia <b>individual</b>.</li><li>Si se <b>reparten</b> entre varios miembros del sistema → terapia <b>familiar</b>.</li></ul>",
+  k:"Síntoma, sufrimiento y demanda: ¿una persona o varias?"},
+ {t:"El sistémico entre los modelos de psicoterapia",
+  b:"<p>La clase compara seis escuelas. El <b>sistémico</b>:</p><ul><li>Modelo: <b>relacional / estructural</b></li><li>Postura: experto–familia / persona–familia</li><li>Relación: <b>directivo–colaborativo</b></li><li>Objetivo: <b>mejorar las relaciones interpersonales</b></li><li>Método: <b>relacional / conversacional</b>; unidad de análisis: las relaciones interpersonales</li></ul><p>Contraste: el <b>humanístico</b> es filosófico/humano, relación Yo–Tú, persona–persona, método fenomenológico y objetivo <q>facilitar el crecimiento autodirigido</q>.</p><p class='quote'>“No hay buenas o malas terapias, lo que hay es vínculos que funcionan y vínculos que no lo hacen.”</p>",
+  k:"Sistémico: relacional, conversacional, objetivo = mejorar relaciones interpersonales."},
+ {t:"Historia: 1952–1962",
+  b:"<ul><li><b>1952 Bateson</b>: proyecto de investigación (comunicación). Se une <b>Don Jackson</b> → teoría del <b>doble vínculo</b>.</li><li><b>1954 Bowen</b>: la enfermedad del hijo es resultado de un trastorno menos severo de la madre.</li><li><b>John Bell</b> acuña el término <q>terapia familiar</q>.</li><li><b>Nathan Ackerman</b>: el conflicto <b>interpersonal precede</b> al intrapsíquico.</li><li><b>1959</b>: Don Jackson funda el <b>MRI</b> (Palo Alto). <b>1961</b>: se incorporan Watzlawick, Haley y Weakland.</li><li>En Inglaterra, <b>Laing</b> trabaja con familias. <b>1962</b>: nace la revista <b>Family Process</b>.</li><li>1960–1970 se delinean las estructuras familiares; en los 80 y 90 se desarrollan las concepciones particulares.</li></ul>",
+  k:"Bell = nombre; Ackerman = interpersonal antes que intrapsíquico; Jackson = MRI 1959 y doble vínculo."},
+ {t:"Tres frases que definen el enfoque",
+  b:"<p class='quote'>“El conflicto interpersonal precede al conflicto intrapsíquico… la patología familiar se debe a la falta de adaptación a nuevos roles.” <cite>Nathan Ackerman</cite></p><p class='quote'>“El funcionamiento familiar se organiza en torno a reglas… la disfunción emerge cuando las reglas se hacen ambiguas.” <cite>MRI</cite></p><p class='quote'>“El problema presentado pocas veces es el problema real; la forma que tiene la gente de encarar el problema es la que crea el problema real.” <cite>Virginia Satir</cite></p>",
+  k:"Ackerman → roles; MRI → reglas; Satir → la forma de encarar el problema."},
+ {t:"Subsistemas y límites",
+  b:"<p><b>Subsistemas</b>: conyugal, parental y fraternal.</p><p><b>Límites</b>: líneas de demarcación que regulan el intercambio entre subsistemas.</p><ul><li><b>Claros</b>: definidos y flexibles (lo sano).</li><li><b>Rígidos</b>: poco contacto, cada quien aislado.</li><li><b>Difusos</b>: todos se meten en todo, poca autonomía.</li></ul><p><b>Funcionamiento</b> familiar: cohesión, adaptabilidad, límites y fronteras, comunicación e individualidad.</p>",
+  k:"Límites claros, rígidos o difusos."},
+ {t:"Las 9 propiedades del sistema",
+  b:"<ol><li><b>Totalidad</b>: el todo es más que la suma de las partes; si cambia uno, cambia el sistema.</li><li><b>Causalidad circular</b>: A influye en B y B en A; no hay culpable lineal.</li><li><b>Equifinalidad</b>: distintos orígenes pueden llevar al mismo resultado.</li><li><b>Equicausalidad</b>: un mismo origen puede llevar a resultados distintos.</li><li><b>Limitación</b>: al adoptar una secuencia de interacción, se reducen las otras respuestas posibles.</li><li><b>Reglas de relación</b>: qué se puede y no se puede hacer en la relación.</li><li><b>Ordenación jerárquica</b>: hay niveles de poder y responsabilidad.</li><li><b>Teleología</b>: el sistema se orienta a fines y se adapta para lograrlos.</li><li><b>Homeostasis</b>: tendencia a mantener el equilibrio.</li></ol><p class='note'>Definiciones según la Teoría General de Sistemas (Bertalanffy, 1968) y Watzlawick, Beavin y Jackson (1967).</p>",
+  k:"Memoriza las 9: Totalidad, Causalidad circular, Equifinalidad, Equicausalidad, Limitación, Reglas, Jerarquía, Teleología, Homeostasis."},
+ {t:"Ciclo vital de la familia",
+  b:"<p>Etapas de la clase (basadas en Carter y McGoldrick, 1989):</p><ol><li><b>Joven adulto no emancipado</b>: diferenciarse de la familia de origen; relaciones con iguales; afirmarse en el trabajo.</li><li><b>Pareja recién casada</b>: compromiso con el nuevo sistema; incluir al cónyuge en la familia extensa.</li><li><b>Familia con hijos pequeños</b>: aceptar nuevos miembros; crear los roles parentales; incluir a los abuelos.</li><li><b>Familia con adolescentes</b>: aumentar la flexibilidad de los límites para que el adolescente entre y salga del sistema; atender a la generación de los abuelos.</li><li><b>Emancipación de los hijos</b>: aceptar entradas y salidas; relación adulto–adulto; afrontar enfermedad y muerte de los padres.</li><li><b>Últimas etapas de la vida</b>: aceptar el cambio de roles generacionales; afrontar la muerte ajena y preparar la propia; revisar e integrar la vida.</li></ol>",
+  k:"Cada etapa exige reajustes; la patología aparece cuando la familia no se adapta a los nuevos roles."}
+ ],
+ qs:[
+ {q:"Martín (9 años) tiene rabietas, pero él no parece sufrir: la que sufre es su madre, y quien pidió la consulta fue la maestra. Según la clase, ¿qué está indicado?",
+  o:["Terapia familiar","Terapia individual de Martín","Terapia individual de la madre","Esperar a que Martín pida ayuda"],a:0,
+  e:["Síntoma (Martín), sufrimiento (madre) y demanda (maestra) se reparten entre varias personas del sistema: eso indica terapia familiar.","Martín presenta el síntoma, pero el sufrimiento y la demanda están en otras personas. Solo sería individual si las tres cosas coincidieran en él.","La madre sufre, pero ella no presenta el síntoma ni hizo la demanda.","La clase no plantea esperar; plantea mirar quién presenta, quién sufre y quién demanda."]},
+ {q:"¿Cuál es la premisa de la terapia familiar sistémica según la clase?",
+  o:["La familia o pareja organiza, limita, apoya, nutre u obstaculiza al individuo","El síntoma es la expresión de un conflicto inconsciente individual","La conducta se aprende por refuerzo y castigo","La persona crece sola si se le da aceptación incondicional"],a:0,
+  e:["Es la frase de la clase: el individuo se entiende dentro de su sistema.","Esa es la lógica del psicoanálisis (dialéctica consciente–inconsciente).","Esa es la lógica del conductismo.","Eso se parece más al enfoque humanístico (crecimiento autodirigido)."]},
+ {q:"En el cuadro comparativo de la clase, ¿cuál es el OBJETIVO del modelo sistémico?",
+  o:["Mejorar las relaciones interpersonales","Facilitar el crecimiento autodirigido","Elucidación y transformación de la personalidad","Trascendencia del sí mismo"],a:0,
+  e:["Correcto: el sistémico es relacional y su unidad de análisis son las relaciones interpersonales.","Ese es el objetivo del humanístico.","Ese es el objetivo del psicoanálisis.","Ese es el objetivo del transpersonal."]},
+ {hc:"Historia: 1952–1962", q:"¿Quién acuñó el término “terapia familiar”?",
+  o:["John Bell","Nathan Ackerman","Murray Bowen","Gregory Bateson"],a:0,
+  e:["Según la clase, John Bell acuña el término.","Ackerman planteó que el conflicto interpersonal precede al intrapsíquico.","Bowen (1954) relacionó la enfermedad del hijo con un trastorno menos severo de la madre.","Bateson dirigió el proyecto de investigación de 1952."]},
+ {type:"order", q:"Ordena estos hitos de la historia de la terapia familiar (del más antiguo al más reciente).",
+  items:["Bateson inicia su proyecto de investigación (1952)","Bowen estudia a madres e hijos (1954)","Don Jackson funda el MRI (1959)","Se suman Watzlawick, Haley y Weakland (1961)","Nace la revista Family Process (1962)"],
+  e:"1952 Bateson → 1954 Bowen → 1959 MRI → 1961 Watzlawick, Haley y Weakland → 1962 Family Process."},
+ {q:"“El conflicto interpersonal precede al conflicto intrapsíquico.” ¿De quién es la idea?",
+  o:["Nathan Ackerman","Virginia Satir","Salvador Minuchin","Michael White"],a:0,
+  e:["Ackerman: lo intrapsíquico son conflictos interpersonales interiorizados.","La frase de Satir es que el problema presentado pocas veces es el problema real.","Minuchin habla de la estructura como demandas funcionales invisibles.","White es autor de la terapia narrativa."]},
+ {q:"“El problema presentado pocas veces es el problema real; la forma de encarar el problema es la que crea el problema real.” ¿Quién lo dijo?",
+  o:["Virginia Satir","Nathan Ackerman","El MRI","Steve de Shazer"],a:0,
+  e:["Es la cita de Satir en la clase.","La de Ackerman es sobre el conflicto interpersonal y los roles.","La del MRI es sobre las reglas que se vuelven ambiguas.","De Shazer no aparece con esta cita en la clase."]},
+ {type:"match", q:"Une cada propiedad del sistema con su definición.",
+  pairs:[["Causalidad circular","A influye en B y B influye en A"],["Equifinalidad","Distintos orígenes, mismo resultado"],["Equicausalidad","Un mismo origen, resultados distintos"],["Homeostasis","Tendencia a mantener el equilibrio"],["Totalidad","El todo es más que la suma de las partes"]],
+  e:"Truco: equiFINALidad mira el FINAL (mismo resultado); equiCAUSAlidad mira la CAUSA (mismo origen)."},
+ {q:"¿Cuál de estas NO es una de las 9 propiedades del sistema vistas en clase?",
+  o:["Transferencia","Teleología","Limitación","Ordenación jerárquica"],a:0,
+  e:["Transferencia es un concepto del psicoanálisis, no una propiedad del sistema.","Teleología sí es propiedad: el sistema se orienta a fines.","Limitación sí es propiedad: una secuencia reduce otras respuestas posibles.","Ordenación jerárquica sí es propiedad."]},
+ {q:"La hija de 16 años no puede cerrar su puerta, la madre lee su diario y todos opinan de todo. ¿Qué límites predominan?",
+  o:["Difusos","Rígidos","Claros","Ninguno: es cohesión sana"],a:0,
+  e:["Difusos: nadie tiene espacio propio y la autonomía se pierde.","Rígidos sería lo contrario: poco contacto y aislamiento.","Claros serían definidos y flexibles, con respeto a la privacidad.","La cohesión sana necesita límites claros, no la invasión."]},
+ {q:"¿Qué tarea corresponde a la FAMILIA CON ADOLESCENTES?",
+  o:["Aumentar la flexibilidad de los límites para que el adolescente entre y salga del sistema","Crear los roles parentales","Diferenciar el self de la familia de origen","Afrontar la muerte ajena y preparar la propia"],a:0,
+  e:["Es la tarea central de esa etapa del ciclo vital.","Eso es en la familia con hijos pequeños.","Eso es del joven adulto no emancipado.","Eso es de las últimas etapas de la vida."]},
+ {q:"¿Cuáles son los tres subsistemas familiares vistos en clase?",
+  o:["Conyugal, parental y fraternal","Individual, social y cultural","Paterno, materno y filial","Nuclear, extenso y político"],a:0,
+  e:["Correcto. Minuchin agrega el holón individual, pero los tres subsistemas son estos.","Esos no son los subsistemas de la clase.","No se dividen por padre y madre, sino por funciones (conyugal y parental).","Esos son tipos de familia, no subsistemas."]}
+ ]
+},
+/* ---------------------------------------------------------------- 2 */
+{
+ id:"sis2", n:"Modelos, terapeuta y patología", short:"Sistémica II", prio:true,
+ who:"Bowen · Nagy · Minuchin · Haley · Linares", src:"Clase de Michelle Behrens: Terapia Familiar Sistémica", hue:200, icon:"map",
+ cards:[
+ {t:"El mapa de modelos sistémicos",
+  b:"<table class='mini'><tr><th>Grupo</th><th>Autores</th><th>Intervenciones</th></tr><tr><td>Psicoanalíticos / Transgeneracionales</td><td><b>Bowen</b><br><b>Boszormenyi-Nagy</b></td><td>Genogramas, triángulos emocionales<br>Lealtades invisibles</td></tr><tr><td>Experiencial</td><td>Whitaker, Satir</td><td>Role playing, estructura familiar, comunicación</td></tr><tr><td>Estructural</td><td>Minuchin</td><td>Reestructuración familiar (espacio y personas), reglas, triángulos, fronteras, ciclo evolutivo</td></tr><tr><td>Estratégico</td><td>Haley, Madanes, Milán, MRI</td><td>Paradojas, ordalías, reencuadres, preguntas circulares, connotación positiva, función del síntoma</td></tr></table>",
+  k:"Bowen = genograma y triángulos. Nagy = lealtades invisibles. Estratégico = paradojas y preguntas circulares."},
+ {t:"Los posmodernos y el ultramoderno",
+  b:"<table class='mini'><tr><th>Modelo</th><th>Autores</th><th>Claves</th></tr><tr><td>Breve centrada en soluciones</td><td>Insoo Kim Berg, de Shazer</td><td>Escala, pregunta milagro, excepciones</td></tr><tr><td>Colaborativo</td><td>Anderson, Goolishian</td><td>Expertos conversacionales, contexto y justicia social, co-construcción</td></tr><tr><td>Perspectiva feminista</td><td>Thelma Jean Goodrich</td><td>Comunicación dialógica, contexto social, análisis de poder, límites y jerarquía, activismo social</td></tr><tr><td>Narrativo</td><td>White, Epston, Freedman, Combs</td><td>Historias saturadas vs. alternas, externalización, resultados únicos, re-autoría, remembranza</td></tr><tr><td><b>Ultramoderna</b></td><td>Juan Luis Linares</td><td>Nutrición relacional vs. maltrato; inteligencia terapéutica (empatía, reformulación, prescripción, expresión emocional)</td></tr></table><p class='note'>En la lámina aparece “Kimberg”: se refiere a Insoo Kim Berg, esposa y colega de Steve de Shazer.</p>",
+  k:"Cada modelo posmoderno tiene su “firma”: escala/milagro, co-construcción, poder/género, externalización."},
+ {t:"Moderno vs. posmoderno",
+  b:"<table class='mini'><tr><th>Modernos</th><th>Posmodernos</th></tr><tr><td>No toman en cuenta género, poder, raza</td><td>Toman en cuenta género, poder, raza</td></tr><tr><td>Énfasis en el problema</td><td>Énfasis en el lenguaje</td></tr><tr><td>No toman en cuenta el contexto social</td><td>El contexto social es parte del problema y de la solución</td></tr><tr><td>El terapeuta es el experto, el que sabe</td><td>Pensamiento crítico del terapeuta</td></tr><tr><td>No toman en cuenta la opresión</td><td>Terapeuta sensible a la opresión</td></tr><tr><td>Terapeuta responsable del cambio</td><td>Terapeuta partícipe del cambio: co-construye</td></tr><tr><td>Valoran el conocimiento experto</td><td>Valoran el conocimiento local</td></tr><tr><td>Los expertos asignan significados a las historias</td><td>Las personas se definen a sí mismas y construyen vidas significativas con sus historias</td></tr></table>",
+  k:"Posmoderno = lenguaje, contexto, conocimiento local, terapeuta que co-construye."},
+ {t:"Linares: nutrición relacional",
+  b:"<p><b>Personalidad</b>: <q>dimensión individual de la experiencia relacional acumulada en diálogo entre pasado y presente, encuadrada por un sustrato biológico y uno cultural</q>. Las personas son moldeadas por la relación.</p><p>La <b>nutrición relacional</b> (cariño y ternura) es el motor que construye la personalidad. Su carencia está en la base de los trastornos.</p><div class='quad'><div><b>Conyugalidad armoniosa + parentalidad conservada</b><span>Nutrición relacional plena</span></div><div><b>Armoniosa + parentalidad deteriorada</b><span>Deprivaciones (depresión, TP dependencia)</span></div><div><b>Disarmónica + parentalidad conservada</b><span>Triangulaciones (neurosis, psicosis por desconfirmación, límite)</span></div><div><b>Disarmónica + parentalidad deteriorada</b><span>Caotizaciones (sociopatías, antisocial)</span></div></div><p class='note'>Linares, J. L. (2012). Terapia familiar ultramoderna. Herder.</p>",
+  k:"Dos ejes: cómo se llevan los padres como pareja (conyugalidad) y cómo ejercen como padres (parentalidad)."},
+ {t:"Objetivos y características",
+  b:"<p><b>Objetivos</b>: aliviar el sufrimiento; buscar el cambio y eliminar el síntoma; <b>estabilizar el sistema antes de trabajar con las partes</b>; explicar patrones organizacionales; las reglas y estructuras invisibles conforman el fondo; las fronteras garantizan seguridad y crecimiento; enfocarse en los <b>recursos</b> de la familia.</p><p><b>Características</b>: contexto relacional; énfasis en el vínculo; <b>énfasis en la salud y no en la enfermedad</b>; la disfunción la identifica la familia; frecuencia <b>cada 2–3 semanas</b>, menos sesiones y más largas.</p>",
+  k:"Estabilizar el sistema primero, salud antes que enfermedad, sesiones cada 2–3 semanas."},
+ {t:"Herramientas y perfil del terapeuta",
+  b:"<p><b>Herramientas</b>: hipótesis (prueba y descarta), preguntas abiertas, <b>preguntas circulares</b>, intervenciones paradójicas, trabajo con el espacio entre las personas, pregunta milagro, significado o función del síntoma, miembros como actores, uso del mismo lenguaje de la familia.</p><p><b>El terapeuta sistémico</b>: atento a proceso, estructura, reglas, triángulos y fronteras; <b>partícipe</b> del problema y de las soluciones; <b>activo, manda tareas</b>; persuasivo, curioso y creativo; pensamiento crítico; <b>método subversivo</b> (<q>tira una bombita y se retira</q>); optimista; hace terapia personal y supervisión; sabe que no hay una realidad única.</p><p class='quote'>“Mientras más trabaja el terapeuta, menos la familia: no más de 14 palabras, escuchar el doble de lo que hablamos.”</p>",
+  k:"Regla de oro de Michelle: máximo 14 palabras y escuchar el doble."},
+ {t:"Preguntas sistémicas de la clase",
+  b:"<ul><li>¿Qué eventos o comportamientos han precipitado el problema?</li><li>¿Qué métodos ha usado la familia para lidiar con el problema?</li><li>¿Qué piensas tú de lo que dijo él? <i>(circular)</i></li><li>¿Qué crees que diría tu mamá de lo que acabas de decir? <i>(circular)</i></li><li>¿Ha habido algún momento en que el problema no apareciera? <i>(excepción)</i></li><li>¿En qué forma ese síntoma ha sido beneficioso para ustedes? <i>(función del síntoma)</i></li><li>Si se despertara una mañana sin el problema, ¿cómo sería su vida? <i>(milagro)</i></li><li>¿Qué tiene de bueno esta familia? ¿Qué funciona y no quisiera cambiar? <i>(recursos)</i></li><li>Actúa como si tuvieras el síntoma <i>(bueno para niños)</i></li></ul><p>Las <b>preguntas circulares</b> piden a una persona hablar de la relación entre otras o de lo que otra piensa: así aparece la información relacional.</p>",
+  k:"Circular = pregunto a uno por lo que piensa o haría otro."},
+ {t:"Estado ideal de la familia",
+  b:"<p>Según la mirada gestáltica que cierra la clase:</p><ul><li><b>Fronteras claras y flexibles</b>.</li><li>Los miembros se permiten diferir y aprecian las diferencias.</li><li>Se animan y apoyan de modos nutricios; respeto mutuo y lealtad.</li><li>Están en el presente: terminan una interacción antes de empezar otra.</li><li>Tienen paciencia y saben dejar partir cuando es necesario.</li><li>Son curiosos por los sentimientos del otro; sus soluciones son creativas y hasta juguetonas.</li></ul>",
+  k:"Familia sana = fronteras claras y flexibles + diferencias respetadas."}
+ ],
+ qs:[
+ {q:"Genogramas y triángulos emocionales son intervenciones de…",
+  o:["Bowen (transgeneracional)","Minuchin (estructural)","Linares (ultramoderna)","White (narrativa)"],a:0,
+  e:["Bowen, dentro de los modelos psicoanalíticos o transgeneracionales.","Minuchin trabaja con reestructuración, reglas y fronteras.","Linares trabaja con nutrición relacional.","White trabaja con externalización e historias alternas."]},
+ {q:"Las “lealtades invisibles” son el aporte de…",
+  o:["Boszormenyi-Nagy","Bowen","Haley","Goodrich"],a:0,
+  e:["Correcto: Nagy, modelo transgeneracional.","Bowen aporta genogramas y triángulos emocionales.","Haley es del modelo estratégico.","Goodrich es la perspectiva feminista."]},
+ {q:"Intervenciones paradójicas, ordalías, reencuadres y preguntas circulares pertenecen al modelo…",
+  o:["Estratégico (Haley, Madanes, Milán, MRI)","Estructural (Minuchin)","Colaborativo (Anderson, Goolishian)","Experiencial (Whitaker, Satir)"],a:0,
+  e:["Son las intervenciones del estratégico en el cuadro de la clase.","El estructural reorganiza espacio, personas, reglas y fronteras.","El colaborativo trabaja con co-construcción y conversación.","El experiencial usa role playing y comunicación."]},
+ {type:"match", q:"Une cada modelo posmoderno con su autor o autores según el cuadro de la clase.",
+  pairs:[["Centrada en soluciones","Insoo Kim Berg y de Shazer"],["Colaborativo","Anderson y Goolishian"],["Perspectiva feminista","Thelma Jean Goodrich"],["Narrativo","White, Epston, Freedman y Combs"],["Ultramoderna","Juan Luis Linares"]],
+  e:"Este cuadro es de los más probables en el examen: aprende autor + técnica firma de cada fila."},
+ {q:"¿Cuál de estas es una característica de los modelos POSMODERNOS?",
+  o:["Énfasis en el lenguaje y valoración del conocimiento local","El terapeuta es el experto y responsable del cambio","No toma en cuenta el contexto social","Énfasis en el problema"],a:0,
+  e:["Correcto: lenguaje, conocimiento local, contexto social y co-construcción.","Eso es moderno.","Eso es moderno; en el posmoderno el contexto es parte del problema y de la solución.","Eso es moderno."]},
+ {q:"En los modelos posmodernos, ¿quién tiene el poder de definir la identidad de las personas?",
+  o:["Las propias personas, con el conocimiento de los detalles de su vida","El terapeuta, porque sabe más","Los expertos que decodifican la estructura de las historias","El diagnóstico del manual"],a:0,
+  e:["Así lo dice el cuadro: las personas se definen a sí mismas.","Esa es la postura moderna.","Esa es la postura moderna sobre los significados.","El diagnóstico como definición de identidad es lo que cuestionan los posmodernos."]},
+ {q:"Para Linares, la conyugalidad ARMONIOSA con parentalidad CONSERVADA produce…",
+  o:["Nutrición relacional plena","Deprivaciones","Triangulaciones","Caotizaciones"],a:0,
+  e:["Es el cuadrante sano del modelo.","Deprivaciones = armoniosa con parentalidad deteriorada.","Triangulaciones = disarmónica con parentalidad conservada.","Caotizaciones = disarmónica con parentalidad deteriorada."]},
+ {q:"Para Linares, ¿qué es el motor que construye la personalidad?",
+  o:["La nutrición relacional (cariño y ternura)","El refuerzo positivo","La resolución del complejo de Edipo","La autorrealización"],a:0,
+  e:["Así aparece en la clase: sin ella no se construye una personalidad madura.","Eso es conductismo.","Eso es psicoanálisis.","Eso es humanismo (Maslow)."]},
+ {q:"Según la clase, ¿con qué frecuencia se ve a la familia en terapia sistémica?",
+  o:["Cada 2–3 semanas, con menos sesiones y más largas","Varias veces por semana","Semanal, de 45 minutos y por tiempo indefinido","Solo una sesión"],a:0,
+  e:["Así lo dice la lámina de características.","Ese ritmo es más del psicoanálisis clásico.","No es lo que plantea la clase.","Ningún modelo de la clase fija una única sesión."]},
+ {q:"¿Cuál es una pregunta CIRCULAR?",
+  o:["¿Qué crees que diría tu mamá de lo que acabas de decir?","¿Desde cuándo te sientes así?","¿Por qué crees que eres así?","¿Cuántas horas duermes?"],a:0,
+  e:["Circular: le pido a uno que hable desde la perspectiva de otro miembro.","Es una pregunta lineal sobre el tiempo.","Es lineal y además busca causas internas.","Es una pregunta cerrada de información."]},
+ {q:"Según Michelle, ¿qué regla práctica sigue el terapeuta sistémico al hablar?",
+  o:["No más de 14 palabras y escuchar el doble de lo que habla","Interpretar todo lo que la familia dice","Hablar más que la familia para guiarla","No intervenir nunca"],a:0,
+  e:["“Mientras más trabaja el terapeuta, menos la familia.”","Interpretar todo no es la postura de la clase.","Es justo al revés.","El terapeuta sistémico es activo y manda tareas."]},
+ {q:"“Tira una bombita y se retira” describe…",
+  o:["El método subversivo del terapeuta sistémico","La técnica de la escultura","La postura de no saber","La ceremonia definicional"],a:0,
+  e:["Así describe Michelle el método subversivo: una intervención breve que mueve al sistema.","La escultura es de Satir y es física.","La postura de no saber es colaborativa.","La ceremonia definicional es narrativa."]},
+ {q:"¿Cuál de estos es un OBJETIVO de la terapia familiar sistémica según la clase?",
+  o:["Estabilizar el sistema antes de trabajar con las partes","Analizar la transferencia","Buscar la causa en la infancia de un solo miembro","Mantener el síntoma porque es funcional"],a:0,
+  e:["Es uno de los objetivos de la lámina.","La transferencia es del psicoanálisis.","El enfoque es relacional, no de un solo miembro.","El objetivo es aliviar el sufrimiento y eliminar el síntoma."]}
+ ]
+},
+/* ---------------------------------------------------------------- 3 */
+{
+ id:"estr", n:"Minuchin y Satir", short:"Estructural", prio:false,
+ who:"Salvador Minuchin · Virginia Satir", src:"Exposición: Modelo estructural", hue:150, icon:"grid",
+ cards:[
+ {t:"¿Qué es el modelo estructural?",
+  b:"<p>Terapia que interviene en el <b>contexto relacional</b> para explicar y dar sentido a las conductas, funcionales y disfuncionales. El terapeuta es <b>directo y activo</b>: busca que la familia ensaye nuevas formas de relación.</p><p class='quote'>“La estructura familiar es el conjunto invisible de demandas funcionales que organizan los modos en que interactúan los miembros de una familia.” <cite>Minuchin, 1974</cite></p><p>Soluciones estructurales: <b>restablecer jerarquías, límites claros, definir roles, disolver alianzas disfuncionales</b>.</p>",
+  k:"Estructura = demandas funcionales invisibles."},
+ {t:"Aglutinadas vs. desligadas",
+  b:"<div class='duo'><div><b>Aglutinadas</b><p>Límites internos difusos. Pertenencia exagerada, poca autonomía. Lo que le pasa a uno le pasa a todos.</p></div><div><b>Desligadas</b><p>Límites rígidos. Autonomía exagerada, poca pertenencia y lealtad. No recurren a otros cuando lo necesitan.</p></div></div><p>Minuchin: resolver problemas exige <b>cambios de segundo orden</b> (alterar las reglas familiares), no de primer orden (modificar conductas aisladas).</p><p>Subsistema <b>fraternal</b> = el <q>primer laboratorio social</q>.</p>",
+  k:"Aglutinada = difusa; desligada = rígida."},
+ {t:"Holones, espontaneidad y joining",
+  b:"<p><b>Holón</b>: entidad que es a la vez un todo y parte de un sistema mayor (individual, conyugal, parental, hermanos).</p><p><b>Espontaneidad</b>: dominar la técnica y luego <q>olvidarla</q> para actuar de forma genuina. No es falta de planificación.</p><p><b>Joining</b> (coparticipación): el terapeuta se integra al sistema para ganar confianza antes de reestructurar. Posiciones: <b>cercana</b> (confirma lo positivo, apoya), <b>intermedia</b> (oyente activo que sigue el proceso), <b>distante</b> (director que diseña secuencias).</p>",
+  k:"Joining antes de cualquier cambio."},
+ {t:"Las tres estrategias de cambio",
+  b:"<ol><li><b>Cuestionar el síntoma</b>: escenificación, enfoque, intensidad.</li><li><b>Cuestionar la estructura</b>: fijación de fronteras, desequilibramiento, complementariedad.</li><li><b>Cuestionar la realidad familiar</b>: reencuadramiento, construcciones y metáforas, insistencia en los lados fuertes.</li></ol><p class='note'>Minuchin y Fishman (1981), Técnicas de terapia familiar.</p>",
+  k:"Síntoma · Estructura · Realidad."},
+ {t:"Virginia Satir: comunicación y autoestima",
+  b:"<p class='quote'>“Si podemos sanar a la familia, podemos sanar al mundo.”</p><p>La familia es como un <b>témpano de hielo</b>: solo vemos la décima parte. Satir está en el grupo <b>experiencial</b> (con Whitaker).</p><div class='duo'><div><b>Familia conflictiva</b><p>Autoestima baja, comunicación vaga e indirecta, reglas inflexibles, vínculos basados en el temor.</p></div><div><b>Familia nutricia</b><p>Autoestima alta, comunicación clara y congruente, reglas flexibles y revisables, vínculos abiertos y libres.</p></div></div>",
+  k:"Satir = autoestima + comunicación congruente + reglas flexibles."},
+ {t:"Las 4 posturas y la quinta",
+  b:"<ul><li><b>Acusador</b>: culpa a los demás. <i>“Tú nunca haces nada bien.”</i></li><li><b>Aplacador</b>: se disculpa en exceso por miedo al rechazo. <i>“Lo importante es que tú estés feliz.”</i></li><li><b>Computador</b>: hiperracional y frío. <i>“No hay razón para ponerse sentimental.”</i></li><li><b>Distractor</b>: cambia de tema. <i>“¿Por qué tan serios? Contemos un chiste.”</i></li></ul><p>La alternativa es <b>nivelar</b>: tono, palabras, postura y sentimientos alineados (comunicación congruente: <q>yo siento, yo necesito</q>).</p><p><b>Técnicas</b>: escultura familiar, comunicación congruente, fiesta de las partes, reconstrucción familiar, la olla (autoestima), contacto físico.</p>",
+  k:"Acusador, aplacador, computador, distractor → nivelador."}
+ ],
+ qs:[
+ {q:"Para Minuchin, la estructura familiar es…",
+  o:["El conjunto invisible de demandas funcionales que organizan la interacción","Las reglas escritas que ponen los padres","El árbol genealógico de tres generaciones","La suma de las personalidades"],a:0,
+  e:["Es su definición textual.","Las reglas son implícitas, no escritas.","Eso es el genograma de Bowen.","El sistema es más que la suma de sus partes."]},
+ {q:"En la familia Pérez nadie pide ayuda a nadie; cada uno resuelve solo y casi no saben qué le pasa al otro. Es una familia…",
+  o:["Desligada","Aglutinada","Nutricia","Triangulada"],a:0,
+  e:["Límites rígidos y autonomía exagerada.","La aglutinada es lo contrario: todos metidos en todo.","Nutricia es el término de Satir para la familia sana.","No se describe a un hijo atrapado entre los padres."]},
+ {type:"match", q:"Une cada técnica de Minuchin con lo que hace.",
+  pairs:[["Escenificación","Representar en sesión la interacción disfuncional"],["Intensidad","Repetir mensajes para vencer la resistencia"],["Desequilibramiento","Alterar la jerarquía para que el sistema se reacomode"],["Fijación de fronteras","Marcar límites y respetar el espacio de cada uno"],["Lados fuertes","Validar recursos y logros escondidos"]],
+  e:"Escenificación e intensidad cuestionan el síntoma; fronteras y desequilibramiento, la estructura; lados fuertes, la realidad."},
+ {q:"Reencuadramiento, construcciones y metáforas e insistencia en los lados fuertes cuestionan…",
+  o:["La realidad familiar","El síntoma","La estructura familiar","El joining"],a:0,
+  e:["Son las técnicas de la tercera estrategia.","El síntoma se cuestiona con escenificación, enfoque e intensidad.","La estructura se cuestiona con fronteras, desequilibramiento y complementariedad.","El joining no es una estrategia de cambio."]},
+ {q:"En el joining, el terapeuta valida lo positivo y muestra apoyo empático. ¿Qué posición es?",
+  o:["Cercanía","Intermedia","Distante","Desequilibramiento"],a:0,
+  e:["Cercanía = confirmación de lo positivo y apoyo.","La intermedia es la del oyente activo que sigue el proceso.","La distante es la del director.","Eso es una técnica de cambio, no una posición de joining."]},
+ {q:"Una persona dice: “No te preocupes por mí, de verdad estoy bien con lo que tú decidas”. Para Satir es un…",
+  o:["Aplacador","Acusador","Computador","Distractor"],a:0,
+  e:["Cede y se anula por miedo al rechazo.","El acusador culpa al otro.","El computador se va a lo racional.","El distractor cambia de tema."]},
+ {hc:"Las 4 posturas y la quinta", q:"El terapeuta pide a la familia que coloque a sus miembros con posturas, miradas y distancias que muestren sus relaciones. Es…",
+  o:["La escultura familiar (Satir)","La escenificación (Minuchin)","La ceremonia definicional (White)","El equipo reflexivo (Andersen)"],a:0,
+  e:["La escultura es física y estática.","En la escenificación la familia actúa una interacción, no posa.","Es una técnica narrativa con testigos.","El equipo reflexivo conversa delante de la familia."]},
+ {q:"En Satir, “la olla” es una metáfora de…",
+  o:["La autoestima o valía personal","El enojo acumulado","Los límites familiares","El ciclo vital"],a:0,
+  e:["Olla llena = autoestima alta; vacía = inseguridad.","No es una metáfora del enojo.","No habla de límites.","No es sobre etapas."]},
+ {q:"¿Qué propone Satir para no caer en las cuatro posturas defensivas?",
+  o:["Nivelar: comunicación congruente y respetuosa","Callar para evitar el conflicto","Responder con lógica","Cambiar de tema"],a:0,
+  e:["Tono, palabras, cuerpo y sentimiento alineados.","Callar se parece al aplacador.","Eso es el computador.","Eso es el distractor."]}
+ ]
+},
+/* ---------------------------------------------------------------- 4 */
+{
+ id:"breve", n:"Terapias breves: MRI y soluciones", short:"Breves", prio:false,
+ who:"Watzlawick · Weakland · Fisch · de Shazer · Kim Berg", src:"Exposiciones: Terapia MRI (M. G. González) y Terapia breve centrada en soluciones", hue:265, icon:"loop",
+ cards:[
+ {t:"¿Qué es la terapia del MRI?",
+  b:"<p>Terapia breve del <b>Mental Research Institute</b> de Palo Alto (Don Jackson lo fundó en 1959). Autores: <b>Watzlawick, Weakland, Fisch y Segal</b>.</p><p>Interviene sobre las <b>soluciones intentadas</b>: lo que la persona y su familia hacen para resolver el problema.</p><p>Una <b>dificultad</b> se vuelve <b>problema</b> cuando se intenta resolver mal y, tras fracasar, se sigue aplicando la misma solución: ciclo sintomático.</p>",
+  k:"MRI: el intento de solución mantiene el problema."},
+ {t:"Cambio 1 y cambio 2",
+  b:"<div class='duo'><div><b>Cambio 1</b><p>Más de lo mismo: variaciones dentro de la misma clase de soluciones. Mantiene el síntoma.</p></div><div><b>Cambio 2</b><p>Una nueva clase de solución. Reduce o elimina el síntoma. Es la meta.</p></div></div><p>Metas: definición operativa, <b>cambio mínimo</b> y concreto, apartarse del impulso básico (hacer algo diferente u opuesto), usar la postura del paciente y que el terapeuta adopte una <b>posición inferior</b>.</p>",
+  k:"Cambio 1 = más de lo mismo. Cambio 2 = algo distinto."},
+ {t:"Técnicas del MRI",
+  b:"<ul><li><b>Redefiniciones</b>: evitan las etiquetas del paciente.</li><li><b>Tareas directas</b>: hacer una conducta distinta.</li><li><b>Tareas paradójicas</b>: mantener el síntoma un tiempo.</li><li><b>Intervenciones metafóricas</b>: mensaje por analogía (el puente flexible).</li><li><b>Pacto con el diablo</b>: si no cumple la tarea, la alternativa es peor (dejar la terapia).</li></ul><p><b>Casos típicos</b>: forzar algo espontáneo (pedir que fracase), dominar algo temido aplazándolo (exponerse evitando el éxito), coacción (sabotaje benévolo), <q>quiero que quieras</q> (pedirlo directo), acusador y autodefensa (interferencia).</p>",
+  k:"Insomnio: no esforzarse por dormir; intentar seguir despierto."},
+ {t:"¿Qué es la terapia breve centrada en soluciones?",
+  b:"<p>De <b>Steve de Shazer e Insoo Kim Berg</b> (Brief Family Therapy Center, Milwaukee). Es pragmática: observar qué funciona, describir el futuro preferido y <b>hacer más de lo útil</b>.</p><p>La terapia es <b>conversación</b>: lo que decide el resultado es de qué conversamos y cómo.</p><div class='duo'><div><b>Problema-habla</b><p>¿Por qué pasa? ¿Quién tiene la culpa?</p></div><div><b>Solución-habla</b><p>¿Qué quieres en su lugar? ¿Cuándo ya ocurre?</p></div></div><p>Escucha en la <b>superficie</b> (Weakland), no en la profundidad (Ackerman).</p>",
+  k:"Si funciona, haz más de eso. Si no funciona, haz algo diferente."},
+ {t:"Las 5 herramientas de de Shazer",
+  b:"<ol><li><b>¿Qué ha mejorado?</b> desde que pidió la cita.</li><li><b>Pregunta milagro</b>: <q>Esta noche ocurre un milagro y el problema se resuelve. ¿Qué sería lo primero que notarías?</q></li><li><b>Excepciones</b>: momentos en que el problema no aparece; repetir lo que ya funciona.</li><li><b>Escala</b> 0–10: 10 = el día después del milagro; 0 = cómo estaba al empezar. <q>¿Qué haría que subieras medio punto?</q></li><li><b>Tarea</b>: observar, repetir, registrar.</li></ol><p>No promete milagros, no fija sesiones de antemano, y las tareas ingeniosas no funcionan mejor que las simples.</p>",
+  k:"Milagro · Excepciones · Escala · Tarea."}
+ ],
+ qs:[
+ {q:"¿Sobre qué interviene principalmente la terapia breve del MRI?",
+  o:["Las soluciones intentadas que mantienen el problema","El inconsciente","La jerarquía familiar","Las historias saturadas"],a:0,
+  e:["Correcto: la solución intentada es el problema.","Eso es psicoanálisis.","Eso es Minuchin.","Eso es narrativa."]},
+ {q:"Los padres castigan al hijo; como no funciona, castigan más fuerte y luego le quitan el teléfono. Es…",
+  o:["Cambio 1 (más de lo mismo)","Cambio 2","Una tarea paradójica","Un reencuadre"],a:0,
+  e:["Todo es castigo: misma clase de solución.","Cambio 2 sería una solución de otra clase.","Nadie prescribió el síntoma.","No hay un nuevo significado."]},
+ {q:"Juan se esfuerza cada noche por dormirse y cuanto más lo intenta, menos duerme. ¿Qué propone el MRI?",
+  o:["Pedirle que intente mantenerse despierto","Que se esfuerce más","Explorar su infancia","Una escala del 0 al 10"],a:0,
+  e:["Forzar algo espontáneo: se le pide que fracase en el intento.","Sería más de lo mismo.","No es la lógica del MRI.","Eso es de de Shazer."]},
+ {q:"¿Qué posición debe buscar el terapeuta del MRI frente al paciente?",
+  o:["Inferior (“one-down”)","Superior de experto","Neutral y distante","De director"],a:0,
+  e:["Es más fácil subir que bajar de posición.","Es lo contrario.","No es lo que plantea la exposición.","Eso se parece a la posición distante de Minuchin."]},
+ {type:"match", q:"Une cada técnica del MRI con su descripción.",
+  pairs:[["Redefinición","Evita las etiquetas del paciente"],["Tarea paradójica","Mantener el síntoma un tiempo"],["Intervención metafórica","Un mensaje a través de una analogía"],["Pacto con el diablo","Si no cumple, la alternativa es peor"]],
+  e:"La metáfora del puente flexible es una intervención metafórica."},
+ {q:"¿Cuál es una pregunta de “solución-habla”?",
+  o:["¿Cuándo ya ocurre un poco de lo que quieres?","¿Por qué te pasa esto?","¿Quién tiene la culpa?","¿Qué lo mantiene?"],a:0,
+  e:["Busca excepciones y futuro.","Problema-habla.","Problema-habla.","Problema-habla."]},
+ {q:"En la escala de de Shazer, ¿qué representa el 10?",
+  o:["El día después del milagro","El peor momento del problema","El inicio de la terapia","La meta del terapeuta"],a:0,
+  e:["10 = milagro; 0 = como estaba al empezar.","El 0 es el punto de partida.","Ese es el 0.","La meta la define el consultante."]},
+ {q:"¿Cuál de estas afirmaciones SÍ es de de Shazer?",
+  o:["Las tareas ingeniosas funcionan igual o peor que las simples","La pregunta milagro sirve para provocar milagros","Hay que fijar el número de sesiones","Hay que hallar la causa profunda"],a:0,
+  e:["Está en “Lo que de Shazer no promete”.","Dice justo lo contrario.","No lo ve necesario.","Prefiere la superficie."]},
+ {q:"¿Diferencia central entre el MRI y la terapia centrada en soluciones?",
+  o:["El MRI interrumpe lo que no funciona; la TBCS amplía lo que ya funciona","Son lo mismo","El MRI usa la pregunta milagro","La TBCS busca la causa en la infancia"],a:0,
+  e:["MRI: dejar de hacer más de lo mismo. TBCS: hacer más de las excepciones.","Comparten raíces, pero el foco cambia.","La pregunta milagro es de de Shazer.","La TBCS no busca causas profundas."]}
+ ]
+},
+/* ---------------------------------------------------------------- 5 */
+{
+ id:"colfem", n:"Colaborativa y feminista", short:"Colab. y feminista", prio:false,
+ who:"Anderson · Goolishian · Andersen · Goodrich · Brown", src:"Exposición: Voces y contextos (C. Rivas) + cuadro de la clase de Michelle", hue:340, icon:"chat",
+ cards:[
+ {t:"¿Qué es la terapia colaborativa?",
+  b:"<p>De <b>Harlene Anderson y Harold Goolishian</b> (posmoderna). Idea: <b>el lenguaje construye realidades</b>. No hay una única verdad; los significados se construyen. La terapia es una <b>indagación mutua</b>.</p><p>En la clase de Michelle: <b>expertos conversacionales</b>, importancia del contexto y la justicia social, <b>co-construcción</b>.</p><p><b>Postura de no saber</b>: el consultante es experto en su experiencia vivida; el terapeuta, experto en el proceso conversacional. Escucha con curiosidad, no corrige, no impone.</p>",
+  k:"Colaborativa = lenguaje + no saber + co-construcción."},
+ {t:"Tom Andersen y el equipo reflexivo",
+  b:"<p>Psiquiatra <b>noruego</b>; equipo reflexivo (<b>1985</b>). Pasos:</p><ol><li><b>Conversación</b>: familia y terapeuta dialogan.</li><li><b>Observación</b>: el equipo escucha desde otra sala o tras el espejo.</li><li><b>Reflexión compartida</b>: el equipo comenta, sin buscar “la respuesta correcta”.</li><li><b>Respuesta</b>: la familia reacciona a lo escuchado.</li></ol><p>Sin diagnósticos ni consejos; no hablar “sobre” la familia de forma definitiva.</p><p>Pregunta tradicional: <q>¿Por qué eres tan ansioso?</q> → colaborativa: <q>¿Cómo has logrado sobrellevar la ansiedad?</q></p>",
+  k:"Conversación → Observación → Reflexión → Respuesta."},
+ {t:"¿Qué es la terapia feminista?",
+  b:"<p>En la clase de Michelle: <b>Thelma Jean Goodrich</b>. Comunicación dialógica, contexto social, <b>análisis de poder, límites y jerarquía</b>, activismo social.</p><p><b>Goodrich</b> critica la terapia familiar tradicional: género, poder y desigualdad moldean las relaciones; no culpar a las mujeres ni idealizar la familia tradicional. La familia es una <b>institución social</b>.</p><p><b>Laura Brown</b>: relación igualitaria (compartir decisiones, explicar intervenciones). <b>Worell</b>: socialización de género. <b>Remer</b>: interseccionalidad (raza, clase, orientación sexual).</p><p class='quote'>“Lo personal es político.”</p>",
+  k:"Feminista = poder, género y contexto social."},
+ {t:"Proceso de agencia y comparación",
+  b:"<p>Agencia: <b>Concientización → Análisis de roles → Resocialización → Acción social</b>.</p><p>Mandatos: <q>las mujeres deben complacer</q>, <q>los hombres no deben pedir ayuda</q>, <q>cuidar es tu responsabilidad</q>.</p><p>Empoderar no es obligar a ser fuerte: es reconocer recursos, cuestionar presiones y recuperar la capacidad de decidir.</p><table class='mini'><tr><th></th><th>Colaborativa</th><th>Feminista</th></tr><tr><td>Foco</td><td>Lenguaje y conversación</td><td>Poder, contexto y género</td></tr><tr><td>Terapeuta</td><td>Co-constructor curioso</td><td>Facilitador crítico y de equidad</td></tr><tr><td>Meta</td><td>Nuevas posibilidades</td><td>Autonomía y conciencia estructural</td></tr></table>",
+  k:"Agencia: Concientizar → Analizar roles → Resocializar → Actuar."}
+ ],
+ qs:[
+ {q:"¿Quiénes crearon la terapia colaborativa?",
+  o:["Harlene Anderson y Harold Goolishian","White y Epston","Watzlawick y Weakland","Minuchin y Satir"],a:0,
+  e:["Correcto.","Narrativa.","MRI.","Estructural y experiencial."]},
+ {q:"En la clase de Michelle, el modelo colaborativo se describe con…",
+  o:["Expertos conversacionales, contexto y justicia social, co-construcción","Escala y pregunta milagro","Genogramas","Paradojas y ordalías"],a:0,
+  e:["Es la fila del cuadro.","Centrada en soluciones.","Bowen.","Estratégico."]},
+ {q:"En la “postura de no saber”…",
+  o:["El consultante es experto en su vida y el terapeuta en la conversación","El terapeuta finge no saber","El terapeuta es experto en la vida del consultante","Nadie es experto"],a:0,
+  e:["Es la balanza de la exposición.","No es fingir; es curiosidad genuina.","Es al revés.","Cada uno es experto en algo distinto."]},
+ {type:"order", q:"Ordena los pasos del equipo reflexivo de Tom Andersen.",
+  items:["Conversación","Observación","Reflexión compartida","Respuesta"],
+  e:"La familia conversa, el equipo observa, el equipo reflexiona en voz alta y la familia responde."},
+ {q:"¿Qué NO hace el equipo reflexivo?",
+  o:["Dar diagnósticos o consejos","Ofrecer varias perspectivas","Invitar a pensar distinto","Escuchar con atención"],a:0,
+  e:["Esa es la regla: sin diagnósticos ni consejos.","Sí lo hace.","Sí lo hace.","Sí lo hace."]},
+ {q:"Según la clase de Michelle, la perspectiva feminista se caracteriza por…",
+  o:["Análisis de poder, límites y jerarquía, contexto social y activismo","Externalización del problema","Cambio 1 y cambio 2","Escultura familiar"],a:0,
+  e:["Es la fila de Goodrich.","Narrativa.","MRI.","Satir."]},
+ {type:"match", q:"Une cada autora con su aporte.",
+  pairs:[["Thelma Jean Goodrich","Crítica a la terapia familiar tradicional"],["Laura Brown","Relación terapéutica igualitaria"],["Judith Worell","Socialización de género"],["Pamela Remer","Interseccionalidad"]],
+  e:"Worell y Remer escribieron juntas Feminist perspectives in therapy (2003)."},
+ {type:"order", q:"Ordena el proceso de agencia de la terapia feminista.",
+  items:["Concientización","Análisis de roles","Resocialización","Acción social"],
+  e:"Ver la conexión personal-social, identificar mandatos, cuestionar normas y transformar el entorno."},
+ {q:"“Lo personal es político” significa que…",
+  o:["El malestar no se entiende sin la socialización de género y el poder","Hay que hablar de política en sesión","Lo personal no importa","La terapia debe ser política partidista"],a:0,
+  e:["Es la frase de la lámina.","No es un tema de conversación.","Lo personal importa y está atravesado por lo social.","No se refiere a partidos."]}
+ ]
+},
+/* ---------------------------------------------------------------- 6 */
+{
+ id:"nar1", n:"¿Qué es la terapia narrativa?", short:"Narrativa I", prio:true,
+ who:"Michael White · David Epston · Foucault · Bruner", src:"Clase de Michelle Behrens: Terapia Narrativa", hue:45, icon:"book",
+ cards:[
+ {t:"¿Qué es la terapia narrativa?",
+  b:"<p>Enfoque posmoderno: las personas dan sentido a su experiencia a través de <b>historias</b>, y esas historias moldean su vida. Cuando domina una <b>historia saturada de problema</b>, la terapia ayuda a <b>deconstruirla</b> y a construir y <b>engrosar historias preferidas</b>.</p><p class='quote'>“La persona no es el problema; el problema es el problema.” <cite>Michael White</cite></p><p class='quote'>“Narrar nuestras historias de una manera que nos haga más fuertes.” <cite>Barbara Wingard</cite></p>",
+  k:"Narrativa = historias que construyen identidad; el problema está separado de la persona."},
+ {t:"Los autores",
+  b:"<ul><li><b>Michael White</b> (1948–2008): trabajador social y terapeuta familiar <b>australiano</b>; trabajó en el Hospital Infantil de Adelaida; fundó el <b>Dulwich Centre</b>. Libros: <i>Narrative Means to Therapeutic Ends</i> (1990) y <i>Maps of Narrative Practice</i> (2007).</li><li><b>David Epston</b> (1944): trabajador social y terapeuta familiar <b>neozelandés</b>, nacido en <b>Canadá</b>; codirigió el Centro de Terapia Familiar de Auckland. Coautor de <i>Medios narrativos para fines terapéuticos</i> (1990).</li><li><b>Jill Freedman y Gene Combs</b>: <i>Narrative Therapy: The Social Construction of Preferred Realities</i>.</li></ul>",
+  k:"White = Australia, Dulwich Centre. Epston = Nueva Zelanda. Libro clave: 1990."},
+ {t:"Influencias y terapia de la protesta",
+  b:"<ol><li><b>Michel Foucault</b>: poder/saber</li><li><b>Gregory Bateson</b>: cibernética</li><li><b>Jerome Bruner</b>: psicología cultural</li><li><b>Lev Vygotsky</b>: visión sociocultural</li></ol><p>También: Teoría General de Sistemas, posmodernismo, postestructuralismo, constructivismo.</p><p><b>Terapia de la protesta</b>: cuestiona la autoridad y las prácticas de poder. Contrarresta el <b>individualismo</b>, la <b>patologización</b> y la <b>universalización</b>.</p>",
+  k:"Foucault–poder, Bateson–cibernética, Bruner–cultura, Vygotsky–sociocultural."},
+ {t:"Visión posmoderna",
+  b:"<p>Constructivismo: construimos significado con el lenguaje y la interacción. Las narrativas se construyen históricamente, se negocian en comunidad y son <b>indeterminadas</b>.</p><ol><li>La realidad es <b>socialmente construida</b>: tipificación, institucionalización, legitimación, reificación.</li><li>La realidad se constituye a través del <b>lenguaje</b>.</li><li>Se organiza y mantiene a través de <b>historias</b>.</li><li><b>No hay verdad absoluta</b>.</li><li>Los seres humanos son agentes que realizan acciones.</li><li>Las acciones afectan las relaciones y las relaciones afectan la identidad.</li></ol>",
+  k:"Realidad = construida socialmente, en el lenguaje y en historias."},
+ {t:"Visión postestructuralista",
+  b:"<p>Se valora el <b>conocimiento local</b> y los detalles de la identidad; los fenómenos superficiales son lo que podemos saber; se valoran las <b>excepciones</b>, los múltiples hilos narrativos y los deseos, sueños, valores y propósitos.</p><div class='duo'><div><b>Tecnologías de poder</b><p>Subyugación de otros, aislamiento, <b>vigilancia, evaluación y comparación</b>.</p></div><div><b>Tecnologías del ser</b><p>Subyugación de nosotros mismos: disciplinar cuerpo, alma y mente según maneras específicas de ser, también por género.</p></div></div><p>Además: objetivización del sujeto; personas aisladas en su subyugación; el poder es autónomo e inconsciente.</p>",
+  k:"Poder moderno: vigilar, evaluar, comparar."},
+ {t:"Identidad, valores y objetivos",
+  b:"<p><b>Identidad</b>: proceso relacional, situado histórica y culturalmente, que cambia. Es <b>relacional, distribuida, actuada y fluida</b>.</p><p><b>Valores</b>: respetar el conocimiento de las personas; tratarlas como personas; problemas separados de las personas; evitar etiquetas patológicas; centrarse en relaciones y comunidad; promover la justicia social.</p><p><b>5 objetivos</b>:</p><ol><li>Deconstruir historias problemáticas</li><li>Contar y recontar historias preferidas</li><li>Ser testigos de historias</li><li>Entender y generar significado</li><li>Engrosar historias preferidas</li></ol>",
+  k:"Identidad: relacional, distribuida, actuada, fluida."}
+ ],
+ qs:[
+ {q:"¿Qué es la terapia narrativa?",
+  o:["Un enfoque posmoderno: las historias dan sentido a la vida y la terapia construye historias preferidas","Una terapia que interpreta los sueños","Un modelo que reorganiza la jerarquía familiar","Una técnica conductual"],a:0,
+  e:["Es la idea central de la clase.","Eso es psicoanálisis.","Eso es Minuchin.","No es conductual."]},
+ {q:"Michael White era…",
+  o:["Trabajador social y terapeuta familiar australiano, fundador del Dulwich Centre","Psiquiatra noruego del equipo reflexivo","Psicólogo argentino","Fundador del MRI"],a:0,
+  e:["Correcto. Murió en 2008 a los 59 años.","Ese es Tom Andersen.","Falso.","El MRI lo fundó Don Jackson."]},
+ {q:"David Epston es…",
+  o:["Neozelandés, nacido en Canadá, cofundador de la terapia narrativa","Australiano, fundador del Dulwich Centre","Estadounidense, creador de la pregunta milagro","Inglés, colega de Laing"],a:0,
+  e:["Nació en 1944 y codirigió el centro de Auckland.","Ese es White.","Ese es de Shazer.","Falso."]},
+ {q:"El libro fundamental de White y Epston (1990) es…",
+  o:["Medios narrativos para fines terapéuticos","Maps of Narrative Practice","Conversación, lenguaje y posibilidades","Familias y terapia familiar"],a:0,
+  e:["Narrative Means to Therapeutic Ends.","Es de White solo (2007).","Es de Harlene Anderson.","Es de Minuchin (1974)."]},
+ {type:"match", q:"Une cada influencia con su aporte.",
+  pairs:[["Michel Foucault","Poder/saber"],["Gregory Bateson","Cibernética"],["Jerome Bruner","Psicología cultural"],["Lev Vygotsky","Visión sociocultural"]],
+  e:"Truco: Foucault = poder; Bateson = cibernética."},
+ {q:"La “terapia de la protesta” contrarresta…",
+  o:["Individualismo, patologización y universalización","Constructivismo, lenguaje e historia","Jerarquía y límites","Transferencia y resistencia"],a:0,
+  e:["Son los tres de la lámina.","Esas son bases de la narrativa.","Son conceptos estructurales.","Son psicoanalíticos."]},
+ {q:"¿Cuál NO es una creencia de la visión posmoderna?",
+  o:["Existe una verdad absoluta que el terapeuta descubre","La realidad se construye socialmente","La realidad se organiza en historias","Las relaciones afectan la identidad"],a:0,
+  e:["Es lo contrario: no hay verdad absoluta.","Sí es una creencia.","Sí es una creencia.","Sí es una creencia."]},
+ {q:"Vigilancia, evaluación y comparación son…",
+  o:["Tecnologías de poder","Tecnologías del ser","Objetivos de la narrativa","Pasos de la externalización"],a:0,
+  e:["Con ellas se subyuga a otros.","Las del ser son autodisciplina.","No son objetivos.","No son pasos."]},
+ {q:"¿Cómo es la identidad para la terapia narrativa?",
+  o:["Relacional, distribuida, actuada y fluida","Fija, interna y esencial","Determinada en la infancia","Biológica"],a:0,
+  e:["Son las cuatro características.","Es lo que la narrativa cuestiona.","Cambia en el tiempo.","Es un proceso relacional."]},
+ {type:"order", q:"Ordena los 5 objetivos de la terapia narrativa como en la clase.",
+  items:["Deconstruir historias problemáticas","Contar y recontar historias preferidas","Ser testigos de historias","Entender y generar significado","Engrosar historias preferidas"],
+  e:"Deconstruir → contar → testigos → significado → engrosar."},
+ {q:"¿Cuál es un VALOR de la terapia narrativa?",
+  o:["Abordar los problemas como algo separado de las personas","Usar etiquetas diagnósticas","Que el terapeuta no se muestre","Centrarse solo en el individuo"],a:0,
+  e:["La persona no es el problema.","Se evitan las etiquetas.","Nos presentamos como personas.","Se centra en relaciones y comunidad."]},
+ {q:"La realidad socialmente construida pasa por tipificación, institucionalización, legitimación y…",
+  o:["Reificación","Externalización","Homeostasis","Escenificación"],a:0,
+  e:["Correcto (Berger y Luckmann).","Es una técnica narrativa.","Es sistémica.","Es de Minuchin."]}
+ ]
+},
+/* ---------------------------------------------------------------- 7 */
+{
+ id:"nar2", n:"La práctica narrativa", short:"Narrativa II", prio:true,
+ who:"White · Epston · Freedman y Combs", src:"Clase de Michelle Behrens: Terapia Narrativa", hue:12, icon:"pen",
+ cards:[
+ {t:"Doble escucha",
+  b:"<p>Escucha con atención, paciencia y curiosidad: <b>no-saber</b>, revisar interpretaciones, escucha <b>deconstructiva</b>, problemas separados de las personas, discursos internalizados.</p><p>Se oye a la vez la historia del problema y lo que la persona valora y no aparece de forma explícita (lo <b>ausente pero implícito</b>).</p>",
+  k:"Doble escucha = problema + lo que la persona valora."},
+ {t:"Externalizar el problema",
+  b:"<ol><li>Investigar características, operaciones y tácticas del problema.</li><li>Usar una metáfora.</li><li><b>No totalizar</b>.</li><li><b>Mapa de posición</b>: (a) definir el problema con una experiencia cercana, (b) mapear sus efectos, (c) evaluar los efectos, (d) justificar las evaluaciones.</li></ol><p><b>Tips</b>: nombre que encaje; <b>cambiar adjetivo por sustantivo</b> (<q>soy ansioso</q> → <q>la Ansiedad</q>); personificar el problema; llevarlo a la historia en el tiempo; ver relaciones de poder. Cualquier aspecto puede externalizarse.</p>",
+  k:"Mapa de posición: definir → efectos → evaluar → justificar."},
+ {t:"Deconstrucción y fracaso",
+  b:"<p><b>Deconstrucción de discursos</b>: subvertir realidades dadas por sentado.</p><ol><li>Desenmascarar prácticas de poder (externalización).</li><li>Tomar posición.</li><li>Ver su influencia en la vida y relaciones.</li><li>Desarrollar prácticas preferidas.</li></ol><p><b>Conversaciones sobre el fracaso</b>: ante conclusiones de identidad negativas, preguntar con qué se relaciona el fracaso, buscar <b>resultados únicos</b> (con qué ha persistido), su ética y nuevas conclusiones de identidad.</p>",
+  k:"Fracaso → resultados únicos → ética → nueva identidad."},
+ {t:"Historias preferidas",
+  b:"<p>Empezar con un <b>resultado extraordinario</b> (único): un momento fuera de la historia del problema. Asegurar que es preferido y desarrollarlo <q>como un novelista</q>.</p><div class='duo'><div><b>Paisaje de acción</b><p>Qué pasó, quién, cuándo, cómo.</p></div><div><b>Paisaje de significado</b><p>Qué dice de ti, qué valoras.</p></div></div><p>Pasos: resultado → acción → conciencia → evento pasado relacionado → unir pasado y presente → extender al futuro.</p>",
+  k:"Acción = qué hiciste. Significado = qué dice de ti."},
+ {t:"Agencia, remembranza y ceremonias",
+  b:"<p><b>Iniciativas y agencia</b>: buscar iniciativas que apoyen un sentido de agencia.</p><p><b>Ausente pero implícito</b>: habilidades y saberes para sostener una identidad alternativa.</p><p><b>Remembranza</b>: <q>vernos en los ojos de quienes amamos</q> (club de la vida).</p><p><b>Ceremonias definicionales</b> (con equipo de reflexión): 1) cuenta, 2) recuentan, 3) recuento del recuento, 4) extra.</p>",
+  k:"Remembranza = club de la vida."},
+ {t:"Documentos terapéuticos",
+  b:"<p>Notas, <b>cartas</b>, certificados, listas, respuestas artísticas, documentos colaborativos.</p><p><b>Tips</b>: verbatim entre comillas; preguntas que abran; gerundios y subjuntivo; humor; conversar sobre el impacto de la carta.</p><p>En clase vimos las cartas de Michelle a <b>Marcelino</b> (lista de cambios, escala de 0 a 4 de 10, preguntas abiertas) y a <b>Rebeca</b> (sus propias frases: <q>pienso en mí sin culpa</q>, <q>solté el control</q>).</p>",
+  k:"Cartas con palabras textuales y preguntas abiertas."},
+ {t:"Roles y nuestro trabajo",
+  b:"<p><b>Roles</b>: entrevistador, secretario-grabador, archivista, documentarista, audiencia, editor, divulgador de noticias.</p><p><b>Nuestro trabajo</b>: celebrar vidas poco convencionales; <b>insurrección del conocimiento subyugado</b>; cuestionar juicios normativos; <b>preguntar más que responder</b>; posición de <b>autor secundario</b>, descentrado pero influyente; ir lento; buscar las múltiples versiones de sí mismo.</p>",
+  k:"Descentrado pero influyente; preguntar más que responder."}
+ ],
+ qs:[
+ {q:"Una consultante dice “soy una ansiosa”. ¿Qué pregunta EXTERNALIZA el problema?",
+  o:["¿Cómo te convence la Ansiedad de que no salgas?","¿Desde cuándo eres ansiosa?","¿Por qué crees que eres así?","¿Tu mamá también es ansiosa?"],a:0,
+  e:["Cambia el adjetivo (“ansiosa”) por un sustantivo (“la Ansiedad”) y lo personifica: el problema queda separado de la persona.","Sigue tratando la ansiedad como parte de su identidad (“eres”).","Busca una causa interna y totaliza a la persona, lo contrario de externalizar.","Busca una causa familiar o hereditaria; no separa el problema de la persona."]},
+ {type:"order", q:"Ordena los cuatro pasos del mapa de posición (externalización).",
+  items:["Definir el problema con una experiencia cercana y particular","Mapear los efectos del problema","Evaluar esos efectos","Justificar las evaluaciones"],
+  e:"Primero se nombra el problema con palabras de la persona, luego se exploran sus efectos, la persona dice si esos efectos le parecen bien o mal, y por último explica por qué (sus valores)."},
+ {q:"Según los tips de la clase, ¿qué ayuda a externalizar?",
+  o:["Cambiar el adjetivo por un sustantivo","Usar el diagnóstico del manual","Totalizar: “eres un fracaso”","Evitar las metáforas"],a:0,
+  e:["Es uno de los tips de la lámina: “soy flojo” → “la Flojera”.","La narrativa evita las etiquetas patológicas.","No totalizar es un principio explícito de la lámina.","Al contrario: la clase recomienda usar una metáfora."]},
+ {q:"¿Qué es un “resultado extraordinario” (o resultado único)?",
+  o:["Un momento en que la persona actuó fuera de la historia del problema","Un gran logro reconocido por todos","El diagnóstico al final del proceso","El 10 de la escala"],a:0,
+  e:["Es la puerta de entrada a la historia alternativa; puede ser algo pequeño.","No tiene que ser grande ni público: basta con que contradiga la historia saturada.","La narrativa no trabaja con diagnósticos.","La escala es de de Shazer (centrada en soluciones)."]},
+ {q:"“¿Qué dice de ti que hayas defendido a tu hermano ese día? ¿Qué valoras?” Esta pregunta desarrolla el…",
+  o:["Paisaje de significado (o de conciencia)","Paisaje de acción","Mapa de posición","Problema-habla"],a:0,
+  e:["Pregunta por identidad, valores y significado.","El paisaje de acción pregunta qué pasó, quién, cuándo y cómo.","El mapa de posición es para explorar el problema externalizado.","Es un término de de Shazer y no aplica aquí."]},
+ {type:"order", q:"Ordena las fases de una ceremonia definicional.",
+  items:["La persona cuenta su historia","Los testigos externos la recuentan","La persona recuenta lo que escuchó","Conversación extra de cierre"],
+  e:"Cuenta → recuentan → recuento del recuento → extra. Los testigos funcionan como audiencia de la historia preferida."},
+ {hc:"Agencia, remembranza y ceremonias", q:"“Invitamos a las personas a que se vean a sí mismas en los ojos de quienes aman”. ¿Qué práctica es?",
+  o:["Conversaciones de remembranza (club de la vida)","Externalización","Deconstrucción de discursos","Doble escucha"],a:0,
+  e:["Re-membering: se revisa quién es miembro del “club de la vida” de la persona.","Externalizar es separar el problema de la persona.","Deconstruir es desenmascarar prácticas de poder.","La doble escucha es una forma de escuchar, no esta práctica."]},
+ {q:"Las cartas de Michelle a Marcelino y a Rebeca que vimos en clase son un ejemplo de…",
+  o:["Documentos terapéuticos narrativos","Informes diagnósticos","Tareas paradójicas","Esculturas familiares"],a:0,
+  e:["Las cartas son uno de los documentos (junto con notas, certificados, listas y respuestas artísticas).","No diagnostican: recogen los cambios con las palabras de la persona.","Las tareas paradójicas son del MRI.","La escultura es de Satir y es física."]},
+ {q:"¿Qué tip se recomienda al escribir un documento narrativo?",
+  o:["Usar las palabras textuales de la persona entre comillas","Usar lenguaje técnico","Hacer preguntas cerradas","Evitar el humor"],a:0,
+  e:["El verbatim entre comillas devuelve a la persona su propio conocimiento.","La lámina pide un lenguaje cercano, no técnico.","Al contrario: preguntas que abran, no que cierren.","La lámina recomienda usar el humor."]},
+ {q:"¿Cuál es la posición del terapeuta narrativo?",
+  o:["Autor secundario: descentrado pero influyente","Experto que interpreta la historia","Observador neutral que no influye","Director que da órdenes"],a:0,
+  e:["Así lo dice la lámina “Nuestro trabajo”.","Esa es la postura moderna que la narrativa cuestiona.","Sí influye, pero sin ocupar el centro.","Eso describe más al terapeuta estructural en posición distante."]},
+ {type:"match", q:"Une cada rol del terapeuta narrativo con su función.",
+  pairs:[["Documentarista","Hace cartas, certificados y listas"],["Archivista","Colecta, guarda y transcribe"],["Audiencia","Escucha, responde y es testigo"],["Editor","Hace resúmenes"],["Divulgador de noticias","Conecta vidas"]],
+  e:"Son siete roles: también el entrevistador (hace preguntas) y el secretario-grabador (lleva registro)."},
+ {q:"“Insurrección del conocimiento subyugado” significa…",
+  o:["Dar voz y legitimidad a saberes que han sido descalificados","Imponer el conocimiento del terapeuta","Reemplazar el conocimiento local por el experto","Buscar la verdad absoluta"],a:0,
+  e:["Es uno de los puntos de “Nuestro trabajo” (idea tomada de Foucault).","Es justo lo contrario.","La narrativa valora el conocimiento local.","Para la narrativa no hay verdad absoluta."]}
+ ]
+}
+];
+
+/* ---------------- JEFA FINAL: Michelle ---------------- */
+const BOSS = {
+ qs:[
+ {q:"Según la clase, ¿cuándo se indica terapia FAMILIAR?",o:["Cuando síntoma, sufrimiento y demanda se reparten entre varios miembros","Siempre que el paciente es un niño","Cuando un miembro tiene diagnóstico","Cuando lo pide el colegio"],a:0,e:["Es el criterio de las tres preguntas de Michelle.","Ser niño no basta: hay que ver quién sufre y quién demanda.","Tener un diagnóstico no define el tipo de terapia.","Quién pide es solo una de las tres preguntas."]},
+ {q:"En el cuadro de modelos de psicoterapia, el sistémico tiene como objetivo…",o:["Mejorar las relaciones interpersonales","Facilitar el crecimiento autodirigido","Que la persona logre conductas adecuadas","La trascendencia del sí mismo"],a:0,e:["Correcto: es relacional/conversacional.","Ese es el humanístico.","Ese es el conductismo.","Ese es el transpersonal."]},
+ {q:"¿Qué propiedad del sistema dice que distintos orígenes llevan al MISMO resultado?",o:["Equifinalidad","Equicausalidad","Homeostasis","Teleología"],a:0,e:["Mira el final: mismo resultado.","Equicausalidad es al revés: un mismo origen, resultados distintos.","Homeostasis es tendencia al equilibrio.","Teleología es la orientación a fines."]},
+ {q:"Genograma y triángulos emocionales son de…",o:["Bowen","Boszormenyi-Nagy","Haley","Linares"],a:0,e:["Correcto (transgeneracional).","Nagy aporta las lealtades invisibles.","Haley es estratégico (paradojas, ordalías).","Linares aporta la nutrición relacional."]},
+ {q:"“Nutrición relacional vs. maltrato” e “inteligencia terapéutica” son del modelo…",o:["Ultramoderno de Juan Luis Linares","Narrativo de White","MRI","Colaborativo"],a:0,e:["Correcto.","La narrativa trabaja con historias y externalización.","El MRI trabaja con soluciones intentadas.","El colaborativo trabaja con co-construcción."]},
+ {q:"¿Cuál es un rasgo de los modelos POSMODERNOS?",o:["Terapeuta sensible a la opresión que co-construye el cambio","Terapeuta experto, responsable del cambio","Énfasis en el problema","No toma en cuenta el contexto social"],a:0,e:["Correcto.","Eso es moderno.","Eso es moderno; el posmoderno enfatiza el lenguaje.","Eso es moderno; en el posmoderno el contexto es parte del problema y de la solución."]},
+ {q:"“Mientras más trabaja el terapeuta, menos la familia.” ¿Qué regla acompaña esta frase en la clase?",o:["No más de 14 palabras y escuchar el doble de lo que hablamos","Escribir una carta después de cada sesión","Hacer siempre la pregunta milagro","Mantener sesiones semanales"],a:0,e:["Así aparece en la lámina del terapeuta sistémico.","Las cartas son de la narrativa.","Es una herramienta, no esta regla.","La clase dice cada 2–3 semanas."]},
+ {q:"Historias saturadas vs. alternas, externalización, resultados únicos, re-autoría y remembranza son de…",o:["La terapia narrativa","La terapia colaborativa","El MRI","El modelo estructural"],a:0,e:["Es la fila de White, Epston, Freedman y Combs.","La colaborativa: expertos conversacionales y co-construcción.","El MRI: cambio 1 y 2, soluciones intentadas.","El estructural: fronteras, jerarquía, reestructuración."]},
+ {q:"¿Qué aportó Michel Foucault a la terapia narrativa?",o:["La relación poder/saber","La cibernética","La psicología cultural","El doble vínculo"],a:0,e:["Correcto.","Eso es Bateson.","Eso es Bruner.","Eso es de Bateson y Jackson (sistémica)."]},
+ {q:"La “terapia de la protesta” contrarresta…",o:["El individualismo, la patologización y la universalización","El lenguaje y la cultura","La jerarquía familiar","La transferencia"],a:0,e:["Son los tres de la lámina.","Lenguaje y cultura son herramientas de la narrativa, no lo que combate.","No es un concepto de la narrativa.","Es un concepto psicoanalítico."]},
+ {q:"El paisaje de SIGNIFICADO pregunta…",o:["Qué dice de ti y qué valoras","Qué pasó, cuándo y cómo","Quién tiene la culpa","Cuántas veces pasó"],a:0,e:["Correcto: identidad y valores.","Eso es el paisaje de acción.","Eso sería problema-habla.","Eso es un dato, no un significado."]},
+ {q:"Para la narrativa, la identidad es…",o:["Relacional, distribuida, actuada y fluida","Fija y esencial","Interna e individual","Determinada por la biología"],a:0,e:["Son las cuatro características de la lámina.","Cambia en el tiempo y el contexto.","Es relacional y distribuida.","Se construye en relación, histórica y culturalmente."]},
+ {q:"En el cuadro de la clase, la perspectiva feminista se asocia con…",o:["Thelma Jean Goodrich","Insoo Kim Berg","Harold Goolishian","Carl Whitaker"],a:0,e:["Correcto.","Centrada en soluciones.","Colaborativo.","Experiencial."]},
+ {q:"Pregunta milagro, escala y preguntas de excepción son de…",o:["La terapia breve centrada en soluciones","La narrativa","La feminista","El modelo transgeneracional"],a:0,e:["De Shazer e Insoo Kim Berg.","La narrativa usa resultados únicos, no escalas.","La feminista analiza poder y género.","El transgeneracional usa genogramas."]},
+ {q:"“¿Qué crees que diría tu papá de lo que dijo tu hermana?” es una pregunta…",o:["Circular","De escala","Milagro","Cerrada"],a:0,e:["Pide hablar desde la perspectiva de otro miembro.","La escala va del 0 al 10.","La milagro imagina el problema resuelto.","Una cerrada se responde con sí o no."]},
+ {q:"Completa la frase de la clase: “No hay buenas o malas terapias…”",o:["…lo que hay es vínculos que funcionan y vínculos que no lo hacen","…hay buenos y malos terapeutas","…hay diagnósticos correctos e incorrectos","…hay técnicas mejores que otras"],a:0,e:["Es la frase que cierra el cuadro de modelos.","La frase pone el acento en el vínculo, no en la persona del terapeuta.","No habla de diagnósticos.","No compara técnicas."]},
+ {q:"Para Linares, conyugalidad DISARMÓNICA con parentalidad DETERIORADA produce…",o:["Caotizaciones","Triangulaciones","Deprivaciones","Nutrición relacional plena"],a:0,e:["Ambos ejes fallan: caos.","Triangulaciones: disarmónica pero con parentalidad conservada.","Deprivaciones: armoniosa pero con parentalidad deteriorada.","Es el cuadrante sano."]},
+ {hc:"Externalizar el problema", q:"Externalizar significa…",o:["Separar el problema de la persona","Echarle la culpa a otro","Expresar las emociones hacia afuera","Derivar a otro terapeuta"],a:0,e:["“La persona no es el problema; el problema es el problema.”","No busca culpables.","No es catarsis.","No tiene que ver con derivar."]}
+ ]
+};
+
+/* ---------------- Plan del taller (minutos) ---------------- */
+const PLAN = [
+ {w:"sis1", m:12}, {w:"sis2", m:12}, {pause:"agua", m:3},
+ {w:"estr", m:8}, {w:"breve", m:8}, {pause:"cafe", m:5},
+ {w:"colfem", m:8}, {w:"nar1", m:11}, {pause:"estira", m:3},
+ {w:"nar2", m:11}, {w:"boss", m:9}
+];
+const PAUSES = {
+ agua:{t:"Pausa activa: agua", d:"Levántate, toma un vaso de agua y mira lejos de la pantalla 20 segundos. Mientras, repite en voz alta las 9 propiedades del sistema."},
+ cafe:{t:"Pausa de café", d:"Ve por un café o una merienda. Al volver, intenta explicarle a alguien (o a ti mismo) la diferencia entre cambio 1 y cambio 2."},
+ estira:{t:"Pausa activa: estírate", d:"Hombros, cuello y espalda: 10 respiraciones lentas. Intenta recordar las 4 características de la identidad narrativa."}
+};
+
+const REFS = [
+ ["Clases del curso","Behrens, M. (2026). Terapia familiar sistémica [Presentación de clase]. Universidad Metropolitana / Instituto Venezolano de Gestalt."],
+ ["Clases del curso","Behrens, M. (2026). Terapia narrativa [Presentación de clase]. Universidad Metropolitana / Instituto Venezolano de Gestalt."],
+ ["Exposiciones","González, M. G. (2026). Terapia del MRI de Palo Alto [Exposición]. UNIMET."],
+ ["Exposiciones","Rivas, C. (2026). Voces y contextos: Terapia colaborativa y terapia feminista [Exposición]. UNIMET."],
+ ["Exposiciones","Modelo estructural: Minuchin y Satir; Terapia breve centrada en soluciones [Exposiciones del curso]. UNIMET."],
+ ["Sistémica","Bertalanffy, L. von (1968). General System Theory. George Braziller."],
+ ["Sistémica","Watzlawick, P., Beavin, J. y Jackson, D. (1967). Pragmatics of Human Communication. Norton."],
+ ["Sistémica","Carter, B. y McGoldrick, M. (1989). The Changing Family Life Cycle. Allyn & Bacon."],
+ ["Sistémica","Linares, J. L. (2012). Terapia familiar ultramoderna: la inteligencia terapéutica. Herder."],
+ ["Estructural","Minuchin, S. (1974). Families and Family Therapy. Harvard University Press. [Familias y terapia familiar, Gedisa]"],
+ ["Estructural","Minuchin, S. y Fishman, H. C. (1981). Family Therapy Techniques. Harvard University Press. [Técnicas de terapia familiar, Paidós]"],
+ ["Satir","Satir, V. (1972). Peoplemaking. Science and Behavior Books. [Relaciones humanas en el núcleo familiar, Pax México]"],
+ ["MRI","Watzlawick, P., Weakland, J. y Fisch, R. (1974). Change. Norton. [Cambio, Herder]"],
+ ["MRI","Fisch, R., Weakland, J. y Segal, L. (1982). The Tactics of Change. Jossey-Bass. [La táctica del cambio, Herder]"],
+ ["Soluciones","de Shazer, S. (1985). Keys to Solution in Brief Therapy. Norton."],
+ ["Soluciones","de Shazer, S. (1994). Words Were Originally Magic. Norton. [En un origen las palabras eran magia, Gedisa]"],
+ ["Colaborativa","Anderson, H. y Goolishian, H. (1988). Human systems as linguistic systems. Family Process, 27(4), 371–393."],
+ ["Colaborativa","Anderson, H. (1999). Conversación, lenguaje y posibilidades. Amorrortu."],
+ ["Colaborativa","Andersen, T. (1987). The reflecting team. Family Process, 26(4), 415–428."],
+ ["Feminista","Goodrich, T. J. (1991). Women, power and family therapy: What's wrong with this picture? Journal of Feminist Family Therapy, 3(1–2), 5–37."],
+ ["Feminista","Brown, L. S. (2010). Feminist Therapy. American Psychological Association."],
+ ["Feminista","Worell, J. y Remer, P. (2003). Feminist Perspectives in Therapy (2.ª ed.). Wiley."],
+ ["Narrativa","White, M. y Epston, D. (1990). Narrative Means to Therapeutic Ends. Norton. [Medios narrativos para fines terapéuticos, Paidós]"],
+ ["Narrativa","White, M. (2007). Maps of Narrative Practice. Norton."],
+ ["Narrativa","Freedman, J. y Combs, G. (1996). Narrative Therapy: The Social Construction of Preferred Realities. Norton."]
+];
+
+</script>
+<script>
+const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQCAMAAAC3Ycb+AAAAclBMVEX/fgD/////x47/7+D/hgD/gAD/9/D/liD/jgD/2LD/qEn/v33/nzb/6ND/sFz/t23/0J//pUP/hQD/s2L/woT/+fT/7Nj/khD/8ub/4sX/3Lj/unP/zZn/rFL/xYn/mSf/nTH/2bP/06X/oj3/rlf/uXCYPJKaAAAIM0lEQVR4nO3dbUOiShiAYUi0FzMTNbW0THf//188qcwwMwwyQxx92u7rUwGOwr2bgohJAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGmyOuZCed1C+bUe9j+rn9Yxl7qpW+jmWo/7n0UQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCEMQYQgiDEGEIYgwBBGGIMIQRBiCCPPNIH+b7yF7er39vx79P+g7QVbTrG5YJd/cz9OUIOFaBxm93TWOPdnNj8sSJFy7IC/DRePIj+uBWpwg4VoE6b03b+CP96VxC4KEiw2yXG8bx1zMXuyhCBIuKsjged9vGvDubVQZiiDhwoPM7zeNX2efjVe+oQgSLjTI61PjS9zkz2vNUAQJFxbktrnGl0HdUAQJFxYkDEE6QBBhCCJMbZBBwI0Xw7H5K0E64A8y303Cdjisw+8E6YAnSNAOx/S0w0GQrlWCBOxw5OUOB0G6ZgdZjRtr9B/u5+UNCNI1I0jIOxz7Z3urE6RrKkhv1vwOx3a9dDc1Qbp2DLK8+Whc8Pa959nUBOlaPx2sHxuXuhu++Dc1QTrXvMORhJ4GRJCLIYgwBBGGINfW36/NXwlyXdubZZtzewnyv7idnXY4zGkEuRZjh8OcTJCruLNO4jHnEOTysqlzEo85kyAXlm8+K1vRnE+QS+o/7OaerWguQpDL2a9rtqO5EEEupsvPGBKkAwQRhiDCEEQYgghDEGEIIgxBhCGIMAQRhiDCEEQYgghDEGEIIgxBhCGIMAQRhiDCEEQYgghDEGEIIszlg2x6ivURlJGeXFzXY+xfLsn19JWa9KonqU/aD3uGt8pab83ZapiPXr2R/RDrhG/3WpcP8qQn3/tvXFxMYlje3rqgQaYn6/UfVZa0HvAqcc3M2WqYx9pNUVwbqXb9tIgNX+dHBHk3F4wPklauF2JdqpMgSnCQublFWwR5cFY6s+YSRAkOkprPAi2CuF+q8WDNJYgSHmRpXN2gRZAXZ6XtuQRRwoOkT+WCLYKkzmWO7OuEEESJCGL8G28TxOj55c6eSRAlIkg60Qu2CfJsrfMfe2Y1yOrBdbz7iTGhvLm5WPz2r/gpQcp9iTZBltY6P9szq0GsB+bn304d+ClBUn1FrzZBUuvqbM5l2AjiXe+mIDu1YKsg5vWFF848gnjXuymI3tatgph3NXbmEcS73o1B1F21CjIwdmTunXkE8a53YxB1/KRVkHRbrrH7MAniXe/GIOnwNL1dkKG+o49iytwdhiCRQZanN0rigqjjuuXL5jdnDkH8630miLoIy/Q4PS7IjRpXX85ejTZzhyFIaJBxcezpdPwkLsjzrvhhr1a4+FPVe3KHIUhwkGnxw/HQRFyQnTpOot7k2he/r8fuMPWHTjxfFuHfTh34EUH6xb718YkgLsinWnxUzFF/qSZDd5j6g4uea+KXMyM3eJMfEUQ/EW+T6Cd1/XZtMWzx6zw/8xziIsiBGSSbl7eICzLSMTfHGerWn+UiBFHCg+gHsIgN8pLcFj+dTiZSx82n5TFfgigRQdR7SuvYIF/L9Mylb/SCO3cYgkQEUZtvnkUGGSTJ2pxXvIL+eor/dIchSEwQdcBjFnvoJEkmxU+H/co7PUxyZk/dRZADO4jawR7kkUH6SV68ItgZd741blQN0nu2eb6Yy7+dOvBjgqgdunFkkEz/cTqcqFD85TscjX9xh2FPPSqI2uq9yCBfU9SO/q1+9/bwn6XnDkOQuCDqGMhUTw8KsiifON70u7cb8w4J4l3vxiDq+El5lltQkI9y/qt+9/ZwF5VhCBIXRO9yV7bk2SCHbzwrjpLM+8W7tytrxX97kI1/vcsbF8dWK0GyuvdezwY5nOK2LX7eFyMczt2uPhX91iDlSX/WB2kqd1wJkrw7wwYFOTxdqLfR1XtTh7O07irD/NYgez15ZEzN9VT1Re7VIM45uWFBjqf17qq3I4hSnqc2N6Z+6KnqvOpqkLpzQJuDbKzbHR80QTz3aHzh69/K1vAEuU0t4UHsj0wd380liFZuvrVvojphxxMksb9zJjyI9aHC+fGkOYJoxkdg9bfwGi9p1X8bX5B9aooIYr5kPm1ugmjmH5719uufaz4xzu7UW9kXxNj0aVQQ8wTr09lE54L0birc7ebfTh24xpUcrA8lp3P763305zu9QazP2kQESYzvHj8tcy6Ih7vd6ud80zWCnFvzpT7lxhukb36pe0yQckLxYpsghnXdguZH17xBrM8SxASZ6Amz0wSCGPJV3ZLlOdE1QXLjTmKC9PUfxuJFA0FMWU0Ro0dNEPM1WkyQ5LP4XX3ckCD23brHpY7byvoUa02QrHwNEBVEvY2iPpBLEMdi5yw0mNlvXdcEMZ6AooKoABvnd4Jo2fRev2YarR/6zuy93gd4tKYv9HT9B+5NT1JNH/QUfXhmaC+RVYYpB/ZwH3z9nO/K6pgL5XUL5UFDudva1P/S9ToBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg1/sP6xOE1Sp79JsAAAAASUVORK5CYII=";
+const K="terapia-en-juego-v1";
+let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.v) S={v:1,pl:null,xp:0,st:{},pd:{},errs:[],t:0,run:false,muted:false};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app"), topEl=document.getElementById("top");
+const W=id=>WORLDS.find(w=>w.id===id);
+const ME=()=>CHARS.find(c=>c.id===S.pl&&!c.prof);
+if(S.pl&&!ME()) S.pl=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TOTAL=PLAN.reduce((s,p)=>s+p.m,0);
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const initial=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2);
+let Q=null;
+
+/* ---------- íconos ---------- */
+const P=(d,extra="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+const I={
+ home:P('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2"/>'),
+ map:P('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 0M7 8l4 8M17 8l-4 8"/>'),
+ grid:P('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+ loop:P('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>'),
+ chat:P('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'),
+ book:P('<path d="M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 19.5V4.5"/><path d="M9 7h7M9 11h5"/>'),
+ pen:P('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'),
+ crown:P('<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>'),
+ drop:P('<path d="M12 2.7s7 7.3 7 12.3a7 7 0 01-14 0c0-5 7-12.3 7-12.3z"/>'),
+ cup:P('<path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 010 5H17"/><path d="M8 2v3M12 2v3"/>'),
+ stretch:P('<circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2"/><path d="M12 10v5l-3 7M12 15l3 7"/>'),
+ heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.8 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+ clock:P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ pause:P('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'),
+ play:P('<path d="M7 4l13 8-13 8z"/>'),
+ sound:P('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>'),
+ mute:P('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
+ bulb:P('<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7V16h8v-1.3A7 7 0 0012 2z"/>'),
+ check:P('<path d="M4 12l5 5L20 6"/>'),
+ x:P('<path d="M6 6l12 12M18 6L6 18"/>'),
+ doc:P('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'),
+ arrow:P('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+ back:P('<path d="M19 12H5M11 18l-6-6 6-6"/>'),
+ bolt:P('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+ lock:P('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'),
+ list:P('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>')
+};
+const stars=(n,cls="stars")=>`<span class="${cls}" aria-label="${n} de 3 estrellas">${[0,1,2].map(i=>`<span class="${i<n?"":"off"}">${I.star}</span>`).join("")}</span>`;
+const hearts=(n,max)=>`<span class="hearts" aria-label="${n} vidas">${Array.from({length:max},(_,i)=>`<span class="${i<n?"":"off"}">${I.heart}</span>`).join("")}</span>`;
+const av=(c,cls="")=>`<span class="av ${cls}" style="--h:${c.h}" aria-hidden="true">${initial(c.n)}</span>`;
+
+/* ---------- sonido y confeti ---------- */
+let AC=null;
+function sfx(ok){ if(S.muted) return; try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const notes=ok?[523,659,784]:[220,175];
+  notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,AC.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(ok?.12:.06,AC.currentTime+i*.09+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.09+.25);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.09);o.stop(AC.currentTime+i*.09+.3)});
+}catch(e){} }
+const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let parts=[];
+function confetti(n=60){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  fx.width=innerWidth;fx.height=innerHeight;
+  const cols=["#EF7A12","#0D8577","#D99A00","#C2372F","#6B5BD6"];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,r:Math.random()*6+3,c:cols[i%5],a:Math.random()*6,life:90});
+  if(parts.length<=n) requestAnimationFrame(tick);
+}
+function tick(){ctx.clearRect(0,0,fx.width,fx.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.98;p.a+=.2;p.life--;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);ctx.restore()});
+  parts=parts.filter(p=>p.life>0&&p.y<fx.height+20); if(parts.length) requestAnimationFrame(tick); else ctx.clearRect(0,0,fx.width,fx.height);}
+
+/* ---------- cronómetro global ---------- */
+setInterval(()=>{ if(S.run){ S.t++; if(S.t%5===0) save(); paintTimer(); } },1000);
+function planAt(){ // minuto previsto de la parada actual
+  let m=0; for(const p of PLAN){ if(!stepDone(p)) return m; m+=p.m; } return TOTAL; }
+function paintTimer(){
+  const el=document.getElementById("tm"); if(!el) return;
+  el.innerHTML=fmt(S.t)+`<span class="tot"> / ${TOTAL}:00</span>`;
+  const b=document.getElementById("tmb"); if(b) b.style.width=Math.min(100,S.t/(TOTAL*60)*100)+"%";
+}
+function toggleRun(){ S.run=!S.run; save(); renderTop(); }
+function toggleMute(){ S.muted=!S.muted; save(); renderTop(); }
+
+function renderTop(){
+  const c=ME();
+  topEl.innerHTML=`<button class="brand" onclick="${c?"goRoute()":"renderIntro()"}" aria-label="Ir a la ruta"><img src="${LOGO}" alt="UNIMET"><span>Terapia <em>en Juego</em></span></button>
+  <span class="sp"></span>
+  ${c?`<span class="chip timer" title="Tiempo de estudio (plan de ${TOTAL} min)">${I.clock}<span id="tm"></span><span class="tbar"><i id="tmb"></i></span></span>
+  <button class="ibtn" onclick="toggleRun()" aria-label="${S.run?"Pausar":"Reanudar"} cronómetro">${S.run?I.pause:I.play}</button>
+  <span class="chip xp" title="Experiencia">${I.bolt}<span>${S.xp} XP</span></span>
+  <span title="${c.n}">${av(c,"sm")}</span>`:""}
+  <button class="ibtn" onclick="toggleMute()" aria-label="${S.muted?"Activar":"Silenciar"} sonido">${S.muted?I.mute:I.sound}</button>`;
+  paintTimer();
+}
+function show(h){ app.innerHTML=h; window.scrollTo(0,0); renderTop(); }
+
+/* ---------- portada ---------- */
+function heroArt(){
+  // mini genograma: el sistema familiar como red de vínculos
+  return `<svg viewBox="0 0 220 220" role="img" aria-label="Genograma ilustrado">
+   <g fill="none" stroke="var(--line)" stroke-width="3"><path d="M60 62h100M110 62v40M60 140h100M60 102h100M60 102v38M160 102v38M110 140v34"/></g>
+   <path d="M60 102 Q110 70 160 140" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 6"/>
+   <rect x="40" y="42" width="40" height="40" rx="4" fill="var(--teal)"/><circle cx="160" cy="62" r="20" fill="var(--accent)"/>
+   <rect x="44" y="124" width="32" height="32" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="140" r="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+   <circle cx="110" cy="190" r="16" fill="var(--gold)"/><text x="110" y="196" text-anchor="middle" font-family="var(--f-display)" font-weight="800" font-size="16" fill="#fff">PI</text>
+  </svg>`;
+}
+function renderIntro(){
+  const c=ME(), H=[22,200,150,265,340,45,12];
+  show(`<section class="hero">
+    <div style="display:grid;gap:18px">
+      <span class="eyebrow">Universidad Metropolitana · Psicología · Taller de estudio</span>
+      <h1>Terapia <span>en Juego</span></h1>
+      <p class="lead">Estudia los modelos de terapia familiar del curso en 1 h 30: lees una ficha corta, respondes de memoria y entiendes el porqué de cada respuesta.</p>
+      <div class="row">${c?`<button class="btn primary" onclick="goRoute()">Continuar como ${c.n} ${I.arrow}</button><button class="btn" onclick="renderPick()">Cambiar de nombre</button>`:`<button class="btn primary" onclick="renderPick()">Empezar ${I.arrow}</button>`}</div>
+    </div>
+    <div class="hero-art">${heroArt()}</div>
+  </section>
+  <div style="display:grid;gap:10px"><span class="eyebrow">Lo que vas a repasar</span>
+   <div class="topics">${WORLDS.map(w=>`<span class="topic w" style="--h:${w.hue}">${w.n}</span>`).join("")}<span class="topic w" style="--h:22">Jefa final: Michelle</span></div></div>
+  <div class="facts">
+    <div class="fact w" style="--h:22"><b>1 h 30</b><span>duración, con cronómetro y pausa</span></div>
+    <div class="fact w" style="--h:200"><b>7</b><span>mundos que se desbloquean en orden</span></div>
+    <div class="fact w" style="--h:265"><b>${WORLDS.reduce((s,w)=>s+w.qs.length,0)+BOSS.qs.length}</b><span>preguntas con explicación</span></div>
+    <div class="fact w" style="--h:150"><b>3</b><span>pausas: agua, café y estiramiento</span></div>
+  </div>
+  <div class="how">
+    <div class="w" style="--h:22"><span class="step-n">1</span><b>Lee la ficha</b><p>Fichas cortas basadas en las láminas de clase. El recuadro oscuro dice qué memorizar y lo resaltado son los términos clave.</p></div>
+    <div class="w" style="--h:200"><span class="step-n">2</span><b>Responde de memoria</b><p>Recordar sin mirar fija más que releer. Si te trancas, pide una pista de clase.</p></div>
+    <div class="w" style="--h:150"><span class="step-n">3</span><b>Entiende el porqué</b><p>Cada respuesta explica por qué es correcta o incorrecta. Lo que falles vuelve al final y queda en tu libreta.</p></div>
+  </div>
+  <p class="disclaimer"><b>Antes de empezar:</b> el taller dura <b>1 hora y 30 minutos</b>. El cronómetro arranca al abrir el primer mundo y lo puedes pausar arriba. Hay 3 pausas programadas. Tu progreso se guarda en este navegador. El contenido se basa sobre todo en las dos clases de <b>Michelle Behrens</b> (Sistémica y Narrativa), que tienen más preguntas, y en las exposiciones del curso.</p>
+  <p class="foot">Material de estudio entre estudiantes. Fuentes completas en la sección Bibliografía.</p>`);
+}
+
+/* ---------- personajes ---------- */
+let pickSel=null;
+function renderPick(){
+  pickSel=S.pl||"victor";
+  show(`<div style="display:grid;gap:8px"><span class="eyebrow">Antes de empezar</span><h2 class="title-xl">¿Quién está estudiando?</h2><p class="lead">Elige tu nombre. Tu progreso, tu XP y tu libreta de errores se guardan con él.</p></div>
+  <div class="chars" role="group" aria-label="Personajes">${CHARS.map(c=>`<button class="ch w ${c.prof?"prof":""}" style="--h:${c.h}" id="ch-${c.id}" aria-pressed="${c.id===pickSel}" onclick="selChar('${c.id}')">
+    ${c.prof?`<span class="crown">${av(c,"lg")}${I.crown}</span>`:av(c,"lg")}<b>${c.n}</b></button>`).join("")}</div>
+  <div class="card row" id="pickinfo"></div>`);
+  paintPick();
+}
+function selChar(id){ pickSel=id; CHARS.forEach(c=>document.getElementById("ch-"+c.id).setAttribute("aria-pressed",c.id===id)); paintPick(); }
+function paintPick(){ const c=CHARS.find(x=>x.id===pickSel);
+  if(c.prof){ document.getElementById("pickinfo").innerHTML=`${av(c)}<div style="flex:1;min-width:160px"><b style="font-size:20px;font-family:var(--f-display)">Michelle</b><p class="help">Una carta breve sobre qué se hizo en este taller y cómo ayudó a Víctor a estudiar.</p></div><button class="btn primary" onclick="renderProf()">Leer la carta ${I.arrow}</button>`; return; }
+  document.getElementById("pickinfo").innerHTML=`${av(c)}<div style="flex:1;min-width:160px"><b style="font-size:20px;font-family:var(--f-display)">${c.n}</b><p class="help">3 vidas por mundo y pistas de clase ilimitadas.</p></div><button class="btn primary" onclick="confirmChar()">Empezar como ${c.n} ${I.arrow}</button>`; }
+function confirmChar(){ if(pickSel==="michelle") return renderProf(); S.pl=pickSel; save(); goRoute(); }
+
+/* ---------- ruta lineal ---------- */
+function stepDone(p){ if(p.pause) return !!S.pd[p.pause]; return !!S.st[p.w]; }
+function curStep(){ return PLAN.findIndex(p=>!stepDone(p)); }
+function goRoute(){
+  if(!ME()) return renderPick();
+  const cur=curStep(); let minute=0;
+  const stops=PLAN.map((p,i)=>{
+    const start=minute; minute+=p.m;
+    const st=stepDone(p)?"done":i===cur?"now":i<cur?"done":"locked";
+    const open=st!=="locked";
+    if(p.pause){ const z=PAUSES[p.pause];
+      return `<div class="stop pause ${st}" style="--wc:var(--teal)"><div class="rail"><span class="node">${I[p.pause==="agua"?"drop":p.pause==="cafe"?"cup":"stretch"]}</span></div>
+      <button class="stop-body" ${open?`onclick="renderPause('${p.pause}')"`:"disabled"}><h3>${z.t}</h3><span class="meta"><span>Minuto ${start}</span><span>${p.m} min</span>${st==="done"?"<span>Hecha</span>":""}</span></button></div>`;}
+    if(p.w==="boss"){ const r=S.st.boss;
+      return `<div class="stop ${st}" style="--wc:var(--accent)"><div class="rail"><span class="node">${I.crown}</span></div>
+      <button class="stop-body" ${open?`onclick="bossIntro()"`:"disabled"}><span class="eyebrow">Jefa final</span><h3>Michelle, Guardiana del Sistema</h3>
+      <span class="meta"><span>Minuto ${start}</span><span>${p.m} min</span><span>${BOSS.qs.length} preguntas mezcladas de todo el curso</span>${r?stars(r.stars):st==="locked"?`<span>${I.lock}</span>`:""}</span></button></div>`;}
+    const w=W(p.w), r=S.st[w.id], n=WORLDS.indexOf(w)+1;
+    return `<div class="stop w ${st}" style="--h:${w.hue}"><div class="rail"><span class="node">${I[w.icon]}</span></div>
+      <button class="stop-body" ${open?`onclick="openWorld('${w.id}')"`:"disabled"}>
+        <span class="row" style="gap:8px">${st==="now"?`<span class="now-tag">Te toca</span>`:""}<span class="eyebrow">Mundo ${n}</span>${w.prio?`<span class="prio">Clase de Michelle · prioridad alta</span>`:`<span class="eyebrow" style="opacity:.8">Exposición</span>`}</span>
+        <h3>${w.n}</h3>
+        <span class="meta"><span>Minuto ${start}</span><span>${p.m} min</span><span>${w.cards.length} fichas · ${w.qs.length} preguntas</span><span>${w.who}</span>${r?stars(r.stars):st==="locked"?`<span>${I.lock}</span>`:""}</span>
+      </button></div>`;
+  }).join("");
+  const done=PLAN.filter(stepDone).length;
+  const diff=Math.round(S.t/60-planAt());
+  show(`<div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div style="display:grid;gap:6px"><span class="eyebrow">Tu ruta de estudio · ${done} de ${PLAN.length} paradas</span><h2 class="title-xl">Hola, ${ME().n}</h2>
+    <p class="help">${S.t===0?"El cronómetro arranca cuando abras el primer mundo.":diff>3?`Vas ${diff} min por detrás del plan; puedes saltarte una pausa.`:diff<-3?`Vas ${-diff} min adelantado. Buen ritmo.`:"Vas al ritmo del plan."}</p></div>
+  </div>
+  <div class="route">${stops}</div>
+  <div class="tools">
+    <button class="tool" onclick="renderErrs()"><b>${I.doc} Libreta de errores</b><span>${S.errs.length} pregunta${S.errs.length===1?"":"s"} por repasar</span></button>
+    <button class="tool" onclick="renderSheet()"><b>Repaso exprés</b><span>Todos los modelos en una tabla</span></button>
+    <button class="tool" onclick="renderRefs()"><b>Bibliografía</b><span>Autores y obras citadas</span></button>
+    <button class="tool" onclick="renderReset()"><b>Opciones</b><span>Cambiar personaje o reiniciar</span></button>
+  </div>`);
+}
+
+/* ---------- pausas ---------- */
+let pauseT=null;
+function renderPause(k){
+  clearInterval(pauseT); const z=PAUSES[k], m=PLAN.find(p=>p.pause===k).m; let left=m*60; const C=2*Math.PI*78;
+  show(`<section class="card center" style="--wc:var(--teal)">
+    <span class="node" style="width:64px;height:64px;border-radius:999px;display:grid;place-items:center;background:var(--teal);color:#fff">${I[k==="agua"?"drop":k==="cafe"?"cup":"stretch"]}</span>
+    <h2 style="font-size:32px">${z.t}</h2><p class="lead">${z.d}</p>
+    <svg class="ring" viewBox="0 0 180 180" role="timer" aria-label="Tiempo de pausa"><circle class="bg" cx="90" cy="90" r="78"/><circle class="fg" id="rg" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 90 90)"/><text id="rt" x="90" y="102" text-anchor="middle">${fmt(left)}</text></svg>
+    <div class="row" style="justify-content:center"><button class="btn primary" onclick="endPause('${k}')">Ya volví, seguir ${I.arrow}</button><button class="btn ghost" onclick="clearInterval(pauseT);goRoute()">Volver a la ruta</button></div>
+  </section>`);
+  pauseT=setInterval(()=>{ left--; const t=document.getElementById("rt"); if(!t){clearInterval(pauseT);return}
+    t.textContent=fmt(left); document.getElementById("rg").style.strokeDashoffset=C*(1-left/(m*60));
+    if(left<=0){ clearInterval(pauseT); t.textContent="¡Listo!"; sfx(1);} },1000);
+}
+function endPause(k){ clearInterval(pauseT); S.pd[k]=true; save(); nextStop(); }
+function nextStop(){ const i=curStep(); if(i<0) return goRoute(); const p=PLAN[i];
+  if(p.pause) return renderPause(p.pause); if(p.w==="boss") return bossIntro(); return openWorld(p.w); }
+
+/* ---------- fichas ---------- */
+function openWorld(id){ if(!S.run&&S.t===0){S.run=true;save();} renderCard(id,0); }
+function renderCard(id,i){
+  const w=W(id), c=w.cards[i], n=WORLDS.indexOf(w)+1, last=i===w.cards.length-1;
+  show(`<div class="w" style="--h:${w.hue};display:grid;gap:16px">
+    <div class="whead"><span class="wbadge">${I[w.icon]}</span><div style="display:grid;gap:2px"><span class="eyebrow">Mundo ${n} · ${w.prio?"Clase de Michelle":"Exposición"}</span><h1 style="font-size:24px">${w.n}</h1></div></div>
+    <div class="dots" aria-label="Ficha ${i+1} de ${w.cards.length}">${w.cards.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>
+    <article class="card lesson">
+      <div class="lban" data-n="${i+1}"><span class="eyebrow">Ficha ${i+1} de ${w.cards.length} · ${w.short}</span><h2>${c.t}</h2></div>
+      <div class="lbody"><div class="body">${c.b.replace(/<table/g,'<div class="tblw"><table').replace(/<\/table>/g,"</table></div>")}</div>
+      <div class="key">${I.bulb}<div><b>Clave para el examen</b>${c.k}</div></div>
+      <span class="src">${I.doc} ${w.src}</span></div>
+    </article>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn ghost" onclick="${i?`renderCard('${id}',${i-1})`:"goRoute()"}">${I.back} ${i?"Anterior":"Ruta"}</button>
+      <div class="row">${!last?`<button class="btn ghost" onclick="startWorld('${id}')">Ir directo a las preguntas</button>`:""}
+      <button class="btn primary" onclick="${last?`startWorld('${id}')`:`renderCard('${id}',${i+1})`}">${last?"Comprobar lo aprendido":"Siguiente ficha"} ${I.arrow}</button></div>
+    </div></div>`);
+}
+
+/* ---------- motor de preguntas ---------- */
+function newQ(mode,list,wid){
+  const me=ME(), maxH=me.p==="vida"?4:3;
+  Q={mode,wid,list,i:0,n:list.length,ok:0,streak:0,wrong:[],rescue:false,hearts:maxH,maxH,shield:false,
+     pw:{"5050":1,pista:2},hp:100,mainOk:0,xp0:S.xp,tm:null};
+}
+function startWorld(id){ const w=W(id); newQ("world",shuffle(w.qs),id); renderQ(); }
+function cur(){ return Q.list[Q.i]; }
+function wOf(q){ if(Q.mode==="world") return W(Q.wid); return WORLDS.find(w=>w.qs.includes(q))||null; }
+
+function norm(s){ return s.replace(/<[^>]+>/g," ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function qText(q){ return q.q+" "+(q.o?q.o[q.a]:q.pairs?q.pairs.flat().join(" "):q.items.join(" ")); }
+function hintFor(q){
+  const words=new Set(norm(qText(q)).match(/[a-zñ]{5,}/g)||[]);
+  let best=null,score=-1;
+  const pool=wOf(q)?[wOf(q)]:WORLDS;
+  if(q.hc){ for(const w of WORLDS){ const c=w.cards.find(c=>c.t===q.hc); if(c) return {w,c}; } }
+  pool.forEach(w=>w.cards.forEach(c=>{ const t=norm(c.t+" "+c.b+" "+c.k); let s=0; words.forEach(x=>{ if(t.includes(x)) s++; }); if(s>score){score=s;best={w,c};} }));
+  return best;
+}
+
+function renderQ(){
+  clearInterval(Q.tm);
+  const q=cur(); Q.lock=false; Q.miss=0; Q.hinted=false;
+  const me=ME(), w=wOf(q), boss=Q.mode==="boss";
+  const kind=q.type==="match"?"Relaciona":q.type==="order"?"Ordena":"Elige una";
+  let body="";
+  if(!q.type){
+    Q.ord=shuffle(q.o.map((_,i)=>i));
+    body=`<div class="opts" role="group" aria-label="Opciones">${Q.ord.map((oi,k)=>`<button class="opt" id="o${oi}" onclick="pick(${oi})"><span class="k">${"ABCD"[k]}</span><span>${q.o[oi]}</span></button>`).join("")}</div>`;
+  } else if(q.type==="match"){
+    Q.mr=shuffle(q.pairs.map((_,i)=>i)); Q.sel=null; Q.done=new Set();
+    body=`<p class="help">Toca un elemento de la izquierda y luego su pareja de la derecha.</p><div class="match"><div class="col">${q.pairs.map((p,i)=>`<button class="mi" id="L${i}" onclick="mL(${i})">${p[0]}</button>`).join("")}</div><div class="col">${Q.mr.map(i=>`<button class="mi" id="R${i}" onclick="mR(${i})">${q.pairs[i][1]}</button>`).join("")}</div></div>`;
+  } else {
+    let o; do{o=shuffle(q.items.map((_,i)=>i))}while(q.items.length>1&&o.every((v,i)=>v===i)); Q.oo=o; Q.seq=[];
+    body=`<p class="help">Toca los elementos en el orden correcto. Toca un paso ya puesto para quitarlo.</p><div class="seq" id="seq"></div><div class="pool" id="pool"></div><div class="row"><button class="btn primary" id="chk" onclick="checkOrder()" disabled>Comprobar orden</button></div>`;
+  }
+  const canPow=!q.type&&!Q.rescue&&Q.mode!=="errs"&&false;
+  const head=boss?bossHead():`<div class="qhead"><div class="qtop"><span class="eyebrow">${Q.mode==="errs"?"Libreta de errores":Q.rescue?"Ronda de rescate":"Mundo "+(WORLDS.indexOf(w)+1)+" · "+w.short}</span><span class="sp"></span>${Q.rescue||Q.mode==="errs"?"":hearts(Q.hearts,Q.maxH)}<span class="chip">${Q.i+1} / ${Q.list.length}</span></div><div class="pbar"><i style="width:${Q.i/Q.list.length*100}%"></i></div></div>`;
+  show(`<div class="w" style="--h:${w?w.hue:(boss?22:265)};display:grid;gap:16px">${head}
+   <section class="card qcard" id="qc"><div class="qban"><span class="qkind">${kind}</span><h2 class="qtext">${q.q}</h2></div><div class="qbody">${body}
+     <div class="qtools" id="qt"><button class="btn ghost" onclick="showHint()" id="hb">${I.bulb} Pista de clase</button>${canPow?`<button class="btn ghost" onclick="usePow()" id="pb">${I.bolt} ${POWERS[me.p].n} (${Q.pw[me.p]})</button>`:""}</div>
+     <div id="hint"></div><div id="fb" aria-live="polite"></div></div></section>
+   ${boss?"":`<div class="row"><button class="btn ghost" onclick="leaveQuiz()">${I.back} Salir a la ruta</button></div>`}</div>`);
+  if(q.type==="order") paintOrder();
+  if(boss) startBossTimer();
+}
+function leaveQuiz(){ clearInterval(Q&&Q.tm); goRoute(); }
+
+function showHint(){
+  if(Q.lock) return; const h=hintFor(cur()); Q.hinted=true;
+  document.getElementById("hb").disabled=true;
+  document.getElementById("hint").innerHTML=h?`<div class="hint"><b>Pista de clase · ${h.w.src}</b><span>Repasa la ficha <q>${h.c.t}</q>: ${h.c.k}</span><span class="help">Con pista, el acierto vale la mitad de XP.</span></div>`:"";
+}
+function usePow(){
+  const q=cur(), me=ME(); if(Q.lock||!Q.pw[me.p]) return;
+  const wrong=shuffle(q.o.map((_,i)=>i).filter(i=>i!==q.a&&!document.getElementById("o"+i).disabled));
+  wrong.slice(0,me.p==="5050"?2:1).forEach(i=>{const b=document.getElementById("o"+i);b.classList.add("gone");b.disabled=true;});
+  Q.pw[me.p]--; const pb=document.getElementById("pb"); if(pb){ pb.innerHTML=`${I.bolt} ${POWERS[me.p].n} (${Q.pw[me.p]})`; if(!Q.pw[me.p]||me.p==="5050") pb.disabled=true; }
+}
+function pick(i){
+  if(Q.lock) return; const q=cur(), ok=i===q.a;
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  document.getElementById("o"+q.a).classList.add("ok"); if(!ok) document.getElementById("o"+i).classList.add("bad");
+  resolve(ok, ok?`<p class="why">${q.e[q.a]}</p>`:
+   `<p class="why"><b>Elegiste</b>“${q.o[i]}”. ${q.e[i]}</p><p class="why"><b>Respuesta correcta</b>“${q.o[q.a]}”. ${q.e[q.a]}</p>`);
+}
+function mL(i){ if(Q.lock||Q.done.has(i)) return; Q.sel=i; document.querySelectorAll(".mi[id^=L]").forEach(b=>b.classList.toggle("sel",b.id==="L"+i)); }
+function mR(j){
+  if(Q.lock||Q.sel===null||Q.done.has(j)) return; const i=Q.sel, L=document.getElementById("L"+i), R=document.getElementById("R"+j);
+  if(i===j){ Q.done.add(i); [L,R].forEach(b=>{b.classList.remove("sel");b.classList.add("ok");b.disabled=true}); Q.sel=null;
+    if(Q.done.size===cur().pairs.length){ const q=cur(); resolve(Q.miss===0, `${Q.miss?`<p class="why"><b>Te equivocaste ${Q.miss} ${Q.miss===1?"vez":"veces"} al emparejar.</b>Las parejas correctas son:</p>`:""}<ul class="why">${q.pairs.map(p=>`<li><b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit;opacity:1">${p[0]}</b>: ${p[1]}</li>`).join("")}</ul><p class="why">${q.e}</p>`); }
+  } else { Q.miss++; [L,R].forEach(b=>b.classList.add("no")); sfx(0); setTimeout(()=>[L,R].forEach(b=>b.classList.remove("no")),450); }
+}
+function paintOrder(){
+  const q=cur();
+  document.getElementById("seq").innerHTML=q.items.map((_,k)=>{const v=Q.seq[k];return `<button class="slot ${v!==undefined?"fill":""}" ${v!==undefined?`onclick="unOrd(${k})"`:"disabled"}>${v!==undefined?q.items[v]:"<span class='help'>…</span>"}</button>`}).join("");
+  document.getElementById("pool").innerHTML=Q.oo.filter(i=>!Q.seq.includes(i)).map(i=>`<button class="mi" onclick="addOrd(${i})">${q.items[i]}</button>`).join("");
+  document.getElementById("chk").disabled=Q.seq.length!==q.items.length;
+}
+function addOrd(i){ if(Q.lock) return; Q.seq.push(i); paintOrder(); }
+function unOrd(k){ if(Q.lock) return; Q.seq.splice(k,1); paintOrder(); }
+function checkOrder(){
+  const q=cur(), ok=Q.seq.every((v,k)=>v===k);
+  document.querySelectorAll(".slot").forEach((b,k)=>{b.disabled=true;b.classList.add(Q.seq[k]===k?"ok":"no");b.classList.add("mi")});
+  document.getElementById("chk").disabled=true;
+  resolve(ok, `${ok?"":`<p class="why"><b>Orden correcto</b></p>`}<ol class="why">${q.items.map(t=>`<li>${t}</li>`).join("")}</ol><p class="why">${q.e}</p>`);
+}
+
+const M_OK=["Buena hipótesis. Sigamos.","Escuchaste el doble de lo que hablaste. Bien.","Eso fue un cambio de segundo orden.","Ese resultado extraordinario lo voy a documentar.","Veo que hiciste la tarea.","Así se co-construye."];
+const M_BAD=["Mientras más trabaja el terapeuta, menos la familia… y ahí faltó trabajo.","Eso es más de lo mismo: cambio 1.","Te tiro una bombita y me retiro.","No hay terapias buenas o malas, pero esa respuesta sí está mala.","Eso lo revisamos en supervisión.","Cuidado: no totalices."];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+function resolve(ok, why){
+  Q.lock=true; clearInterval(Q.tm);
+  const q=cur(), me=ME(), boss=Q.mode==="boss"; let gain=0, extra="";
+  document.querySelectorAll("#qt button").forEach(b=>b.disabled=true);
+  if(ok){
+    Q.ok++; Q.streak++;
+    gain=Q.rescue||Q.mode==="errs"?5:10; if(Q.streak>=3&&!Q.rescue) gain+=5; if(me.p==="doble") gain=Math.round(gain*1.5); if(Q.hinted) gain=Math.ceil(gain/2);
+    S.xp+=gain; sfx(1); confetti(Q.streak>=3?90:50); dropErr(q);
+    if(boss){ const d=10+Math.min(4,Math.max(0,Q.streak-1)*2); Q.hp=Math.max(0,Q.hp-d); extra=`Le quitaste ${d} puntos de equilibrio a Michelle.`; }
+    if(Q.streak>=3&&!Q.rescue) extra+=(extra?" ":"")+`Racha de ${Q.streak}: +5 XP.`;
+  } else {
+    Q.streak=0;
+    if(!Q.rescue&&Q.mode!=="errs"){
+      if(me.p==="escudo"&&!Q.shield){ Q.shield=true; extra="Tu escudo absorbió este error: no pierdes vida."; } else Q.hearts--;
+      Q.wrong.push(q);
+    }
+    S.xp=Math.max(0,S.xp-3); addErr(q); sfx(0);
+    const qc=document.getElementById("qc"); qc.classList.remove("shake"); void qc.offsetWidth; qc.classList.add("shake");
+  }
+  save(); renderTop();
+  if(boss){ const hp=document.getElementById("hpb"); if(hp) hp.style.width=Q.hp+"%"; const hpn=document.getElementById("hpn"); if(hpn) hpn.textContent=Q.hp;
+    const hs=document.getElementById("bh"); if(hs) hs.innerHTML=hearts(Q.hearts,Q.maxH);
+    const bb=document.getElementById("bub"); if(bb) bb.textContent="Michelle: “"+(ok?rnd(M_OK):rnd(M_BAD))+"”"; }
+  const endW=Q.mode==="world"&&!Q.rescue&&Q.hearts<=0;
+  const label=boss&&(Q.hp<=0||Q.hearts<=0||Q.i===Q.list.length-1)?"Ver resultado":endW?"Ver qué pasó":Q.i===Q.list.length-1?"Terminar":"Siguiente pregunta";
+  document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><h3>${ok?I.check:I.x} ${ok?"¡Correcto!":"Respuesta incorrecta"} <span class="xp-pop">${ok?"+"+gain:"−3"} XP</span></h3>${why}${extra?`<p class="why"><b>${extra}</b></p>`:""}${!ok&&!Q.rescue&&Q.mode!=="errs"?`<p class="help">Esta pregunta volverá en la ronda de rescate y queda en tu libreta de errores.</p>`:""}</div>
+  <div class="row" style="justify-content:flex-end"><button class="btn primary" id="nx" onclick="nextQ()">${label} ${I.arrow}</button></div>`;
+  document.getElementById("nx").focus({preventScroll:true});
+  document.getElementById("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function addErr(q){ if(!S.errs.some(e=>e.q.q===q.q)) S.errs.push({q, w:(wOf(q)||{}).id||"boss"}); }
+function dropErr(q){ if(Q.mode==="errs"||Q.rescue) S.errs=S.errs.filter(e=>e.q.q!==q.q); }
+
+function nextQ(){
+  if(Q.mode==="boss"){ if(Q.hp<=0) return bossEnd(true); if(Q.hearts<=0) return bossEnd(false); Q.i++; if(Q.i>=Q.list.length) return bossEnd(false); return renderQ(); }
+  if(Q.mode==="world"&&!Q.rescue&&Q.hearts<=0) return worldFail();
+  Q.i++;
+  if(Q.i>=Q.list.length){
+    if(Q.mode==="world"&&!Q.rescue&&Q.wrong.length) return rescueIntro();
+    return finish();
+  }
+  renderQ();
+}
+function rescueIntro(){
+  Q.mainOk=Q.ok;
+  show(`<section class="card center"><span class="eyebrow">Repetición inmediata</span><h2 style="font-size:30px">Ronda de rescate</h2>
+  <p class="lead">Vuelven las ${Q.wrong.length} pregunta${Q.wrong.length>1?"s":""} que fallaste, con las opciones en otro orden. Ya no pierdes vidas: el objetivo es que la respuesta correcta se te quede.</p>
+  <button class="btn primary" onclick="Q.rescue=true;Q.list=shuffle(Q.wrong);Q.i=0;Q.streak=0;renderQ()">Empezar el rescate ${I.arrow}</button></section>`);
+}
+function worldFail(){
+  const w=W(Q.wid);
+  show(`<section class="card center w" style="--h:${w.hue}"><span class="eyebrow">Homeostasis</span><h2 style="font-size:30px">El sistema volvió a lo de siempre</h2>
+  <p class="lead">Te quedaste sin vidas en <b>${w.n}</b>. Eso indica que conviene releer las fichas antes de seguir: es más rápido que adivinar. Lo que fallaste ya está en tu libreta.</p>
+  <div class="row" style="justify-content:center"><button class="btn primary" onclick="renderCard('${w.id}',0)">Releer las fichas</button><button class="btn" onclick="startWorld('${w.id}')">Reintentar las preguntas</button><button class="btn ghost" onclick="goRoute()">Ruta</button></div></section>`);
+}
+function finish(){
+  if(Q.mode==="errs"){ return renderErrs(`Repasaste ${Q.n} pregunta${Q.n>1?"s":""} y acertaste ${Q.ok}.`); }
+  const w=W(Q.wid), okMain=Q.rescue?Q.mainOk:Q.ok, pct=Math.round(okMain/Q.n*100);
+  const st=pct>=90?3:pct>=70?2:pct>=50?1:0, prev=S.st[w.id];
+  S.st[w.id]={stars:Math.max(st,prev?prev.stars:0),pct:Math.max(pct,prev?prev.pct:0)}; save();
+  const idx=curStep(), nxt=idx>=0?PLAN[idx]:null;
+  const nlabel=!nxt?"Ver ruta":nxt.pause?"Ir a la pausa":nxt.w==="boss"?"Enfrentar a Michelle":"Siguiente mundo";
+  if(st>=2) confetti(140);
+  show(`<section class="card center w" style="--h:${w.hue}"><span class="eyebrow">Mundo completado</span><h2 style="font-size:32px">${w.n}</h2>
+   ${stars(st,"big-stars")}
+   <div class="stats"><div class="fact"><b>${pct}%</b><span>aciertos en la primera ronda</span></div><div class="fact"><b>${okMain}/${Q.n}</b><span>preguntas</span></div><div class="fact"><b>+${Math.max(0,S.xp-Q.xp0)}</b><span>XP ganada</span></div></div>
+   <p class="lead">${pct>=90?"Dominas este tema. Pasa al siguiente.":pct>=70?"Bien. Revisa en la libreta lo que fallaste antes del examen.":"Te conviene releer las fichas de este mundo mañana temprano."}</p>
+   <div class="row" style="justify-content:center"><button class="btn primary" onclick="nextStop()">${nlabel} ${I.arrow}</button><button class="btn" onclick="startWorld('${w.id}')">Repetir preguntas</button><button class="btn ghost" onclick="goRoute()">Ruta</button></div></section>`);
+}
+
+/* ---------- jefa final ---------- */
+function bossHead(){
+  return `<section class="card boss"><div class="boss-top"><span class="crown"><span class="av xl" aria-hidden="true">MB</span>${I.crown}</span>
+   <div class="hp"><span class="row" style="justify-content:space-between"><b style="font-family:var(--f-display);font-size:19px">Michelle</b><span class="chip">Equilibrio <span id="hpn">${Q.hp}</span></span></span>
+   <div class="pbar"><i id="hpb" style="width:${Q.hp}%"></i></div>
+   <span class="row" style="justify-content:space-between"><span id="bh">${hearts(Q.hearts,Q.maxH)}</span><span class="chip">${Q.i+1} / ${Q.list.length}</span></span></div></div>
+   <p class="bubble" id="bub">Michelle: “${Q.i===0?"Hoy la que hace las preguntas circulares soy yo.":"Siguiente pregunta. Cuarenta segundos."}”</p>
+   <div class="tleft" aria-label="Tiempo"><i id="tl" style="width:100%"></i></div></section>`;
+}
+function startBossTimer(){ let left=40; const el=document.getElementById("tl");
+  Q.tm=setInterval(()=>{ left--; if(el) el.style.width=(left/40*100)+"%"; if(left<=0){ clearInterval(Q.tm); timeout(); } },1000); }
+function timeout(){ if(Q.lock) return; const q=cur();
+  document.querySelectorAll(".opt,.mi,.slot").forEach(b=>b.disabled=true); if(!q.type) document.getElementById("o"+q.a).classList.add("ok");
+  resolve(false, `<p class="why"><b>Se acabó el tiempo</b>La respuesta correcta era “${q.o?q.o[q.a]:""}”. ${q.e?q.e[q.a]||q.e:""}</p>`); }
+function bossIntro(){
+  const left=PLAN.filter(p=>p.w&&p.w!=="boss"&&!S.st[p.w]).length;
+  show(`<section class="card boss center"><span class="crown" style="margin-top:14px"><span class="av xl" aria-hidden="true">MB</span>${I.crown}</span>
+   <span class="eyebrow">Jefa final</span><h2 style="font-size:34px">Michelle, Guardiana del Sistema</h2>
+   <p class="lead">${BOSS.qs.length} preguntas mezcladas de todo el curso, casi todas de sus dos clases. Tienes 40 segundos por pregunta. Cada acierto le quita 10 puntos de equilibrio (más con racha). Llévala a 0 antes de quedarte sin vidas.</p>
+   <p class="bubble">Michelle: “Bienvenida, bienvenido a mi consulta. Recuerda: escucha el doble de lo que hablas.”</p>
+   ${left?`<p class="disclaimer">Te faltan ${left} mundo${left>1?"s":""} por completar. Puedes entrar igual, pero te recomiendo terminarlos.</p>`:""}
+   <div class="row" style="justify-content:center"><button class="btn primary" onclick="startBoss()">Empezar la batalla ${I.arrow}</button><button class="btn ghost" onclick="goRoute()">Ruta</button></div></section>`);
+}
+function startBoss(){ if(!S.run){S.run=true;save();} newQ("boss",shuffle(BOSS.qs),"boss"); renderQ(); }
+function bossEnd(win){
+  clearInterval(Q.tm);
+  const pct=Math.round(Q.ok/(Q.i+1)*100), st=win?(Q.hearts>=Q.maxH-1?3:2):0;
+  if(win){ const prev=S.st.boss; S.st.boss={stars:Math.max(st,prev?prev.stars:0),pct}; save(); confetti(200); return renderCert(); }
+  show(`<section class="card boss center"><span class="av xl" aria-hidden="true">MB</span><span class="eyebrow">La homeostasis ganó esta vez</span><h2 style="font-size:30px">Michelle sigue en pie</h2>
+   <p class="bubble">Michelle: “Repasa y vuelve. El cambio de segundo orden toma tiempo.”</p>
+   <p class="lead">Acertaste ${Q.ok} de ${Q.i+1}. Repasa tu libreta de errores (${S.errs.length}) y vuelve a intentarlo: las preguntas salen en otro orden.</p>
+   <div class="row" style="justify-content:center"><button class="btn primary" onclick="startBoss()">Revancha</button><button class="btn" onclick="renderErrs()">Libreta de errores</button><button class="btn ghost" onclick="goRoute()">Ruta</button></div></section>`);
+}
+function renderCert(){
+  const c=ME(), d=new Date().toLocaleDateString("es-VE",{day:"numeric",month:"long",year:"numeric"});
+  const totalStars=Object.values(S.st).reduce((s,r)=>s+r.stars,0);
+  S.run=false; save();
+  show(`<section class="cert"><img src="${LOGO}" alt="UNIMET"><span class="eyebrow">Documento terapéutico · Certificado</span>
+   <h2>Sistema reequilibrado</h2><p>Este certificado documenta que</p><div class="who">${c.n}</div>
+   <p class="lead" style="justify-self:center">recorrió la terapia sistémica, estructural, breve, colaborativa, feminista y narrativa, y venció a Michelle, Guardiana del Sistema, con ${S.xp} XP y ${totalStars} estrellas en ${fmt(S.t)} de estudio.</p>
+   <p class="note">Inspirado en los certificados narrativos de White y Epston (1990): documentar los logros con las propias palabras de la persona.</p>
+   <div class="sig"><div>Michelle, Guardiana del Sistema</div><div>${d}</div></div></section>
+   <p class="help" style="text-align:center">Puedes hacer una captura de pantalla y compartirla.</p>
+   <div class="row" style="justify-content:center"><button class="btn primary" onclick="renderErrs()">Repasar mis errores</button><button class="btn" onclick="renderSheet()">Repaso exprés</button><button class="btn ghost" onclick="goRoute()">Ruta</button></div>`);
+}
+
+
+/* ---------- Michelle: carta del taller ---------- */
+function renderProf(){
+  const nq=WORLDS.reduce((s,w)=>s+w.qs.length,0)+BOSS.qs.length, nc=WORLDS.reduce((s,w)=>s+w.cards.length,0);
+  const prioQ=WORLDS.filter(w=>w.prio).reduce((s,w)=>s+w.qs.length,0)+BOSS.qs.length;
+  show(`<article class="card letter">
+   <div class="row" style="gap:14px"><span class="crown">${av({n:"Michelle",h:24},"lg")}${I.crown}</span><div style="display:grid;gap:2px"><span class="eyebrow">Documento del taller · al estilo de las cartas narrativas</span><h2 class="title-xl">Querida Michelle:</h2></div></div>
+   <p>Este taller lo armé para preparar el examen de Terapia Familiar Sistémica. Quise documentar aquí qué se hizo y cómo me ayudó a estudiar, igual que en las cartas a Marcelino y a Rebeca que nos mostraste en clase.</p>
+   <h3>Lo que se hizo</h3>
+   <ul>
+     <li>Partí de <b>tus dos clases</b>, Terapia Familiar Sistémica y Terapia Narrativa, y de las <b>exposiciones del curso</b>: modelo estructural (Minuchin y Satir), MRI, terapia breve centrada en soluciones, y terapia colaborativa y feminista.</li>
+     <li>Lo organicé en <b>7 mundos</b> que se recorren en orden, con <b>${nc} fichas</b> de resumen y <b>${nq} preguntas</b>. Cada respuesta explica por qué es correcta o incorrecta.</li>
+     <li>Le di <b>más peso a tus clases</b>: 4 de los 7 mundos son tuyos y ${prioQ} de las ${nq} preguntas salen de tu material, incluida la batalla final, donde tú eres la jefa.</li>
+     <li>Revisé cada concepto contra la bibliografía de sus autores (Minuchin, Satir, Watzlawick, de Shazer, Anderson y Goolishian, Goodrich, White y Epston, Linares) y señalé dónde algo no venía de las láminas.</li>
+     <li>Lo construí con ayuda de inteligencia artificial (Claude), y fui verificando que el contenido correspondiera con lo visto en clase.</li>
+   </ul>
+   <h3>Cómo me ayudó a estudiar</h3>
+   <ul>
+     <li><b>Responder de memoria en vez de releer.</b> Recuperar la información fija más que repasar las láminas (Dunlosky et al., 2013).</li>
+     <li><b>Entender el error.</b> Cada respuesta equivocada me decía por qué no y cuál era la correcta. Esa pregunta volvía al final del mundo y quedaba en una libreta para repasarla al día siguiente.</li>
+     <li><b>Ver el mapa completo.</b> Pasar de modelo en modelo me ayudó a distinguir modernos y posmodernos, y a asociar cada autor con sus técnicas.</li>
+     <li><b>Ordenar el tiempo.</b> Una hora y media con cronómetro y tres pausas, en lugar de estudiar sin plan.</li>
+   </ul>
+   <p>Me quedo con una frase de tu clase: <q>No hay buenas o malas terapias, lo que hay es vínculos que funcionan y vínculos que no lo hacen.</q> Este taller fue mi forma de construir un vínculo distinto con el material.</p>
+   <p>Gracias por las clases.</p>
+   <p class="sign">Con cariño,<br><b>Víctor</b></p>
+  </article>
+  <div class="row"><button class="btn primary" onclick="renderSheet()">Ver el repaso exprés ${I.arrow}</button><button class="btn" onclick="renderRefs()">Bibliografía</button><button class="btn" onclick="renderPick()">Probar el taller como estudiante</button></div>`);
+}
+
+/* ---------- libreta, repaso, bibliografía ---------- */
+function renderErrs(msg){
+  const list=S.errs;
+  show(`<div style="display:grid;gap:6px"><span class="eyebrow">Repetición espaciada</span><h2 style="font-size:32px">Libreta de errores</h2>
+   <p class="lead">Aquí queda cada pregunta que fallaste, con su respuesta y explicación. Repásala esta noche y otra vez mañana antes del examen: cuando la aciertes en práctica, sale de la libreta.</p></div>
+   ${msg?`<p class="disclaimer">${msg}</p>`:""}
+   <div class="row"><button class="btn primary" ${list.length?"":"disabled"} onclick="practiceErrs()">Practicar mis ${list.length} errores ${I.arrow}</button><button class="btn ghost" onclick="goRoute()">${I.back} Ruta</button></div>
+   <div class="errlist">${list.length?list.map(e=>{const q=e.q,w=W(e.w);return `<article class="card err"><span class="eyebrow">${w?w.short:"Jefa final"}</span><b>${q.q}</b>
+     <span class="ans">${q.o?q.o[q.a]:q.pairs?q.pairs.map(p=>p[0]+" → "+p[1]).join(" · "):q.items.map((t,i)=>(i+1)+". "+t).join("  ")}</span><span class="help">${q.e&&q.o?q.e[q.a]:q.e}</span></article>`}).join(""):`<p class="card">Tu libreta está vacía. Eso significa que no has fallado nada todavía o que ya repasaste todo.</p>`}</div>`);
+}
+function practiceErrs(){ newQ("errs",shuffle(S.errs.map(e=>e.q)),null); renderQ(); }
+function renderSheet(){
+  const rows=[
+   ["Sistémica (general)","Bateson, Jackson, Ackerman, Bell","La familia o pareja organiza, limita, apoya, nutre u obstaculiza al individuo","Preguntas circulares, hipótesis, función del síntoma, 9 propiedades, límites"],
+   ["Transgeneracional","Bowen; Boszormenyi-Nagy","Lo que se transmite entre generaciones","Genograma, triángulos emocionales; lealtades invisibles"],
+   ["Experiencial","Whitaker, Satir","Autoestima y comunicación congruente","Escultura, 4 posturas, nivelar, la olla, reconstrucción"],
+   ["Estructural","Minuchin","Estructura = demandas funcionales invisibles","Joining, escenificación, fronteras, desequilibramiento, reencuadre"],
+   ["Estratégico / MRI","Haley, Madanes, Milán; Watzlawick, Weakland, Fisch","La solución intentada mantiene el problema","Cambio 1 y 2, paradojas, redefinición, posición inferior"],
+   ["Centrada en soluciones","de Shazer, Insoo Kim Berg","Hacer más de lo que ya funciona","Pregunta milagro, excepciones, escala 0–10, tarea"],
+   ["Colaborativa","Anderson, Goolishian; Tom Andersen","El lenguaje construye realidades","No saber, co-construcción, equipo reflexivo"],
+   ["Feminista","Goodrich; Brown, Worell, Remer","Lo personal es político: poder y género","Análisis de poder, relación horizontal, agencia, interseccionalidad"],
+   ["Narrativa","White, Epston, Freedman, Combs","Historias que construyen identidad","Externalización, resultados únicos, remembranza, ceremonias, cartas"],
+   ["Ultramoderna","Juan Luis Linares","Nutrición relacional vs. maltrato","Conyugalidad × parentalidad, inteligencia terapéutica"]];
+  show(`<div style="display:grid;gap:6px"><span class="eyebrow">Para la última repasada</span><h2 style="font-size:32px">Repaso exprés</h2><p class="lead">Los modelos del curso en una tabla. Tápate una columna y trata de decirla de memoria.</p></div>
+   <div class="card"><div class="tblw"><table class="mini sheet"><tr><th>Modelo</th><th>Autores</th><th>Idea central</th><th>Técnicas clave</th></tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div></div>
+   <div class="card" style="display:grid;gap:10px"><h3>Frases y de quién son</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+    <li>“El conflicto interpersonal precede al intrapsíquico”: <b>Ackerman</b></li>
+    <li>“El problema presentado pocas veces es el problema real”: <b>Satir</b></li>
+    <li>“La disfunción emerge cuando las reglas se hacen ambiguas”: <b>MRI</b></li>
+    <li>“Conjunto invisible de demandas funcionales”: <b>Minuchin</b></li>
+    <li>“No hay buenas o malas terapias, hay vínculos que funcionan y vínculos que no”: <b>clase de Michelle</b></li>
+    <li>“La persona no es el problema; el problema es el problema”: <b>White</b></li>
+    <li>“Narrar nuestras historias de una manera que nos haga más fuertes”: <b>Barbara Wingard</b></li></ul></div>
+   <button class="btn ghost" onclick="ME()?goRoute():renderIntro()" style="justify-self:start">${I.back} Volver</button>`);
+}
+function renderRefs(){
+  const g={}; REFS.forEach(([k,v])=>(g[k]=g[k]||[]).push(v));
+  show(`<div style="display:grid;gap:6px"><span class="eyebrow">Fuentes</span><h2 style="font-size:32px">Bibliografía</h2><p class="lead">El contenido sale de las láminas del curso. Las obras de cada autor sirven para verificar y profundizar.</p></div>
+   <div class="card reflist">${Object.entries(g).map(([k,v])=>`<h3>${k}</h3>${v.map(x=>`<p>${x}</p>`).join("")}`).join("")}</div>
+   <button class="btn ghost" onclick="ME()?goRoute():renderIntro()" style="justify-self:start">${I.back} Volver</button>`);
+}
+function renderReset(){
+  show(`<div style="display:grid;gap:6px"><span class="eyebrow">Opciones</span><h2 style="font-size:32px">Opciones</h2></div>
+   <div class="card" style="display:grid;gap:14px">
+    <div class="row"><button class="btn" onclick="renderPick()">Cambiar personaje</button><span class="help">Conservas tu progreso.</span></div>
+    <div class="row"><button class="btn" onclick="S.t=0;S.run=false;save();goRoute()">Reiniciar el cronómetro</button></div>
+    <div class="row" id="rs"><button class="btn" onclick="document.getElementById('rs').innerHTML='<b>¿Borrar todo el progreso, XP y libreta?</b> <button class=\\'btn primary\\' onclick=\\'hardReset()\\'>Sí, borrar</button> <button class=\\'btn ghost\\' onclick=\\'renderReset()\\'>Cancelar</button>'">Reiniciar todo el taller</button></div>
+   </div><button class="btn ghost" onclick="ME()?goRoute():renderIntro()" style="justify-self:start">${I.back} Volver</button>`);
+}
+function hardReset(){ const m=S.muted; S={v:1,pl:null,xp:0,st:{},pd:{},errs:[],t:0,run:false,muted:m}; save(); renderIntro(); }
+
+renderIntro();
+</script>
+
+</body>
+</html>
