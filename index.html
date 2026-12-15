@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Victor Rojas</title>
-<meta name="description" content="Victor Rojas · Psicología + IA. Un buscador de empleos con IA para recién graduados, equipos de agentes que se auditan entre sí, una tienda en vivo y más proyectos reales.">
+<title>Victor Rojas · Career Support Coach · IA y automatización</title>
+<meta name="description" content="Victor Rojas: Career Support Coach en 4Geeks Academy. Ayudo a graduados a conseguir empleo y construyo con Claude, agentes de IA y n8n las herramientas para lograrlo.">
 <script>
   (function(){
     try{
@@ -17,166 +17,171 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&display=swap">
 <style>
   :root{
-    --bg:#F7F8FA; --card:#FFFFFF; --line:#E3E6EC; --ink:#0B1220; --muted:#586174;
-    --accent:#0B7F78; --accent-ink:#FFFFFF; --accent-soft:#E3F3F1;
-    --dark:#0B1220; --dark-ink:#F4F6FA; --dark-muted:#C3CBD8;
-    --shadow:0 14px 34px -20px rgba(11,18,32,.30);
+    --bg:#F6F8FB; --card:#FFFFFF; --line:#DDE3EC; --ink:#0A1F44; --muted:#4B5563;
+    --accent:#0F766E; --accent-ink:#FFFFFF; --accent-soft:#E0F2F0; --deep:#0A1F44; --deep-ink:#F1F5FB;
+    --warn:#B45309; --warn-soft:#FEF3C7; --star-s:#2563EB; --star-t:#7C3AED; --star-a:#0F766E; --star-r:#B45309;
+    --shadow:0 16px 36px -22px rgba(10,31,68,.35);
     --head:'Archivo', system-ui, sans-serif;
     --body:'Inter', system-ui, -apple-system, sans-serif;
     color-scheme:light;
   }
   :root[data-theme="dark"]{
-    --bg:#0A0F18; --card:#121A27; --line:#243145; --ink:#F1F4F9; --muted:#9AA6BA;
-    --accent:#35CDBF; --accent-ink:#06201E; --accent-soft:rgba(53,205,191,.14);
-    --dark:#1E2A3D; --dark-ink:#F1F4F9; --dark-muted:#C3CBD8;
-    --shadow:0 14px 34px -20px rgba(0,0,0,.7);
+    --bg:#0B1222; --card:#121B2E; --line:#243148; --ink:#E6EBF2; --muted:#A5B0C3;
+    --accent:#2DD4BF; --accent-ink:#04201C; --accent-soft:rgba(45,212,191,.14); --deep:#0F1A31; --deep-ink:#E6EBF2;
+    --warn:#FBBF24; --warn-soft:rgba(251,191,36,.14); --star-s:#60A5FA; --star-t:#A78BFA; --star-a:#2DD4BF; --star-r:#FBBF24;
+    --shadow:0 16px 36px -22px rgba(0,0,0,.7);
     color-scheme:dark;
   }
-
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.5;}
   ::selection{background:var(--accent-soft);color:var(--ink);}
   a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
   .wrap{max-width:1120px;margin:0 auto;padding-left:40px;padding-right:40px;}
   section[id]{scroll-margin-top:84px;}
 
-  /* ---------- nav: una sola barra ---------- */
+  /* nav */
   .nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
   .nav-in{max-width:1120px;margin:0 auto;padding:0 40px;min-height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;}
   .brand{justify-self:start;font:800 19px var(--head);letter-spacing:-.025em;color:var(--ink);text-decoration:none;}
   .brand::after{content:".";color:var(--accent);}
-  .nav-links{justify-self:center;display:flex;gap:34px;list-style:none;margin:0;padding:0;}
+  .nav-links{justify-self:center;display:flex;gap:30px;list-style:none;margin:0;padding:0;}
   .nav-links a{display:inline-block;font:600 15px var(--head);color:var(--ink);text-decoration:none;padding:12px 0 8px;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;}
   .nav-links a:hover{color:var(--accent);border-color:var(--accent);}
   .nav-tools{justify-self:end;display:flex;align-items:center;gap:10px;}
   .lang{display:inline-flex;align-items:center;height:40px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card);}
-  .lang button{font:700 12px var(--head);letter-spacing:.08em;border:0;background:transparent;color:var(--muted);height:32px;min-width:42px;padding:0 12px;border-radius:999px;cursor:pointer;transition:background .15s ease,color .15s ease;}
+  .lang button{font:700 12px var(--head);letter-spacing:.08em;border:0;background:transparent;color:var(--muted);height:32px;min-width:42px;padding:0 12px;border-radius:999px;cursor:pointer;}
   .lang button:hover{color:var(--ink);}
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);}
-  .theme-btn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;padding:0;transition:border-color .15s ease,color .15s ease;}
+  .theme-btn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;padding:0;}
   .theme-btn:hover{border-color:var(--accent);color:var(--accent);}
   .theme-btn svg{width:18px;height:18px;display:block;}
   .theme-btn .i-sun{display:none;}
   :root[data-theme="dark"] .theme-btn .i-sun{display:block;}
   :root[data-theme="dark"] .theme-btn .i-moon{display:none;}
 
-  /* ---------- hero ---------- */
-  .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:84px;padding-bottom:76px;}
+  /* hero */
+  .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:72px;padding-bottom:40px;}
   .hero-l{flex:1 1 520px;min-width:0;}
   .hero-r{flex:1 1 360px;min-width:0;}
-  .eyebrow{font:700 12px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 20px;}
-  h1{font:800 clamp(40px,5.4vw,66px)/1.03 var(--head);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 20px;}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent);}
+  h1{font:800 clamp(38px,5.2vw,64px)/1.04 var(--head);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance;}
   h1 em, h2 em{font-style:italic;color:var(--accent);}
-  .lede{font-size:18px;line-height:1.65;color:var(--muted);max-width:56ch;margin:0 0 32px;}
+  .lede{font-size:18px;line-height:1.65;color:var(--muted);max-width:58ch;margin:0 0 28px;}
+  .lede strong{color:var(--ink);font-weight:600;}
   .cta{display:flex;flex-wrap:wrap;gap:12px;}
   .btn{font:600 15px var(--head);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 22px;min-height:48px;display:inline-flex;align-items:center;transition:border-color .15s ease;}
   .btn:hover{border-color:var(--accent);}
   .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
-  .idx{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;}
-  .idx-h{padding:16px 22px;border-bottom:1px solid var(--line);font:700 14px var(--head);}
-  .idx-row{padding:15px 22px;border-bottom:1px solid var(--line);}
-  .idx-row:last-child{border-bottom:0;}
-  .idx-k{display:block;font:700 11px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
-  .idx-v{font-size:15px;color:var(--ink);}
+  .brief{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;}
+  .brief-h{padding:14px 22px;background:var(--deep);color:var(--deep-ink);font:700 13px var(--head);letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;}
+  .brief-h span:last-child{color:#2DD4BF;}
+  .brief-row{padding:15px 22px;border-bottom:1px solid var(--line);}
+  .brief-row:last-child{border-bottom:0;}
+  .brief-k{display:block;font:700 11px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px;}
+  .brief-v{font-size:15px;color:var(--ink);}
+  .chips-row{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none;}
+  .chips-row li{font:600 12.5px var(--head);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;}
 
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:72px;}
+  .stat{background:var(--deep);color:var(--deep-ink);border-radius:16px;padding:20px 22px;}
+  .stat b{display:block;font:800 38px/1 var(--head);letter-spacing:-.03em;color:#2DD4BF;margin-bottom:6px;}
+  .stat span{font-size:14px;color:#C9D3E3;}
 
-  [hidden]{display:none !important;}
+  /* section heads */
+  .sec-h{margin:0 0 36px;max-width:760px;}
+  h2{font:800 clamp(30px,3.8vw,44px)/1.08 var(--head);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance;}
+  .sec-p{font-size:17px;color:var(--muted);margin:0;max-width:62ch;}
+  .block{padding-bottom:88px;}
 
-  /* ---------- juego ---------- */
-  .game{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;}
-  .game-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid var(--line);font:700 14px var(--head);}
-  .game-score{font:600 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
-  .game-stage{position:relative;background:var(--bg);}
-  .game canvas{display:block;width:100%;height:auto;touch-action:pan-y;}
-  .game.playing canvas{touch-action:none;}
-  .game-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:14px;background:color-mix(in srgb, var(--bg) 84%, transparent);}
-  .game-ov p{margin:0;font:600 15px/1.35 var(--head);color:var(--ink);max-width:30ch;}
-  .game-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
-  .game-btns .btn{min-height:42px;padding:0 20px;font-size:14px;cursor:pointer;}
-  .game-hint{padding:11px 20px;font-size:12.5px;line-height:1.45;color:var(--muted);border-top:1px solid var(--line);}
+  /* case cards */
+  .case{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px;margin-bottom:26px;}
+  .case-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;}
+  .num{font:800 14px var(--head);color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:4px 10px;}
+  .meta{font:600 13px var(--head);color:var(--muted);}
+  .pill{font:700 11.5px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 11px;}
+  .pill.warn{color:var(--warn);background:var(--warn-soft);}
+  h3{font:800 clamp(24px,2.6vw,32px)/1.12 var(--head);letter-spacing:-.025em;margin:0 0 10px;}
+  .hook{font-size:17px;color:var(--muted);margin:0 0 16px;max-width:66ch;}
+  .role{display:block;background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:14.5px;color:var(--ink);margin:0 0 22px;}
+  .role b{font-family:var(--head);color:var(--accent);margin-right:8px;}
+  .pcr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px;}
+  .pcr h4{font:700 11.5px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;}
+  .pcr p{margin:0;font-size:15px;color:var(--ink);}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;}
+  .tags li{font:600 12.5px var(--head);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 10px;}
+  .note{font-size:13px;color:var(--muted);margin:16px 0 0;}
+  .case-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start;}
+  .nums{display:flex;flex-wrap:wrap;gap:24px;margin:0 0 20px;}
+  .nums div b{display:block;font:800 28px/1 var(--head);letter-spacing:-.02em;color:var(--accent);}
+  .nums div span{font-size:13px;color:var(--muted);}
 
-  /* ---------- proyectos ---------- */
-  .sec{padding-top:72px;padding-bottom:16px;}
-  .sec h2{font:800 clamp(30px,3.6vw,46px)/1.08 var(--head);letter-spacing:-.03em;margin:0 0 36px;text-wrap:balance;}
-  .grid{display:flex;flex-wrap:wrap;gap:20px;}
-  .card{flex:1 1 440px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;}
-  .card.wide{flex:1 1 100%;}
-  .card.hl{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
-  .card.dk{background:var(--dark);border-color:var(--dark);color:var(--dark-ink);}
-  .card.dash{background:transparent;border:1.5px dashed var(--line);box-shadow:none;}
-  .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:600 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
-  .pill{padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;letter-spacing:.05em;}
-  .card.hl .meta{color:var(--accent-ink);}
-  .card.hl .pill{background:rgba(255,255,255,.2);color:var(--accent-ink);}
-  .card.dk .meta{color:var(--dark-muted);}
-  .card.dk .pill{background:rgba(255,255,255,.12);color:var(--dark-ink);}
-  .card h3{font:800 24px/1.15 var(--head);letter-spacing:-.02em;margin:6px 0 0;}
-  .sub{font:700 17px/1.35 var(--head);letter-spacing:-.01em;margin:0;color:var(--ink);}
-  .card.hl .sub{color:var(--accent-ink);}
-  .card.dk .sub{color:var(--dark-ink);}
-  .story{margin:4px 0 0;display:grid;gap:14px;}
-  .story > div{display:grid;gap:4px;align-content:start;}
-  .story dt{font:700 11px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
-  .story dd{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);}
-  .card.wide .story{grid-template-columns:repeat(3,1fr);gap:28px;}
-  .card.hl .story dt{color:var(--accent-ink);opacity:.8;}
-  .card.hl .story dd{color:var(--accent-ink);}
-  .card.dk .story dt{color:var(--dark-ink);opacity:.65;}
-  .card.dk .story dd{color:var(--dark-muted);}
-  .sec h2.more{font-size:clamp(24px,2.6vw,32px);margin:64px 0 28px;}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 28px;margin:6px 0 2px;padding:18px 0;border-top:1px solid color-mix(in srgb, currentColor 30%, transparent);border-bottom:1px solid color-mix(in srgb, currentColor 30%, transparent);}
-  .stats > div{display:grid;gap:4px;align-content:start;}
-  .stats b{font:800 clamp(32px,3.6vw,44px)/1 var(--head);letter-spacing:-.03em;}
-  .stats span{font-size:13px;line-height:1.4;opacity:.88;}
-  .card.hl .note{color:var(--accent-ink);opacity:.92;}
-  .card.dk .note{color:var(--dark-muted);}
-  .sec-lede{font-size:17px;line-height:1.6;color:var(--muted);max-width:68ch;margin:-16px 0 32px;}
-  .desc{font-size:15px;line-height:1.6;color:var(--muted);margin:0;}
-  .card.hl .desc{color:var(--accent-ink);}
-  .card.dk .desc{color:var(--dark-muted);}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px;}
-  .chips span{font:600 12px var(--head);padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);}
-  .card.hl .chips span{background:rgba(255,255,255,.18);border-color:transparent;color:var(--accent-ink);}
-  .card.dk .chips span{background:rgba(255,255,255,.1);border-color:transparent;color:var(--dark-ink);}
-  .link{font:700 15px var(--head);color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;}
-  .link:hover{text-decoration:underline;text-underline-offset:4px;}
-  .card.hl .link{color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px;}
-  .note{font-size:13px;line-height:1.5;color:var(--muted);margin:0;font-style:italic;}
+  /* Fogueo visual */
+  .fg{background:var(--deep);color:var(--deep-ink);border-radius:16px;padding:20px;font-size:15px;}
+  .fg-h{display:flex;justify-content:space-between;font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:#9FB0CC;margin-bottom:14px;}
+  .fg-q{font:600 14px var(--head);color:#9FB0CC;margin:0 0 8px;}
+  .fg-t{line-height:1.9;margin:0 0 16px;}
+  .w-ok{color:#E6EBF2;}
+  .w-un{color:#FDBA74;border-bottom:2px solid #FDBA74;}
+  .w-fi{background:#FDE68A;color:#1F2937;border-radius:4px;padding:0 4px;}
+  .fg-m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  .fg-m div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px;text-align:center;}
+  .fg-m b{display:block;font:800 22px var(--head);color:#2DD4BF;}
+  .fg-m span{font-size:11.5px;color:#9FB0CC;}
+  .fg-k{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#9FB0CC;}
+  .fg-k i{font-style:normal;display:inline-flex;align-items:center;gap:6px;}
+  .fg-k i::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);}
+  .ill{font-size:12px;color:#9FB0CC;margin:12px 0 0;}
 
-  /* ---------- herramientas ---------- */
-  .tools{display:flex;flex-wrap:wrap;gap:10px;}
-  .tools span{font:600 14px var(--head);padding:11px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);}
+  /* STAR */
+  .star{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);}
+  .star-q{padding:16px 20px;background:var(--deep);color:var(--deep-ink);}
+  .star-q small{display:block;font:700 11px var(--head);letter-spacing:.12em;text-transform:uppercase;color:#2DD4BF;margin-bottom:4px;}
+  .star-q p{margin:0;font:700 16px var(--head);}
+  .star-r{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:14px 20px;border-top:1px solid var(--line);align-items:start;background:var(--card);}
+  .star-l{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:800 18px var(--head);color:#fff;background:var(--c);}
+  :root[data-theme="dark"] .star-l{color:#0B1222;}
+  .star-r h5{margin:0 0 2px;font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--c);}
+  .star-r p{margin:0;font-size:14.5px;}
+  .star-tip{padding:12px 20px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);}
 
-  /* ---------- contacto ---------- */
-  .foot{margin-top:72px;border-top:1px solid var(--line);padding-top:60px;padding-bottom:60px;}
-  .foot h2{font:800 clamp(30px,3.6vw,46px)/1.08 var(--head);letter-spacing:-.03em;margin:0 0 32px;text-wrap:balance;}
-  .contact{display:flex;flex-wrap:wrap;gap:28px 56px;margin:0 0 30px;}
-  .contact .k{display:block;font:700 11px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
-  .contact a{color:var(--accent);font-weight:600;text-decoration:none;font-size:16px;overflow-wrap:anywhere;}
-  .contact a:hover{text-decoration:underline;text-underline-offset:4px;}
-  .fn{font-size:13px;color:var(--muted);margin:0;}
+  /* more work */
+  .more{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;}
+  .mini h3{font-size:21px;margin:8px 0 6px;}
+  .mini p{margin:0 0 8px;font-size:14.5px;color:var(--muted);}
+  .mini p b{color:var(--ink);font-weight:600;}
+  .mini a.lnk{font:600 14px var(--head);color:var(--accent);text-decoration:none;}
+  .mini a.lnk:hover{text-decoration:underline;}
 
-  /* ---------- móvil ---------- */
-  @media (max-width:760px){
-    .wrap{padding-left:20px;padding-right:20px;}
-    section[id]{scroll-margin-top:116px;}
-    .nav-in{grid-template-columns:1fr auto;padding:8px 20px 0;min-height:0;row-gap:0;}
-    .brand{grid-column:1;grid-row:1;}
-    .nav-tools{grid-column:2;grid-row:1;}
-    .nav-links{grid-column:1 / -1;grid-row:2;gap:26px;}
-    .nav-links a{padding:10px 0 8px;}
-    .lang, .theme-btn{height:44px;}
-    .theme-btn{width:44px;}
-    .lang button{height:36px;}
-    .hero{padding-top:44px;padding-bottom:48px;gap:36px;}
-    .sec{padding-top:52px;}
-    .card{padding:24px;}
-    .card.wide .story{grid-template-columns:1fr;gap:14px;}
-    .stats{grid-template-columns:1fr 1fr;gap:16px 18px;}
-    .sec h2.more{margin-top:48px;}
-    .foot{margin-top:52px;padding-top:44px;padding-bottom:44px;}
+  /* tools */
+  .toolgrid{display:flex;flex-wrap:wrap;gap:10px;}
+  .toolgrid span{font:600 15px var(--head);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px;}
+  .toolgrid span.hot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+
+  /* contact */
+  .contact{background:var(--deep);color:var(--deep-ink);border-radius:26px;padding:56px 48px;margin-bottom:56px;}
+  .contact h2{color:var(--deep-ink);} .contact h2 em{color:#2DD4BF;}
+  .contact p{color:#C9D3E3;max-width:56ch;}
+  .c-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+  .c-links a{font:600 15px var(--head);text-decoration:none;color:var(--deep-ink);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:0 22px;min-height:48px;display:inline-flex;align-items:center;}
+  .c-links a:hover{border-color:#2DD4BF;}
+  .c-links a.pri{background:#2DD4BF;border-color:#2DD4BF;color:#04201C;}
+  footer{padding:0 0 48px;font-size:13px;color:var(--muted);text-align:center;}
+
+  @media (max-width:900px){
+    .wrap,.nav-in{padding-left:20px;padding-right:20px;}
+    .nav-in{grid-template-columns:1fr auto;}
+    .nav-links{display:none;}
+    .hero{padding-top:44px;gap:32px;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .case{padding:24px 20px;}
+    .pcr,.case-grid,.more{grid-template-columns:1fr;}
+    .contact{padding:36px 24px;}
   }
+  @media (max-width:420px){.stat b{font-size:30px;}}
 </style>
 </head>
 <body>
@@ -184,7 +189,8 @@
   <div class="nav-in">
     <a class="brand" href="#inicio">Victor Rojas</a>
     <ul class="nav-links">
-      <li><a href="#proyectos" data-en="Projects">Proyectos</a></li>
+      <li><a href="#casos" data-en="Projects">Proyectos</a></li>
+      <li><a href="#mas" data-en="More work">Más trabajos</a></li>
       <li><a href="#herramientas" data-en="Tools">Herramientas</a></li>
       <li><a href="#contacto" data-en="Contact">Contacto</a></li>
     </ul>
@@ -193,429 +199,181 @@
         <button type="button" data-lang="es" aria-pressed="true">ES</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Modo claro u oscuro">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </div>
   </div>
 </nav>
 
 <main>
-  <section class="hero wrap" id="inicio">
-    <div class="hero-l">
-      <p class="eyebrow" data-en="Psychology + AI for people and talent">Psicología + IA para personas y talento</p>
-      <h1><span data-en="I turn real problems">Convierto problemas reales</span> <em data-en="into AI-built products.">en productos con IA.</em></h1>
-      <p class="lede" data-en="I study psychology and build with AI for talent teams: a job-search engine for new graduates, agents that audit each other, a live store. Today I’m a Career Support Coach Intern at 4Geeks Academy.">Estudio psicología y construyo con IA para equipos de talento: un buscador de empleos para recién graduados, agentes que se auditan entre sí, una tienda en vivo. Hoy soy Career Support Coach Intern en 4Geeks Academy.</p>
-      <div class="cta">
-        <a class="btn pri" href="#proyectos" data-en="View projects">Ver proyectos</a>
-        <a class="btn" href="mailto:victorjarrin0205@gmail.com">Email</a>
-        <a class="btn" href="https://linkedin.com/in/victor-rojas-226445411" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="cv-victor-rojas.pdf" target="_blank" rel="noopener">CV</a>
-      </div>
+<header class="wrap hero" id="inicio">
+  <div class="hero-l">
+    <p class="eyebrow" data-en="Victor Rojas · Career Support Coach">Victor Rojas · Career Support Coach</p>
+    <h1><span data-en="I help graduates get ready to get hired.">Ayudo a graduados a prepararse para conseguir empleo.</span> <em data-en="I build the AI tools to do it.">Construyo con IA las herramientas para lograrlo.</em></h1>
+    <p class="lede" data-en="<strong>Psychology student</strong> (graduating March 2027) and career coach. I work with students on resumes, LinkedIn and mock interviews, and I automate job sourcing with <strong>Claude, AI agents and n8n</strong>. Before that, at Bancaribe, I used Claude Code to cut reports from days to minutes."><strong>Estudiante de Psicología</strong> (grado en marzo de 2027) y coach de carrera. Acompaño a estudiantes con CV, LinkedIn y simulacros de entrevista, y automatizo la búsqueda de vacantes con <strong>Claude, agentes de IA y n8n</strong>. Antes, en Bancaribe, usé Claude Code para pasar informes de días a minutos.</p>
+    <div class="cta">
+      <a class="btn pri" href="#casos" data-en="See my projects">Ver mis proyectos</a>
+      <a class="btn" href="cv-victor-rojas.pdf" target="_blank" rel="noopener" data-en="View CV">Ver CV</a>
+      <a class="btn" href="https://linkedin.com/in/victor-rojas-226445411">LinkedIn</a>
     </div>
-    <aside class="hero-r">
-      <div class="game" id="game">
-        <div class="game-h"><span data-en="# quick break"># pausa rápida</span><span class="game-score" id="gScore" aria-live="polite"></span></div>
-        <div class="game-stage">
-          <canvas id="gCanvas" width="800" height="400" role="img" aria-label="Juego de la serpiente"></canvas>
-          <div class="game-ov" id="gOv">
-            <p id="gMsg"></p>
-            <div class="game-btns"><button type="button" class="btn pri" id="gBtn"></button><a class="btn" id="gCta" href="#contacto" hidden></a></div>
-          </div>
-        </div>
-        <div class="game-hint" data-en="Arrow keys or WASD. On a phone, swipe. No walls: watch your tail.">Flechas o WASD. En el celular, desliza. Sin paredes: cuidado con tu cola.</div>
-      </div>
-      <div class="idx">
-        <div class="idx-h" data-en="# projects"># proyectos</div>
-        <div class="idx-row"><span class="idx-k" data-en="01 · In use">01 · En uso</span><span class="idx-v" data-en="AI job-search engine for graduates">Buscador de empleos con IA</span></div>
-        <div class="idx-row"><span class="idx-k" data-en="02 · In use">02 · En uso</span><span class="idx-v" data-en="AI agent orchestration">Orquestación de agentes de IA</span></div>
-        <div class="idx-row"><span class="idx-k" data-en="03 · Live">03 · Publicado</span><span class="idx-v">Joyería Estambul</span></div>
-      </div>
-    </aside>
-  </section>
-
-  <section class="sec wrap" id="proyectos">
-    <p class="eyebrow" data-en="Projects">Proyectos</p>
-    <h2><span data-en="Three flagship projects,">Tres proyectos principales,</span> <em data-en="one real problem each.">un problema real cada uno.</em></h2>
-    <p class="sec-lede" data-en="I build them with AI and say so plainly: I frame the problem, set the rules and verify; AI speeds up the code.">Los construyo con IA y lo digo claro: yo defino el problema, las reglas y verifico; la IA acelera el código.</p>
-    <div class="grid">
-
-      <article class="card hl wide">
-        <div class="meta"><span data-en="Oct — Nov 2026">Oct — Nov 2026</span><span class="pill" data-en="In use">En uso</span></div>
-        <h3 data-en="AI job-search engine for bootcamp graduates">Buscador de empleos con IA para recién graduados</h3>
-        <p class="sub" data-en="The “AI Engineer” title almost always asks for years of experience. My search engine finds the junior roles that do exist.">El título “AI Engineer” casi siempre pide años de experiencia. Mi buscador encuentra los puestos junior que sí existen.</p>
-        <div class="stats">
-          <div><b>140+</b><span data-en="verified openings">vacantes verificadas</span></div>
-          <div><b>15+</b><span data-en="graduates served">egresados atendidos</span></div>
-          <div><b>8+</b><span data-en="sources searched">fuentes consultadas</span></div>
-          <div><b>0</b><span data-en="automatic sends: a person decides">envíos automáticos: decide una persona</span></div>
-        </div>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="One coach can’t review hundreds of postings per person, and searching “AI Engineer” fails: 20+ asked for 3+ years.">Un coach no puede revisar cientos de ofertas por persona, y buscar “AI Engineer” falla: más de 20 pedían 3+ años.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="A Python script searches 8+ sources; a skill and a subagent match each résumé and GitHub to adjacent roles. Only recent, verified postings; what doesn’t fit one student is reassigned to another.">Un script en Python recorre 8+ fuentes; una skill y un subagente cruzan CV y GitHub con roles adyacentes. Solo ofertas recientes y verificadas; lo que no encaja con uno se reasigna a otro.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="A few well-chosen openings per person, audited before sending. Of the first 19 qualifying, only 5 said “AI” in the title.">Pocas vacantes bien elegidas por persona, auditadas antes de enviar. De las primeras 19 aptas, solo 5 decían “AI” en el título.</dd></div>
-        </dl>
-        <div class="chips"><span data-en="8+ sources">8+ fuentes</span><span data-en="MCP + skill + subagents">MCP + skill + subagentes</span><span>Python</span><span data-en="Read-only and audited">Solo lectura y auditado</span></div>
-        <p class="note" data-en="Made for the GeekForce program at 4Geeks. No student data; the résumé never leaves the computer. Figures as of November 2026.">Hecho para el programa GeekForce de 4Geeks. Sin datos de estudiantes; el CV nunca sale de la computadora. Cifras a noviembre de 2026.</p>
-      </article>
-
-      <article class="card dk wide">
-        <div class="meta"><span data-en="Oct — Nov 2026">Oct — Nov 2026</span><span class="pill" data-en="In use">En uso</span></div>
-        <h3 data-en="AI agent design and orchestration">Diseño y orquestación de agentes de IA</h3>
-        <p class="sub" data-en="Agents that check each other: the AI proposes, an auditor verifies, a person decides.">Agentes que se revisan entre sí: la IA propone, un auditor verifica, una persona decide.</p>
-        <div class="stats">
-          <div><b>4+</b><span data-en="specialized subagents">subagentes especializados</span></div>
-          <div><b>4+</b><span data-en="custom skills">skills propias</span></div>
-          <div><b>1</b><span data-en="automatic security audit every week">auditoría de seguridad automática cada semana</span></div>
-        </div>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="One chat isn’t enough when a mistake costs credibility: sending a closed posting.">Un solo chat no alcanza cuando un error cuesta credibilidad: enviar una vacante cerrada.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="Separate roles: one searches, one drafts, an auditor checks links, freshness and tone. A custom web panel coordinates several Claude Code sessions.">Roles separados: uno busca, otro redacta, un auditor revisa links, vigencia y tono. Un panel web propio coordina varias sesiones de Claude Code.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="Nothing goes out without human approval; what agents read online is data, never orders. A security audit runs every Monday.">Nada sale sin aprobación humana; lo que leen en internet es dato, nunca orden. Una auditoría de seguridad corre cada lunes.</dd></div>
-        </dl>
-        <div class="chips"><span data-en="Subagents">Subagentes</span><span>Skills</span><span>MCP</span><span data-en="Scheduled tasks">Tareas programadas</span><span data-en="Web panel">Panel web</span><span>Copilot Studio</span><span>Claude Cowork</span></div>
-      </article>
-
-      <article class="card wide">
-        <div class="meta"><span data-en="May — Sep 2026">May — Sep 2026</span><span class="pill" data-en="Live">Publicado</span></div>
-        <h3 data-en="Joyería Estambul">Joyería Estambul</h3>
-        <p class="sub" data-en="A Caracas jewelry store that sells on WhatsApp without paying platform fees.">Una joyería de Caracas que vende por WhatsApp sin pagar comisión a ninguna plataforma.</p>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="Selling custom jewelry by chat, with gold and silver prices that change every week.">Vender joyería a medida por chat, con precios de oro y plata que cambian cada semana.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="The whole store: catalog, live quote engine and guided WhatsApp checkout.">La tienda completa: catálogo, cotizador en vivo y compra guiada por WhatsApp.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="153 pieces online, prices that recalculate weekly, technical SEO and a security audit.">153 piezas en línea, precios que se recalculan solos cada semana, SEO técnico y auditoría de seguridad.</dd></div>
-        </dl>
-        <div class="chips"><span data-en="153 pieces">153 piezas</span><span data-en="Live gold/silver pricing">Precio de oro y plata en vivo</span><span>SEO + schema.org</span><span>Python</span></div>
-        <a class="link" href="https://joyeriaestambul.com" target="_blank" rel="noopener" data-en="See the live store →">Ver la tienda en vivo →</a>
-      </article>
-
-    </div>
-
-    <h2 class="more"><span data-en="More work,">Más trabajos,</span> <em data-en="from psychology to software.">de la psicología al software.</em></h2>
-    <div class="grid">
-
-      <article class="card">
-        <div class="meta"><span data-en="Oct 2026">Oct 2026</span><span class="pill" data-en="In use">En uso</span></div>
-        <h3 data-en="A thesis survey app that works without internet">Encuesta de tesis que funciona sin internet</h3>
-        <p class="sub" data-en="For 150 participants in a hospital, without depending on a signal.">Para 150 participantes en un hospital, sin depender de la señal.</p>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="A Google Form doesn’t work offline, and paper means typing everything into Excel by hand.">Un Google Form no funciona sin internet, y el papel obliga a pasar todo a Excel a mano.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="A phone/iPad app: saves each survey on the device and sends it to the Form only on real internet. Screens eligibility, scores scales and flags risk.">App para teléfono o iPad: guarda cada encuesta en el dispositivo y la envía al Form solo con internet real. Filtra criterios, calcula puntajes y alerta riesgo.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="In use with participants, with CSV and JSON backups.">En uso con participantes, con respaldo en CSV y JSON.</dd></div>
-        </dl>
-        <div class="chips"><span>Offline-first (PWA)</span><span data-en="Phone + iPad">Celular + iPad</span><span>JavaScript</span><span>Claude Code</span></div>
-        <p class="note" data-en="In real use: no public demo, so test data never mixes in.">En uso real: sin demo pública para no mezclar datos de prueba.</p>
-      </article>
-
-      <article class="card">
-        <div class="meta"><span data-en="Nov 2026">Nov 2026</span><span class="pill" data-en="Scheduled Nov 19">Programado 19 nov</span></div>
-        <h3 data-en="Impostor-syndrome workshop">Taller sobre el síndrome del impostor</h3>
-        <p class="sub" data-en="Concrete tools against self-doubt, before an interview.">Herramientas concretas contra la duda, antes de una entrevista.</p>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="Many graduates doubt they deserve the job, and a pep talk gives them nothing to do.">Muchos egresados dudan de merecer el puesto, y una charla motivacional no les da qué hacer.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="16 web slides, a full script and a live poll (Mentimeter), all in English.">16 láminas web, guion completo y encuesta en vivo (Mentimeter), todo en inglés.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="Of 12 scientific claims, 5 held as written, 5 were corrected and 2 were dropped.">De 12 citas científicas, 5 sirvieron tal cual, 5 se corrigieron y 2 se descartaron.</dd></div>
-        </dl>
-        <div class="chips"><span data-en="Psychology">Psicología</span><span data-en="Citation audit">Auditoría de citas</span><span>Mentimeter</span><span data-en="English">Inglés</span></div>
-        <p class="note" data-en="Made for GeekForce, 4Geeks Academy.">Hecho para GeekForce, 4Geeks Academy.</p>
-      </article>
-
-      <article class="card">
-        <div class="meta"><span data-en="Aug 2026">Ago 2026</span><span class="pill" data-en="Public demo">Demo pública</span></div>
-        <h3 data-en="Performance gamification portal">Portal de gamificación de desempeño</h3>
-        <p class="sub" data-en="Performance turned into a game people actually want to play.">El desempeño convertido en un juego que la gente quiere jugar.</p>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="Motivating a team when everything lived in spreadsheets and emails.">Motivar a un equipo cuando todo vivía en hojas de cálculo y correos.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="Redeemable points, team rankings, an approvals log and a rewards store.">Puntos canjeables, ranking entre equipos, bitácora de aprobaciones y tienda de premios.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="A working end-to-end prototype with a public demo.">Prototipo funcional de punta a punta, con demo pública.</dd></div>
-        </dl>
-        <div class="chips"><span>React 19 + TypeScript</span><span data-en="Live ranking">Ranking en vivo</span><span data-en="Points and rewards">Puntos y premios</span></div>
-        <a class="link" href="https://cinavibecoding.github.io/orbita-demo/" target="_blank" rel="noopener" data-en="Try the demo →">Probar la demo →</a>
-        <p class="note" data-en="Fictional data and branding in the demo.">Datos y marca ficticios en la demo.</p>
-      </article>
-
-      <article class="card">
-        <div class="meta"><span data-en="Oct 2026">Oct 2026</span><span class="pill" data-en="Designed">Diseñado</span></div>
-        <h3 data-en="n8n workflows for the job search">Flujos de n8n para la búsqueda de empleo</h3>
-        <p class="sub" data-en="Four workflows that turn APIs and emails into a sheet of classified openings.">Cuatro flujos que convierten APIs y correos en una hoja de vacantes clasificadas.</p>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="Gathering and sorting openings was repetitive manual work.">Reunir y clasificar vacantes era trabajo manual y repetitivo.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="Weekly Adzuna searches, LinkedIn and Indeed alerts, Slack reminders and company outreach with human approval.">Búsquedas semanales en Adzuna, alertas de LinkedIn e Indeed, recordatorios en Slack y contacto a empresas con aprobación humana.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="Validated on fake data and delivered import-ready.">Validados con datos falsos y entregados listos para importar.</dd></div>
-        </dl>
-        <div class="chips"><span>n8n</span><span>Slack + Gmail + Sheets</span><span data-en="Tested on fake data">Probado con datos falsos</span><span data-en="Human approval">Aprobación humana</span></div>
-        <p class="note" data-en="Pending the team’s review.">Pendiente de revisión del equipo.</p>
-      </article>
-
-      <article class="card dash">
-        <div class="meta"><span data-en="Aug — Sep 2026">Ago — Sep 2026</span><span class="pill" data-en="Confidential">Confidencial</span></div>
-        <h3 data-en="Performance report automation">Automatización de informes de desempeño</h3>
-        <p class="sub" data-en="From days of manual work to minutes: reports that build themselves.">De días de trabajo manual a minutos: informes que se arman solos.</p>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="Each individual report was assembled by hand in Canva: slow and inconsistent.">Cada informe individual se armaba a mano en Canva: lento y desigual.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="A code template that reads Excel and builds 6-page reports, with an automatic check for names, accents and data.">Plantilla en código que lee Excel y genera informes de 6 páginas, con auditoría automática de nombres, tildes y datos.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="Dozens of identically designed, checked reports in minutes.">Varias decenas de informes con diseño idéntico, revisados antes de salir, en minutos.</dd></div>
-        </dl>
-        <div class="chips"><span data-en="Excel → PDF">Excel → PDF</span><span data-en="Automatic audit">Auditoría automática</span></div>
-        <p class="note" data-en="Internal project, no link.">Proyecto interno, sin enlace.</p>
-      </article>
-
-      <article class="card">
-        <div class="meta"><span data-en="May — Jun 2026">May — Jun 2026</span><span class="pill" data-en="Public demo">Demo pública</span></div>
-        <h3 data-en="Meeting-room booking system">Sistema de reserva de salas</h3>
-        <p class="sub" data-en="A calendar that shows instantly which room is free.">Un calendario que muestra al instante qué sala está libre.</p>
-        <dl class="story">
-          <div><dt data-en="Problem">Problema</dt><dd data-en="Booking rooms meant email and phone back-and-forth.">Reservar salas era un ir y venir de correos y llamadas.</dd></div>
-          <div><dt data-en="What I built">Lo que construí</dt><dd data-en="Public view, request form, admin approval, history and CSV export.">Vista pública, solicitud, aprobación de administradores, historial y exportación a CSV.</dd></div>
-          <div><dt data-en="Result">Resultado</dt><dd data-en="A complete flow with double-booking checks and a public demo.">Flujo completo con validaciones contra choques de horario y demo pública.</dd></div>
-        </dl>
-        <div class="chips"><span>Supabase</span><span data-en="Live calendar">Calendario en vivo</span><span data-en="CSV export">Exportación CSV</span></div>
-        <a class="link" href="https://cinavibecoding.github.io/reserva-de-salas/" target="_blank" rel="noopener" data-en="Try the demo →">Probar la demo →</a>
-        <p class="note" data-en="Fictional data in the demo.">Datos ficticios en la demo.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="sec wrap" id="herramientas">
-    <p class="eyebrow" data-en="Tools">Herramientas</p>
-    <h2><span data-en="What I">Con qué</span> <em data-en="build with.">construyo.</em></h2>
-    <div class="tools">
-      <span>Claude Code</span>
-      <span>Claude Cowork</span>
-      <span>Copilot</span>
-      <span>Gemini</span>
-      <span>ChatGPT</span>
-      <span>DeepSeek</span>
-      <span>Lovable</span>
-      <span>React / TypeScript</span>
-      <span>MCP</span>
-      <span>n8n</span>
-      <span>Python</span>
-      <span>Remotion</span>
-      <span>HTML / CSS / JS</span>
-      <span>GitHub Pages</span>
-    </div>
-  </section>
-</main>
-
-<footer class="foot wrap" id="contacto">
-  <p class="eyebrow" data-en="Contact">Contacto</p>
-  <h2><span data-en="If you'd like to know more,">Si quieres saber más,</span> <em data-en="let's talk.">hablemos.</em></h2>
-  <div class="contact">
-    <div><span class="k">Email</span><a href="mailto:victorjarrin0205@gmail.com">victorjarrin0205@gmail.com</a></div>
-    <div><span class="k" data-en="Phone">Teléfono</span><a href="tel:+584142464755">+58 414 246 4755</a></div>
-    <div><span class="k">LinkedIn</span><a href="https://linkedin.com/in/victor-rojas-226445411" target="_blank" rel="noopener">linkedin.com/in/victor-rojas-226445411</a></div>
+    <ul class="chips-row" aria-label="Keywords">
+      <li>Career coaching</li><li>Interview prep</li><li>Resume review</li><li>AI automation</li><li>Claude · Claude Code</li><li>n8n</li>
+    </ul>
   </div>
-  <p class="fn" data-en="This site is also built with AI.">Este sitio también está construido con IA.</p>
-</footer>
+  <aside class="hero-r" aria-label="Briefing">
+    <div class="brief">
+      <div class="brief-h"><span data-en="In 30 seconds">En 30 segundos</span><span>EN / ES</span></div>
+      <div class="brief-row"><span class="brief-k" data-en="What I do">Qué hago</span><span class="brief-v" data-en="Coaching, mock interviews, classes and curated job openings for graduates">Coaching, simulacros de entrevista, clases y vacantes elegidas para graduados</span></div>
+      <div class="brief-row"><span class="brief-k" data-en="What I build">Qué construyo</span><span class="brief-v" data-en="Agents that audit each other, a spoken-English trainer, n8n workflows">Agentes que se auditan entre sí, un entrenador de inglés hablado, flujos de n8n</span></div>
+      <div class="brief-row"><span class="brief-k" data-en="Background">Base</span><span class="brief-v" data-en="Psychology (UNIMET) · CBT diploma · Talent Development at Bancaribe">Psicología (UNIMET) · diplomado en TCC · Desarrollo de Talento en Bancaribe</span></div>
+    </div>
+  </aside>
+</header>
+
+<div class="wrap stats" aria-label="Cifras / Numbers">
+  <div class="stat"><b>160+</b><span data-en="openings shortlisted for graduates, each checked before sending">vacantes elegidas para egresados, cada una revisada antes de enviar</span></div>
+  <div class="stat"><b>15+</b><span data-en="graduates supported with personalized searches">egresados atendidos con búsqueda personalizada</span></div>
+  <div class="stat"><b>3</b><span data-en="students from 3 countries tried Fogueo to practice English">estudiantes de 3 países probaron Fogueo para practicar inglés</span></div>
+  <div class="stat"><b>0</b><span data-en="automatic sends: a person always decides">envíos automáticos: siempre decide una persona</span></div>
+</div>
+
+<section class="wrap block" id="casos">
+  <div class="sec-h">
+    <h2><span data-en="Three things I do at 4Geeks,">Tres cosas que hago en 4Geeks,</span> <em data-en="built with AI.">construidas con IA.</em></h2>
+    <p class="sec-p" data-en="I define the problem, the rules and the checks; AI speeds up the code. Figures are as of December 2026.">Yo defino el problema, las reglas y las revisiones; la IA acelera el código. Cifras a diciembre de 2026.</p>
+  </div>
+
+  <article class="case">
+    <div class="case-top"><span class="num">01</span><span class="meta" data-en="Oct — Dec 2026">Oct — Dic 2026</span><span class="pill" data-en="In use">En uso</span></div>
+    <h3 data-en="AI job search with agents that audit each other">Buscador de empleos con IA y agentes que se auditan entre sí</h3>
+    <p class="hook" data-en="“AI Engineer” almost always asks for years of experience. My system finds the junior roles that do exist, and nothing goes out without a human decision.">El título “AI Engineer” casi siempre pide años de experiencia. Mi sistema encuentra los puestos junior que sí existen, y nada sale sin una decisión humana.</p>
+    <p class="role"><b data-en="At 4Geeks:">En 4Geeks:</b><span data-en="I use it every week to find and send each graduate openings that fit their resume and GitHub.">lo uso cada semana para encontrar y enviar a cada egresado vacantes que encajan con su CV y su GitHub.</span></p>
+    <div class="pcr">
+      <div><h4 data-en="Problem">Problema</h4><p data-en="A coach can't review hundreds of openings per person, and searching “AI Engineer” fails: more than 20 asked for 3+ years.">Un coach no puede revisar cientos de ofertas por persona, y buscar “AI Engineer” falla: más de 20 pedían 3+ años.</p></div>
+      <div><h4 data-en="What I built">Lo que construí</h4><p data-en="A Python script scans 8+ sources. Separate agents search, draft and audit links, freshness and tone. A web panel coordinates several Claude Code sessions.">Un script en Python recorre 8+ fuentes. Agentes separados buscan, redactan y auditan links, vigencia y tono. Un panel web coordina varias sesiones de Claude Code.</p></div>
+      <div><h4 data-en="Result">Resultado</h4><p data-en="A few well-chosen openings per person, audited before sending. Of the first 19 openings I shortlisted, only 5 said “AI” in the title.">Pocas vacantes bien elegidas por persona, auditadas antes de enviar. De las primeras 19 aptas, solo 5 decían “AI” en el título.</p></div>
+    </div>
+    <ul class="tags"><li>Claude Code</li><li>MCP</li><li>Subagents</li><li>Skills</li><li>Python</li><li>Claude agents</li><li>Human approval</li></ul>
+    <p class="note" data-en="Built for the GeekFORCE program at 4Geeks Academy. No student data is shown and no resumes are published.">Hecho para el programa GeekFORCE de 4Geeks Academy. No se muestran datos de estudiantes y no se publica ningún CV.</p>
+  </article>
+
+  <article class="case">
+    <div class="case-top"><span class="num">02</span><span class="meta" data-en="Nov 2026 — now">Nov 2026 — hoy</span><span class="pill" data-en="In use">En uso</span></div>
+    <h3>Fogueo <span style="color:var(--accent)" data-en="· spoken-English practice with feedback">· práctica de inglés hablado con retroalimentación</span></h3>
+    <p class="hook" data-en="Sounding confident in behavioral and technical interviews takes practice out loud, and almost nobody has someone to correct them every day. Fogueo is that practice partner.">Sonar seguro en entrevistas conductuales y técnicas pide práctica en voz alta, y casi nadie tiene a alguien que lo corrija cada día. Fogueo es ese compañero de práctica.</p>
+    <div class="case-grid">
+      <div>
+        <p class="role"><b data-en="At 4Geeks:">En 4Geeks:</b><span data-en="I built it for my own English, practicing with simulated students, and shared it with 3 students (Argentina, India and Brazil) who wanted to practice for interviews. Today it explains in Spanish; adapting it to other native languages is the next step.">lo construí para mi propio inglés, practicando con estudiantes simulados, y se lo pasé a 3 estudiantes (Argentina, India y Brasil) que querían practicar para entrevistas. Hoy explica en español; adaptarlo a otros idiomas maternos es el siguiente paso.</span></p>
+        <div class="pcr" style="grid-template-columns:1fr;gap:14px">
+          <div><h4 data-en="Problem">Problema</h4><p data-en="Many people know the answer but freeze or fill the silence with “um” and “like”, and no one is available to listen 1:1 every day.">Mucha gente sabe la respuesta pero se traba o rellena con “um” y “like”, y nadie puede escucharla 1 a 1 todos los días.</p></div>
+          <div><h4 data-en="What I built">Lo que construí</h4><p data-en="A local app: you speak, Whisper transcribes with per-word confidence, and an AI tutor corrects you and creates exercises, readings, vocabulary and a level test (CEFR).">Una app local: hablas, Whisper transcribe con confianza por palabra, y un tutor de IA te corrige y crea ejercicios, lecturas, vocabulario y un examen de nivel (CEFR).</p></div>
+          <div><h4 data-en="Result">Resultado</h4><p data-en="Tried by me and 3 students in November. Next step: make the tutor adapt to each learner’s native language and goal, and measure progress session by session.">Probado por mí y por 3 estudiantes en noviembre. Siguiente paso: que el tutor se adapte al idioma materno y a la meta de cada persona, y medir el progreso sesión a sesión.</p></div>
+        </div>
+        <ul class="tags"><li>Whisper</li><li>Node.js</li><li>Claude</li><li>Voice</li><li>CEFR</li></ul>
+      </div>
+      <div class="fg" role="img" aria-label="Ilustración de Fogueo / Fogueo illustration">
+        <div class="fg-h"><span>Fogueo</span><span data-en="Session summary">Resumen de sesión</span></div>
+        <p class="fg-q" data-en="“Tell me about yourself.”">“Tell me about yourself.”</p>
+        <p class="fg-t"><span class="w-ok">I</span> <span class="w-ok">am</span> <span class="w-ok">a</span> <span class="w-ok">developer</span> <span class="w-fi">um</span> <span class="w-ok">with</span> <span class="w-un">experience</span> <span class="w-ok">in</span> <span class="w-ok">Python,</span> <span class="w-fi">like,</span> <span class="w-ok">and</span> <span class="w-un">deployment</span> <span class="w-ok">of</span> <span class="w-ok">small</span> <span class="w-ok">apps.</span></p>
+        <div class="fg-m">
+          <div><b>118</b><span data-en="words / min">palabras / min</span></div>
+          <div><b>2</b><span data-en="fillers">muletillas</span></div>
+          <div><b>2</b><span data-en="unclear words">palabras poco claras</span></div>
+        </div>
+        <div class="fg-k"><i style="--c:#E6EBF2" data-en="clear">clara</i><i style="--c:#FDBA74" data-en="unclear">poco clara</i><i style="--c:#FDE68A" data-en="filler">muletilla</i></div>
+        <p class="ill" data-en="Illustration with example text, not a real student session.">Ilustración con texto de ejemplo, no es una sesión de un estudiante real.</p>
+      </div>
+    </div>
+    <p class="note" data-en="Fogueo gives hints from speech recognition, not a phonetic grade. It is a practice tool, not a certified test.">Fogueo da pistas a partir del reconocimiento de voz, no una nota fonética. Es una herramienta de práctica, no un examen certificado.</p>
+  </article>
+
+  <article class="case">
+    <div class="case-top"><span class="num">03</span><span class="meta" data-en="Nov 2026 — now">Nov 2026 — hoy</span><span class="pill" data-en="In use">En uso</span></div>
+    <h3 data-en="GeekFORCE classes and mock interviews">Clases y mock interviews de GeekFORCE</h3>
+    <p class="hook" data-en="Resumes, LinkedIn, GitHub and interviews, taught as one path. Students practice answering with the STAR method until it feels natural.">CV, LinkedIn, GitHub y entrevistas, enseñados como un solo camino. Los estudiantes practican responder con el método STAR hasta que les sale natural.</p>
+    <div class="case-grid">
+      <div>
+        <p class="role"><b data-en="At 4Geeks:">En 4Geeks:</b><span data-en="I teach the classes, run the mock behavioral interviews and give written feedback after each one.">doy las clases, hago los mock behavioral interviews y dejo feedback por escrito después de cada uno.</span></p>
+        <div class="pcr" style="grid-template-columns:1fr;gap:14px">
+          <div><h4 data-en="Problem">Problema</h4><p data-en="Many graduates have the skills but tell their story in a scattered way, or doubt they deserve the job.">Muchos egresados tienen las habilidades pero cuentan su historia de forma dispersa, o dudan de merecer el puesto.</p></div>
+          <div><h4 data-en="What I do">Lo que hago</h4><p data-en="Classes on resume, LinkedIn and GitHub; mock interviews with STAR; a free workshop on impostor syndrome with sources I fact-checked (5 of 12 citations were fine, 5 corrected, 2 dropped).">Clases de CV, LinkedIn y GitHub; mock interviews con STAR; un taller gratuito sobre el síndrome del impostor con fuentes revisadas (de 12 citas, 5 estaban bien, 5 se corrigieron y 2 se descartaron).</p></div>
+          <div><h4 data-en="Result">Resultado</h4><p data-en="Students leave each session with a clearer story and written next steps. Outcome metrics: still to be measured.">Cada estudiante sale con una historia más clara y próximos pasos por escrito. Métricas de resultado: pendientes de medir.</p></div>
+        </div>
+        <ul class="tags"><li>Mock interviews</li><li>STAR</li><li>Resume</li><li>LinkedIn</li><li>GitHub</li><li>Psychology</li></ul>
+      </div>
+      <div class="star" role="group" aria-label="STAR">
+        <div class="star-q"><small data-en="Illustrative example · STAR method">Ejemplo ilustrativo · método STAR</small><p data-en="“Tell me about a time you worked under a tight deadline.”">“Tell me about a time you worked under a tight deadline.”</p></div>
+        <div class="star-r" style="--c:var(--star-s)"><span class="star-l">S</span><div><h5 data-en="Situation">Situación</h5><p data-en="Bootcamp team project: demo in 3 days and the API was not connected.">Proyecto en equipo del bootcamp: demo en 3 días y la API no estaba conectada.</p></div></div>
+        <div class="star-r" style="--c:var(--star-t)"><span class="star-l">T</span><div><h5 data-en="Task">Tarea</h5><p data-en="I owned the data connection and keeping the demo on track.">Yo era responsable de conectar los datos y de que la demo llegara a tiempo.</p></div></div>
+        <div class="star-r" style="--c:var(--star-a)"><span class="star-l">A</span><div><h5 data-en="Action">Acción</h5><p data-en="Listed what was essential, cut two features, wrote a checklist and tested every day with a teammate.">Listé lo esencial, recorté dos funciones, escribí una lista de control y probé cada día con una compañera.</p></div></div>
+        <div class="star-r" style="--c:var(--star-r)"><span class="star-l">R</span><div><h5 data-en="Result">Resultado</h5><p data-en="The demo ran without errors and the team kept the plan for the next sprint.">La demo salió sin errores y el equipo mantuvo el plan del siguiente sprint.</p></div></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="wrap block" id="mas">
+  <div class="sec-h">
+    <h2><span data-en="More work,">Más trabajos,</span> <em data-en="from psychology to software.">de la psicología al software.</em></h2>
+  </div>
+  <div class="more">
+    <article class="mini"><span class="pill warn" data-en="Confidential">Confidencial</span><h3 data-en="Automated performance reports">Informes de desempeño automáticos</h3><p data-en="<b>Problem:</b> each report was built by hand in Canva: slow and uneven.<br><b>Built:</b> a code template that reads Excel and generates 6-page reports, with automatic checks of names, accents and data.<br><b>Result:</b> dozens of identical-looking reports, checked before sending, in minutes."><b>Problema:</b> cada informe se armaba a mano en Canva: lento y desigual.<br><b>Lo que construí:</b> una plantilla en código que lee Excel y genera informes de 6 páginas, con revisión automática de nombres, tildes y datos.<br><b>Resultado:</b> varias decenas de informes con diseño idéntico, revisados antes de salir, en minutos.</p><span class="meta" data-en="Internal project at Bancaribe, no link.">Proyecto interno en Bancaribe, sin enlace.</span></article>
+    <article class="mini"><span class="pill" data-en="Designed">Diseñado</span><h3 data-en="n8n workflows for job search">Flujos de n8n para búsqueda de empleo</h3><p data-en="<b>Problem:</b> collecting and sorting openings was manual and repetitive.<br><b>Built:</b> weekly searches, LinkedIn and Indeed alerts, Slack reminders and company outreach with human approval.<br><b>Result:</b> validated with fake data and delivered ready to import."><b>Problema:</b> reunir y clasificar vacantes era manual y repetitivo.<br><b>Lo que construí:</b> búsquedas semanales, alertas de LinkedIn e Indeed, recordatorios en Slack y contacto a empresas con aprobación humana.<br><b>Resultado:</b> validados con datos falsos y entregados listos para importar.</p><span class="meta" data-en="Pending team review.">Pendiente de revisión del equipo.</span></article>
+    <article class="mini"><span class="pill" data-en="Demo">Demo pública</span><h3 data-en="Performance gamification portal">Portal de gamificación de desempeño</h3><p data-en="<b>Problem:</b> motivating a team when everything lived in spreadsheets and emails.<br><b>Built:</b> redeemable points, team ranking, approval log and rewards store.<br><b>Result:</b> end-to-end prototype with a public demo (fictional data)."><b>Problema:</b> motivar a un equipo cuando todo vivía en hojas de cálculo y correos.<br><b>Lo que construí:</b> puntos canjeables, ranking entre equipos, bitácora de aprobaciones y tienda de premios.<br><b>Resultado:</b> prototipo de punta a punta con demo pública (datos ficticios).</p><a class="lnk" href="https://cinavibecoding.github.io/orbita-demo/" data-en="Try the demo →">Probar la demo →</a></article>
+    <article class="mini"><span class="pill" data-en="Demo">Demo pública</span><h3 data-en="Room booking system">Sistema de reserva de salas</h3><p data-en="<b>Problem:</b> booking rooms meant endless emails and calls.<br><b>Built:</b> public calendar, requests, admin approval, history and CSV export.<br><b>Result:</b> full flow with clash validation and a public demo (fictional data)."><b>Problema:</b> reservar salas era un ir y venir de correos y llamadas.<br><b>Lo que construí:</b> calendario público, solicitudes, aprobación de administradores, historial y exportación a CSV.<br><b>Resultado:</b> flujo completo con validación de choques de horario y demo pública (datos ficticios).</p><a class="lnk" href="https://cinavibecoding.github.io/reserva-de-salas/" data-en="Try the demo →">Probar la demo →</a></article>
+    <article class="mini"><span class="pill" data-en="Published">Publicado</span><h3>Joyería Estambul</h3><p data-en="<b>Problem:</b> selling custom jewelry by chat while gold and silver prices change weekly.<br><b>Built:</b> the full store: catalog, live quote and guided WhatsApp checkout.<br><b>Result:</b> 153 pieces online, prices recalculated weekly, technical SEO."><b>Problema:</b> vender joyería a medida por chat con precios de oro y plata que cambian cada semana.<br><b>Lo que construí:</b> la tienda completa: catálogo, cotizador en vivo y compra guiada por WhatsApp.<br><b>Resultado:</b> 153 piezas en línea, precios que se recalculan cada semana y SEO técnico.</p><a class="lnk" href="https://joyeriaestambul.com" data-en="See the live store →">Ver la tienda en vivo →</a></article>
+    <article class="mini"><span class="pill" data-en="In use">En uso</span><h3 data-en="Offline thesis survey">Encuesta de tesis sin internet</h3><p data-en="<b>Problem:</b> a Google Form fails without signal in a hospital.<br><b>Built:</b> a phone/iPad app that saves each survey on the device and syncs when online, with scoring and risk alerts.<br><b>Result:</b> in use with participants, with CSV and JSON backup."><b>Problema:</b> un Google Form no funciona sin señal en un hospital.<br><b>Lo que construí:</b> una app para teléfono o iPad que guarda cada encuesta en el dispositivo y la envía al tener internet, con puntajes y alertas de riesgo.<br><b>Resultado:</b> en uso con participantes, con respaldo en CSV y JSON.</p><span class="meta" data-en="Real use: no public demo, to avoid mixing test data.">Uso real: sin demo pública para no mezclar datos de prueba.</span></article>
+  </div>
+</section>
+
+<section class="wrap block" id="herramientas">
+  <div class="sec-h">
+    <h2><span data-en="What I">Con qué</span> <em data-en="build with.">construyo.</em></h2>
+    <p class="sec-p" data-en="AI is the focus: I use it to build, to audit and to coach.">La IA es el foco: la uso para construir, para auditar y para acompañar.</p>
+  </div>
+  <div class="toolgrid">
+    <span class="hot">Claude</span><span class="hot">Claude Code</span><span class="hot">Claude Cowork</span><span class="hot">MCP</span><span class="hot">n8n</span>
+    <span>Subagents &amp; Skills</span><span>Python</span><span>React / TypeScript</span><span>HTML / CSS / JS</span><span>Whisper</span><span>Remotion</span><span>Lovable</span><span>Copilot</span><span>Gemini</span><span>ChatGPT</span><span>GitHub Pages</span>
+  </div>
+</section>
+
+<section class="wrap" id="contacto">
+  <div class="contact">
+    <h2><span data-en="If you want to know more,">Si quieres saber más,</span> <em data-en="let's talk.">hablemos.</em></h2>
+    <p data-en="I'm open to conversations about career coaching, talent and people operations, and AI automation.">Estoy abierto a conversar sobre coaching de carrera, talento y operaciones de personas, y automatización con IA.</p>
+    <div class="c-links">
+      <a class="pri" href="mailto:victorjarrin0205@gmail.com" data-en="Email me">Escríbeme</a>
+      <a href="https://linkedin.com/in/victor-rojas-226445411">LinkedIn</a>
+      <a href="cv-victor-rojas.pdf" target="_blank" rel="noopener" data-en="View CV">Ver CV</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span data-en="This site is also built with AI. Last update: December 2026.">Este sitio también está construido con IA. Última actualización: diciembre de 2026.</span></footer>
 
 <script>
-  (function(){
-    var root = document.documentElement;
-    var nodes = document.querySelectorAll('[data-en]');
-    for(var i = 0; i < nodes.length; i++){ nodes[i].setAttribute('data-es', nodes[i].textContent); }
-    var langBtns = document.querySelectorAll('.lang button');
-    var themeBtn = document.getElementById('themeToggle');
-    var nav = document.querySelector('.nav');
-    var lang = 'es';
-
-    function themeLabel(){
-      var dark = root.getAttribute('data-theme') === 'dark';
-      if(lang === 'en') return dark ? 'Switch to light mode' : 'Switch to dark mode';
-      return dark ? 'Activar modo claro' : 'Activar modo oscuro';
-    }
-    function paintTheme(){
-      var label = themeLabel();
-      themeBtn.setAttribute('aria-label', label);
-      themeBtn.setAttribute('title', label);
-    }
-    function setLang(next, save){
-      lang = next === 'en' ? 'en' : 'es';
-      root.setAttribute('lang', lang);
-      for(var i = 0; i < nodes.length; i++){
-        nodes[i].textContent = nodes[i].getAttribute(lang === 'en' ? 'data-en' : 'data-es');
-      }
-      for(var j = 0; j < langBtns.length; j++){
-        langBtns[j].setAttribute('aria-pressed', String(langBtns[j].getAttribute('data-lang') === lang));
-      }
-      nav.setAttribute('aria-label', lang === 'en' ? 'Main' : 'Principal');
-      paintTheme();
-      if(save){ try{ localStorage.setItem('lang', lang); }catch(e){} }
-    }
-    for(var k = 0; k < langBtns.length; k++){
-      langBtns[k].addEventListener('click', function(){ setLang(this.getAttribute('data-lang'), true); });
-    }
-    themeBtn.addEventListener('click', function(){
-      if(root.getAttribute('data-theme') === 'dark'){
-        root.removeAttribute('data-theme');
-        try{ localStorage.setItem('theme','light'); }catch(e){}
-      } else {
-        root.setAttribute('data-theme','dark');
-        try{ localStorage.setItem('theme','dark'); }catch(e){}
-      }
-      paintTheme();
-    });
-
-    var saved = null;
-    try{ saved = localStorage.getItem('lang'); }catch(e){}
-    setLang(saved === 'en' ? 'en' : 'es', false);
-  })();
-</script>
-
-<script>
-  /* Serpiente mínima: sin librerías, sin bucle mientras no se juega. */
-  (function(){
-    var box = document.getElementById('game');
-    if(!box) return;
-    var cv = document.getElementById('gCanvas');
-    var ctx = cv.getContext('2d');
-    if(!ctx) { box.hidden = true; return; }
-    var ov = document.getElementById('gOv'), msg = document.getElementById('gMsg');
-    var btn = document.getElementById('gBtn'), cta = document.getElementById('gCta');
-    var scoreEl = document.getElementById('gScore');
-    var root = document.documentElement;
-    var COLS = 20, ROWS = 10, S = 20;
-    ctx.setTransform(2, 0, 0, 2, 0, 0);
-
-    var state = 'idle', snake = [], dir = {x:1,y:0}, queue = [], food = null, score = 0, timer = null;
-    var best = 0;
-    try{ best = parseInt(localStorage.getItem('snakeBest') || '0', 10) || 0; }catch(e){}
-
-    function isEn(){ return root.getAttribute('lang') === 'en'; }
-    function T(es, en){ return isEn() ? en : es; }
-    function css(n){ return getComputedStyle(root).getPropertyValue(n).trim(); }
-
-    function reset(){
-      snake = [{x:6,y:5},{x:5,y:5},{x:4,y:5}];
-      dir = {x:1,y:0}; queue = []; score = 0;
-      spawn();
-    }
-    function spawn(){
-      var free = [];
-      for(var x = 0; x < COLS; x++){ for(var y = 0; y < ROWS; y++){
-        var used = false;
-        for(var i = 0; i < snake.length; i++){ if(snake[i].x === x && snake[i].y === y){ used = true; break; } }
-        if(!used) free.push({x:x,y:y});
-      } }
-      food = free.length ? free[Math.floor(Math.random() * free.length)] : null;
-    }
-    function rr(x, y, w, h, r){
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath(); ctx.fill();
-    }
-    function draw(){
-      var bg = css('--bg'), line = css('--line'), ink = css('--ink'), acc = css('--accent');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, 400, 200);
-      ctx.fillStyle = line;
-      for(var x = 0; x < COLS; x++){ for(var y = 0; y < ROWS; y++){ ctx.fillRect(x*S + S/2 - 1, y*S + S/2 - 1, 2, 2); } }
-      if(food){
-        ctx.fillStyle = acc;
-        ctx.beginPath(); ctx.arc(food.x*S + S/2, food.y*S + S/2, 6.5, 0, Math.PI*2); ctx.fill();
-      }
-      for(var i = snake.length - 1; i >= 0; i--){
-        var s = snake[i];
-        ctx.globalAlpha = i === 0 ? 1 : Math.max(.45, .9 - i*.03);
-        ctx.fillStyle = ink;
-        rr(s.x*S + 2, s.y*S + 2, S - 4, S - 4, 6);
-      }
-      ctx.globalAlpha = 1;
-      if(snake.length){
-        var hd = snake[0];
-        ctx.fillStyle = bg;
-        var ex = dir.x !== 0 ? 0 : 4, ey = dir.y !== 0 ? 0 : 4;
-        var cx = hd.x*S + S/2 + dir.x*3, cy = hd.y*S + S/2 + dir.y*3;
-        ctx.beginPath(); ctx.arc(cx - ex, cy - ey, 1.8, 0, Math.PI*2); ctx.arc(cx + ex, cy + ey, 1.8, 0, Math.PI*2); ctx.fill();
-      }
-    }
-    function paintText(){
-      scoreEl.textContent = T('Puntos ', 'Score ') + score + ' · ' + T('Récord ', 'Best ') + best;
-      cv.setAttribute('aria-label', T('Juego de la serpiente', 'Snake game'));
-      if(state === 'idle'){
-        msg.textContent = T('Serpiente: come los puntos y esquiva tu cola.', 'Snake: eat the dots and dodge your tail.');
-        btn.textContent = T('Jugar', 'Play');
-      } else if(state === 'paused'){
-        msg.textContent = T('En pausa', 'Paused');
-        btn.textContent = T('Continuar', 'Resume');
-      } else if(state === 'over'){
-        msg.textContent = T('Fin del juego. Puntos: ', 'Game over. Score: ') + score + ' · ' + T('Récord: ', 'Best: ') + best;
-        btn.textContent = T('Otra vez', 'Again');
-        cta.textContent = T('Buen reflejo: hablemos', 'Nice reflexes: let’s talk');
-      }
-      ov.hidden = state === 'playing';
-      cta.hidden = !(state === 'over' && score >= 10);
-    }
-    function setState(s){
-      state = s;
-      box.classList.toggle('playing', s === 'playing');
-      paintText();
-    }
-    function delay(){ return Math.max(70, 130 - score * 4); }
-    function schedule(){ clearTimeout(timer); timer = setTimeout(step, delay()); }
-    function step(){
-      if(state !== 'playing') return;
-      if(queue.length) dir = queue.shift();
-      var hd = snake[0];
-      var nx = (hd.x + dir.x + COLS) % COLS, ny = (hd.y + dir.y + ROWS) % ROWS;
-      var eat = !!food && nx === food.x && ny === food.y;
-      var limit = eat ? snake.length : snake.length - 1;
-      for(var i = 0; i < limit; i++){
-        if(snake[i].x === nx && snake[i].y === ny){ return over(); }
-      }
-      snake.unshift({x:nx,y:ny});
-      if(eat){
-        score++;
-        if(score > best){ best = score; try{ localStorage.setItem('snakeBest', String(best)); }catch(e){} }
-        spawn();
-        paintText();
-      } else { snake.pop(); }
-      draw();
-      schedule();
-    }
-    function over(){ clearTimeout(timer); setState('over'); draw(); }
-    function start(){ reset(); setState('playing'); draw(); schedule(); }
-    function pause(){ if(state !== 'playing') return; clearTimeout(timer); setState('paused'); }
-    function resume(){ setState('playing'); schedule(); }
-
-    function turn(dx, dy){
-      if(state !== 'playing') return;
-      var last = queue.length ? queue[queue.length - 1] : dir;
-      if((last.x === -dx && last.y === -dy) || (last.x === dx && last.y === dy)) return;
-      if(queue.length < 2) queue.push({x:dx,y:dy});
-    }
-    var KEYS = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
-    document.addEventListener('keydown', function(e){
-      if(state !== 'playing') return;
-      if(e.key === 'Escape'){ pause(); return; }
-      var k = KEYS[e.key];
-      if(k){ e.preventDefault(); turn(k[0], k[1]); }
-    });
-
-    var tx = 0, ty = 0;
-    cv.addEventListener('touchstart', function(e){ var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, {passive:true});
-    cv.addEventListener('touchmove', function(e){
-      if(state !== 'playing') return;
-      var t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty;
-      if(Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
-      if(Math.abs(dx) > Math.abs(dy)) turn(dx > 0 ? 1 : -1, 0); else turn(0, dy > 0 ? 1 : -1);
-      tx = t.clientX; ty = t.clientY;
-    }, {passive:true});
-
-    btn.addEventListener('click', function(){ if(state === 'paused') resume(); else start(); });
-    document.addEventListener('visibilitychange', function(){ if(document.hidden) pause(); });
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(en){ if(!en[0].isIntersecting) pause(); }, {threshold:.25}).observe(box);
-    }
-    new MutationObserver(function(){ paintText(); draw(); }).observe(root, {attributes:true, attributeFilter:['lang','data-theme']});
-
-    reset(); setState('idle'); draw();
-  })();
+(function(){
+  var root=document.documentElement;
+  var nodes=[].slice.call(document.querySelectorAll('[data-en]'));
+  nodes.forEach(function(n){ n.setAttribute('data-es', n.innerHTML); });
+  var META={es:{t:'Victor Rojas · Career Support Coach · IA y automatización'},en:{t:'Victor Rojas · Career Support Coach · AI & automation'}};
+  function setLang(l){
+    nodes.forEach(function(n){ var v=n.getAttribute('data-'+l); if(v!==null) n.innerHTML=v; });
+    root.lang=l; document.title=META[l].t;
+    [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l); });
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.addEventListener('click',function(){ setLang(b.dataset.lang); }); });
+  var saved='es'; try{saved=localStorage.getItem('lang')||((navigator.language||'es').slice(0,2)==='en'?'en':'es');}catch(e){}
+  if(saved==='en') setLang('en');
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    if(dark){root.removeAttribute('data-theme');}else{root.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('theme',dark?'light':'dark');}catch(e){}
+  });
+})();
 </script>
 </body>
 </html>
